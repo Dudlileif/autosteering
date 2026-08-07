@@ -1461,7 +1461,7 @@ final class ImportFieldProvider
   }
 }
 
-String _$importFieldHash() => r'd004a2db31000428f21693d52845a381bc3ee32c';
+String _$importFieldHash() => r'4a1a4fa3660082587cf11ccb7df17225464d3626';
 
 /// A provider for importing a field from a file and applying
 /// [ActiveField] provider.

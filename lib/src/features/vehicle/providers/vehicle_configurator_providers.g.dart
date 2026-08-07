@@ -107,7 +107,7 @@ final class ConfiguredVehicleProvider
   }
 }
 
-String _$configuredVehicleHash() => r'eb1f64783782544db4e453b41900d68d6c47a02f';
+String _$configuredVehicleHash() => r'2623dfde9bfad3d9dd6451109109730a12d636a0';
 
 /// A provider for the vehicle from the configurator.
 

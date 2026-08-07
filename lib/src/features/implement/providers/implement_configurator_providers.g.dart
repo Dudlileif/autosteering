@@ -195,12 +195,19 @@ abstract class _$ConfiguredImplementEqualWidths extends $Notifier<bool> {
   }
 }
 
+/// A provider for keepinng track of open sections in the implement
+/// configurator.
+
 @ProviderFor(ConfiguredImplementOpenSections)
 final configuredImplementOpenSectionsProvider =
     ConfiguredImplementOpenSectionsProvider._();
 
+/// A provider for keepinng track of open sections in the implement
+/// configurator.
 final class ConfiguredImplementOpenSectionsProvider
     extends $NotifierProvider<ConfiguredImplementOpenSections, Set<int>> {
+  /// A provider for keepinng track of open sections in the implement
+  /// configurator.
   ConfiguredImplementOpenSectionsProvider._()
     : super(
         from: null,
@@ -229,7 +236,10 @@ final class ConfiguredImplementOpenSectionsProvider
 }
 
 String _$configuredImplementOpenSectionsHash() =>
-    r'b8f878c34e17b0eca462e93687cc0757aba360e5';
+    r'ce9f8d09a9838d7b8bd21464a356e03b0c62a35b';
+
+/// A provider for keepinng track of open sections in the implement
+/// configurator.
 
 abstract class _$ConfiguredImplementOpenSections extends $Notifier<Set<int>> {
   Set<int> build();

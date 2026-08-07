@@ -44,7 +44,7 @@ final class MainVehicleProvider
   }
 }
 
-String _$mainVehicleHash() => r'2a0dbf8fe6d42fc1c92a93d8e5ce108834d386b4';
+String _$mainVehicleHash() => r'15f9c996a8db7fb1af0517eb421ae83a06686150';
 
 /// The main provider for the vehicle state.
 
@@ -640,7 +640,7 @@ final class ImportVehicleProvider
   }
 }
 
-String _$importVehicleHash() => r'd0767e70a21d6606176f47eaf78e0af8a160b6c0';
+String _$importVehicleHash() => r'8496b0950053b0482471a21f634f8f077a22170f';
 
 /// A provider for importing a vehicle configuration from a file and applying it
 /// to the [ConfiguredVehicle] provider.
