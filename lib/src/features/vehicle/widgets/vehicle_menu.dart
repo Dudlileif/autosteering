@@ -90,9 +90,9 @@ class VehicleMenu extends ConsumerWidget {
               ),
             ),
             builder: (context, ref, child) => switch (mediaSize) {
-              Size(width: < 600) => ListTile(
-                title: child,
-                onTap: () => showModalBottomSheet<void>(
+              Size(width: < 600) => MenuItemButton(
+                child: child,
+                onPressed: () => showModalBottomSheet<void>(
                   context: context,
                   builder: (context) => const ClipRRect(
                     borderRadius: .vertical(top: .circular(28)),
@@ -127,9 +127,9 @@ class VehicleMenu extends ConsumerWidget {
               ),
             ),
             builder: (context, ref, child) => switch (mediaSize) {
-              Size(width: < 600) => ListTile(
-                title: child,
-                onTap: () => showModalBottomSheet<void>(
+              Size(width: < 600) => MenuItemButton(
+                child: child,
+                onPressed: () => showModalBottomSheet<void>(
                   context: context,
                   builder: (context) => const ClipRRect(
                     borderRadius: .vertical(top: .circular(28)),
@@ -169,9 +169,9 @@ class VehicleMenu extends ConsumerWidget {
               ),
             ),
             builder: (context, ref, child) => switch (mediaSize) {
-              Size(width: < 600) => ListTile(
-                title: child,
-                onTap: () => showModalBottomSheet<void>(
+              Size(width: < 600) => MenuItemButton(
+                child: child,
+                onPressed: () => showModalBottomSheet<void>(
                   context: context,
                   builder: (context) => const ClipRRect(
                     borderRadius: .vertical(top: .circular(28)),

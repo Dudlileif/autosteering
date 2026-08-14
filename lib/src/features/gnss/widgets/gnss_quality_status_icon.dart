@@ -154,9 +154,12 @@ class _GnssQualityStatusIconState extends ConsumerState<GnssQualityStatusIcon> {
     if (age != null) {
       textLines.add('Diff age: ${numberFormatterOneDecimal(age)} s');
     }
-    textLines.add(
-      '''${numberFormatterOneDecimal(ref.watch(gnssCurrentFrequencyProvider))} Hz''',
-    );
+
+    if (ref.watch(gnssCurrentFrequencyProvider) case final frequency?) {
+      textLines.add(
+        '''${numberFormatterOneDecimal(frequency)} Hz''',
+      );
+    }
 
     final update = ref.watch(gnssLastUpdateTimeProvider);
     if (update != null) {

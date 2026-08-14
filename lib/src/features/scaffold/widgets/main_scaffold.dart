@@ -46,6 +46,8 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+
     ref
       ..listen(exportProgressProvider, (previous, next) {
         if (next != null && !exportInProgress && !importInProgress) {
@@ -59,7 +61,9 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
                   builder: (context, ref, child) {
                     final value = ref.watch(exportProgressProvider);
                     return Text(
-                      value == 0 ? 'Preparing export...' : 'Exporting...',
+                      value == 0
+                          ? '${strings.preparingExport}...'
+                          : '${strings.exporting}...',
                     );
                   },
                 ),
@@ -107,7 +111,9 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
                   builder: (context, ref, child) {
                     final value = ref.watch(importProgressProvider);
                     return Text(
-                      value == 0 ? 'Preparing import...' : 'Importing...',
+                      value == 0
+                          ? '${strings.preparingImport}...'
+                          : '${strings.importing}...',
                     );
                   },
                 ),
@@ -143,7 +149,6 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
           );
         }
       });
-    final strings = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -200,7 +205,7 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
                       children: [
                         Text(
                           text,
-                          style: Theme.of(context).textTheme.titleMedium,
+                          style: TextTheme.of(context).titleMedium,
                         ),
                         const Icon(Icons.grid_3x3),
                       ],
