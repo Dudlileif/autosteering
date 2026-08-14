@@ -107,7 +107,9 @@ FutureOr<List<EquipmentSetup>> savedEquipmentSetups(Ref ref) async => await ref
       for (final setup in setups) {
         for (final equipment in setup.allAttached.cast<Equipment>()) {
           setup.updateChild(
-            savedEquipments.firstWhereOrNull((s) => s.uuid == equipment.uuid) ??
+            savedEquipments.firstWhereOrNull(
+                  (s) => s.link.linkValue == equipment.link.linkValue,
+                ) ??
                 equipment,
           );
         }

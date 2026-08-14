@@ -36,10 +36,11 @@ import 'package:autosteering/src/features/common/common.dart';
 import 'package:autosteering/src/features/database/database.dart';
 import 'package:autosteering/src/features/database/models/tables/tables.dart';
 import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
 
 part 'guidance_patterns_dao.drift.dart';
 
-@DriftAccessor(tables: [GuidancePatterns])
+@DriftAccessor(tables: [GuidancePatterns, Links])
 /// A database accessor object for [GuidancePatterns] related interactions.
 class GuidancePatternsDao extends DatabaseAccessor<Database>
     with _$GuidancePatternsDaoMixin {
@@ -74,6 +75,17 @@ class GuidancePatternsDao extends DatabaseAccessor<Database>
             borderPolygon: Value.absentIfNull(borderPolygonId),
           ),
     );
+
+    await managers.links.create(
+      (l) => l(
+        refId: id,
+        tableRef: .guidancePatterns,
+        name: Value.absentIfNull(guidancePattern.name),
+        linkValue: Value(guidancePattern.link?.linkValue ?? const Uuid().v4()),
+      ),
+      onConflict: DoNothing(),
+    );
+
     Logger.instance.i(
       '''Inserted guidance pattern $id: ${guidancePattern.name}, ${guidancePattern.type}.''',
     );
@@ -133,10 +145,17 @@ class GuidancePatternsDao extends DatabaseAccessor<Database>
       guidancePattern.lineString,
     );
 
+    final link = await managers.links
+        .filter(
+          (l) => l.tableRef.equals(.guidancePatterns) & l.refId.equals(id),
+        )
+        .getSingleOrNull();
+
     return GuidancePatternWithRefs(
       guidancePattern: guidancePattern,
       borderPolygonObj: borderPolygonObj,
       lineStringObj: lineStringObj,
+      link: link,
     );
   }
 

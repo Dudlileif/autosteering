@@ -68,7 +68,7 @@ FutureOr<void> updateImplement(
 
   if (setLoaded) {
     final dbImplement = await database.implementsDao.getImplement(
-      implement.id!,
+      implement.id,
     );
     ref.read(loadedEquipmentProvider.notifier).update(dbImplement);
   }

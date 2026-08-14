@@ -40,7 +40,7 @@ final class Tractor extends AxleSteeredVehicle {
     super.childConnections,
     super.name,
     super.id,
-    super.uuid,
+    super.link,
     super.createdAt,
     super.lastUpdatedAt,
     super.manufacturerColors,
@@ -61,7 +61,12 @@ final class Tractor extends AxleSteeredVehicle {
 
     return Tractor(
       name: info['name'] as String?,
-      uuid: info['uuid'] as String?,
+      link: Link(
+        tableRef: .vehicles,
+        refId: -1,
+        linkValue: info['uuid'] as String? ?? const Uuid().v4(),
+        name: info['name'] as String?,
+      ),
       geometry: AxleSteeredVehicleGeometry(
         length: dimensions['length'] as double,
         width: dimensions['width'] as double,
@@ -142,10 +147,10 @@ final class Tractor extends AxleSteeredVehicle {
     List<Connector>? connectors,
     List<Connection>? childConnections,
     String? name,
-    String? uuid,
     ManufacturerColors? manufacturerColors,
     bool? manualSimulationMode,
     int? id,
+    Link? link,
   }) => Tractor(
     id: id ?? this.id,
     geometry: switch (geometry) {
@@ -171,9 +176,9 @@ final class Tractor extends AxleSteeredVehicle {
     connectors: connectors ?? this.connectors,
     childConnections: childConnections ?? this.childConnections,
     name: name ?? this.name,
-    uuid: uuid ?? this.uuid,
     manufacturerColors: manufacturerColors ?? this.manufacturerColors,
     manualSimulationMode: manualSimulationMode ?? this.manualSimulationMode,
+    link: link ?? this.link,
   )..wheelsRolledDistance = wheelsRolledDistance ?? 0;
 
   @override

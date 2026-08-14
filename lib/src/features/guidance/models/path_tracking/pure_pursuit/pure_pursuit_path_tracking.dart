@@ -44,7 +44,7 @@ final class PurePursuitPathTracking extends PathTracking {
     super.interpolationDistance,
     super.loopMode,
     super.name,
-    super.uuid,
+    super.link,
     super.id,
   });
 

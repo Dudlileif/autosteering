@@ -20,6 +20,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:autosteering/src/features/common/common.dart';
+import 'package:autosteering/src/features/database/database.dart' show Link;
 import 'package:autosteering/src/features/equipment/equipment.dart';
 import 'package:autosteering/src/features/guidance/guidance.dart';
 import 'package:autosteering/src/features/hitching/hitching.dart';
@@ -27,6 +28,7 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart' as map;
 import 'package:geobase/geobase.dart';
+import 'package:uuid/uuid.dart';
 
 /// A class for equipment used for working on the fields.
 class Equipment extends Hitchable {
@@ -41,16 +43,24 @@ class Equipment extends Hitchable {
     this.parentConnection,
     super.name,
     super.id,
-    super.uuid,
+    Link? link,
     this.recordingPositionFraction = 1,
-
     List<Section>? sections,
     double bearing = 0,
     this._position = const Geographic(lat: 0, lon: 0),
     super.createdAt,
     super.lastUpdatedAt,
   }) : sections = sections ?? [],
-       _bearing = parentConnection?.childBearing ?? bearing;
+       _bearing = parentConnection?.childBearing ?? bearing,
+       super(
+         link:
+             link ??
+             Link(
+               refId: -1,
+               linkValue: const Uuid().v4(),
+               tableRef: .implements,
+             ),
+       );
 
   /// Creates an [Equipment] from the [json] object.
   factory Equipment.fromJson(Map<String, dynamic> json) {
@@ -96,7 +106,12 @@ class Equipment extends Hitchable {
 
     final equipment = Equipment(
       name: info['name'] as String?,
-      uuid: info['uuid'] as String,
+      link: Link(
+        tableRef: .implements,
+        refId: -1,
+        linkValue: info['uuid'] as String? ?? const Uuid().v4(),
+        name: info['name'] as String?,
+      ),
       connectors: [
         Connector(
           longitudinalOffsetFromRef: 0.5,
@@ -1015,7 +1030,6 @@ class Equipment extends Hitchable {
   @override
   Equipment copyWith({
     String? name,
-    String? uuid,
     List<Connector>? connectors,
     List<Connection>? childConnections,
     Connection? parentConnection,
@@ -1025,9 +1039,9 @@ class Equipment extends Hitchable {
     Geographic? position,
     bool clearParentConnection = false,
     int? id,
+    Link? link,
   }) => Equipment(
     name: name ?? this.name,
-    uuid: uuid ?? this.uuid,
     id: id ?? this.id,
     connectors: connectors ?? this.connectors,
     childConnections: childConnections ?? this.childConnections,
@@ -1040,6 +1054,7 @@ class Equipment extends Hitchable {
         recordingPositionFraction ?? this.recordingPositionFraction,
     position: position ?? this.position,
     bearing: bearing ?? this.bearing,
+    link: link ?? this.link,
   );
 
   /// Converts the object to a json compatible structure.
@@ -1049,7 +1064,7 @@ class Equipment extends Hitchable {
 
     map['info'] = {
       'name': name,
-      'uuid': uuid,
+      'uuid': link.linkValue,
       'hitch_type': childConnectors.first.type.name,
     };
 

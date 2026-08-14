@@ -43,7 +43,7 @@ import 'package:drift/drift.dart';
 part 'implements_dao.drift.dart';
 
 /// A database accessor object for [Implements] related interactions.
-@DriftAccessor(tables: [Connectors, Implements, Sections])
+@DriftAccessor(tables: [Connectors, Implements, Links, Sections])
 class ImplementsDao extends DatabaseAccessor<Database>
     with _$ImplementsDaoMixin {
   /// A database accessor object for [Implements] related interactions.
@@ -82,7 +82,7 @@ class ImplementsDao extends DatabaseAccessor<Database>
     await managers.sections.bulkCreate(
       (o) => implement.sections.map(
         (section) => o(
-          id: Value.absentIfNull(section.id),
+          id: const Value.absent(),
           implement: implementId,
           longitudinalOffset: section.longitudinalOffset,
           lateralOffset: section.lateralOffset,
@@ -96,6 +96,16 @@ class ImplementsDao extends DatabaseAccessor<Database>
           lastUpdatedAt: Value.absentIfNull(section.lastUpdatedAt),
         ),
       ),
+    );
+
+    await managers.links.create(
+      (l) => l(
+        refId: implementId,
+        tableRef: .implements,
+        name: Value.absentIfNull(implement.name),
+        linkValue: Value(implement.link.linkValue),
+      ),
+      onConflict: DoNothing(),
     );
 
     Logger.instance.i(
@@ -195,8 +205,8 @@ class ImplementsDao extends DatabaseAccessor<Database>
         newSections.map(
           (section) => managers.sections.create(
             (o) => o(
-              id: Value.absentIfNull(section.id),
-              implement: implement.id!,
+              id: const Value.absent(),
+              implement: implement.id,
               longitudinalOffset: section.longitudinalOffset,
               lateralOffset: section.lateralOffset,
               width: section.width,
@@ -225,7 +235,7 @@ class ImplementsDao extends DatabaseAccessor<Database>
             .map(
               (section) => SectionsCompanion(
                 id: Value(section.id!),
-                implement: Value(implement.id!),
+                implement: Value(implement.id),
                 longitudinalOffset: Value(section.longitudinalOffset),
                 lateralOffset: Value(section.lateralOffset),
                 width: Value(section.width),
@@ -245,24 +255,30 @@ class ImplementsDao extends DatabaseAccessor<Database>
 
   /// Get the object with [id] from the database. Child objects/refs will also
   /// be loaded.
-  Future<Equipment> getImplement(int id) async => attachedDatabase
-      .managers
-      .implements
-      .filter((v) => v.id.equals(id))
-      .withReferences(
-        (prefetch) =>
-            prefetch(connectorImplement: true, sectionImplement: true),
-      )
-      .map(
-        (row) => row.$1.copyWith(
-          connectors: row.$2.connectorImplement.prefetchedData,
-          sections: row.$2.sectionImplement.prefetchedData
-              ?.sortedBy((s) => s.lateralOffset)
-              .mapIndexed((i, s) => s.copyWith(index: i))
-              .toList(),
-        ),
-      )
-      .getSingle();
+  Future<Equipment> getImplement(int id) async {
+    final implement = await managers.implements
+        .filter((v) => v.id.equals(id))
+        .withReferences(
+          (prefetch) =>
+              prefetch(connectorImplement: true, sectionImplement: true),
+        )
+        .map(
+          (row) => row.$1.copyWith(
+            connectors: row.$2.connectorImplement.prefetchedData,
+            sections: row.$2.sectionImplement.prefetchedData
+                ?.sortedBy((s) => s.lateralOffset)
+                .mapIndexed((i, s) => s.copyWith(index: i))
+                .toList(),
+          ),
+        )
+        .getSingle();
+
+    final link = await managers.links
+        .filter((l) => l.tableRef.equals(.implements) & l.refId.equals(id))
+        .getSingleOrNull();
+
+    return implement.copyWith(link: link);
+  }
 
   /// Get objects from the database. [limit], [offset] and [orderBy] can be
   /// set to alter the query.

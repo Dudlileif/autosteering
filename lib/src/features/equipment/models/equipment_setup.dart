@@ -103,7 +103,7 @@ class EquipmentSetup {
     if (children.indexWhere(
           (connectedChild) =>
               connectedChild.child.id == child.id ||
-              connectedChild.child.uuid == child.uuid,
+              connectedChild.child.link.linkValue == child.link.linkValue,
         )
         case final index when index >= 0) {
       final existing = children[index];

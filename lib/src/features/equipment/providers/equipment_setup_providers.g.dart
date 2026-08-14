@@ -351,7 +351,7 @@ final class SavedEquipmentSetupsProvider
 }
 
 String _$savedEquipmentSetupsHash() =>
-    r'd9c0111ed11269067245f8cb34f9aefdefc9fafd';
+    r'2e199d918b6e487df9ccc1dc455c75409e3d6493';
 
 /// A provider for deleting [setup] form the user file system.
 ///

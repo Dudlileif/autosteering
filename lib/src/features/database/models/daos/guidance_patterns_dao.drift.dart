@@ -7,6 +7,7 @@ mixin _$GuidancePatternsDaoMixin on DatabaseAccessor<Database> {
   $PolygonsTable get polygons => attachedDatabase.polygons;
   $GuidancePatternsTable get guidancePatterns =>
       attachedDatabase.guidancePatterns;
+  $LinksTable get links => attachedDatabase.links;
   GuidancePatternsDaoManager get managers => GuidancePatternsDaoManager(this);
 }
 
@@ -22,4 +23,6 @@ class GuidancePatternsDaoManager {
         _db.attachedDatabase,
         _db.guidancePatterns,
       );
+  $$LinksTableTableManager get links =>
+      $$LinksTableTableManager(_db.attachedDatabase, _db.links);
 }

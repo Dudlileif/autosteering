@@ -252,6 +252,7 @@ class GuidancePatternWithRefs extends GuidancePattern {
     required GuidancePattern guidancePattern,
     required LineStringWithRefs lineStringObj,
     PolygonWithRefs? borderPolygonObj,
+    Link? link,
   }) => GuidancePatternWithRefs._(
     id: guidancePattern.id,
     lineString: guidancePattern.lineString,
@@ -269,6 +270,7 @@ class GuidancePatternWithRefs extends GuidancePattern {
     lastUpdatedAt: guidancePattern.lastUpdatedAt,
     borderPolygonObj: borderPolygonObj,
     lineStringObj: lineStringObj,
+    link: link,
   );
   GuidancePatternWithRefs._({
     required super.id,
@@ -287,6 +289,7 @@ class GuidancePatternWithRefs extends GuidancePattern {
     super.numberOfSwathsRight,
     super.lastUpdatedAt,
     this.borderPolygonObj,
+    this.link,
   });
 
   /// The loaded optional border polygon.
@@ -294,4 +297,7 @@ class GuidancePatternWithRefs extends GuidancePattern {
 
   /// The loaded line string.
   final LineStringWithRefs lineStringObj;
+
+  /// The external link to this.
+  final Link? link;
 }

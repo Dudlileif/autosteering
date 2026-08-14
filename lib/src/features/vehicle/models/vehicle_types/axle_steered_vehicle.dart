@@ -44,8 +44,8 @@ sealed class AxleSteeredVehicle extends Vehicle {
     super.connectors,
     super.childConnections,
     super.name,
-    super.uuid,
     super.id,
+    super.link,
     super.createdAt,
     super.lastUpdatedAt,
     super.manufacturerColors,
@@ -618,10 +618,10 @@ sealed class AxleSteeredVehicle extends Vehicle {
     List<Connector>? connectors,
     List<Connection>? childConnections,
     String? name,
-    String? uuid,
     ManufacturerColors? manufacturerColors,
     bool? manualSimulationMode,
     int? id,
+    Link? link,
   });
 
   @override

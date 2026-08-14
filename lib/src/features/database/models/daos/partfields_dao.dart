@@ -20,12 +20,15 @@ import 'package:autosteering/src/features/database/models/models.dart';
 import 'package:autosteering/src/features/database/models/tables/tables.dart';
 import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
+import 'package:rxdart/rxdart.dart';
+import 'package:uuid/uuid.dart';
 
 part 'partfields_dao.drift.dart';
 
 /// A database accessor object for [Partfields] related interactions.
 @DriftAccessor(
   tables: [
+    Links,
     PartfieldGuidanceGroups,
     PartfieldLineStrings,
     PartfieldPoints,
@@ -111,17 +114,20 @@ class PartfieldsDao extends DatabaseAccessor<Database>
     }
     // Points
     {
-      final existingPointIds = partfield.points
+      final existingIds = partfield.points
           .map((p) => p.id)
           .where((id) => id > 0);
 
       final newPoints = partfield.points.where((l) => l.id < 0).toList();
-      final newPointIds = await attachedDatabase.pointsDao.insertPoints(
-        newPoints,
-      );
+      final newIds = switch (newPoints) {
+        [_, ...] => await attachedDatabase.pointsDao.insertPoints(
+          newPoints,
+        ),
+        _ => <int>[],
+      };
       final pointIds = [
-        existingPointIds,
-        newPointIds,
+        existingIds,
+        newIds,
       ].flattenedToList;
       await managers.partfieldPoints.bulkCreate(
         (o) => pointIds.map(
@@ -129,6 +135,16 @@ class PartfieldsDao extends DatabaseAccessor<Database>
         ),
       );
     }
+
+    await managers.links.create(
+      (l) => l(
+        refId: createdPartfield,
+        tableRef: .partfields,
+        name: Value.absentIfNull(partfield.name),
+        linkValue: Value(partfield.link?.linkValue ?? const Uuid().v4()),
+      ),
+      onConflict: DoNothing(),
+    );
 
     Logger.instance.i(
       'Inserted partfield $createdPartfield: ${partfield.name}.',
@@ -138,145 +154,178 @@ class PartfieldsDao extends DatabaseAccessor<Database>
   }
 
   /// Update [partfield] in the database.
-  Future<void> updatePartfield(PartfieldWithRefs partfield) async {
+  Future<void> updatePartfield(Partfield partfield) async {
     await managers.partfields.replace(
       partfield
           .toCompanion(true)
           .copyWith(lastUpdatedAt: Value(DateTime.now())),
     );
-    // GuidanceGroups
-    {
-      final existingIds = partfield.guidanceGroups
-          .map((p) => p.id)
-          .where((id) => id > 0);
+    if (partfield case PartfieldWithRefs()) {
+      // GuidanceGroups
+      {
+        final existingIds = partfield.guidanceGroups
+            .map((p) => p.id)
+            .where((id) => id > 0);
 
-      final newGuidanceGroups = partfield.guidanceGroups
-          .where((l) => l.id < 0)
-          .toList();
-      final newIds = await Future.wait(
-        newGuidanceGroups.map(
-          (guidanceGroup) => attachedDatabase.guidanceGroupsDao
-              .insertGuidanceGroup(guidanceGroup),
-        ),
-      );
-      final ids = [
-        existingIds,
-        newIds,
-      ].flattenedToList;
+        final newGuidanceGroups = partfield.guidanceGroups
+            .where((l) => l.id < 0)
+            .toList();
+        final newIds = await Future.wait(
+          newGuidanceGroups.map(
+            (guidanceGroup) => attachedDatabase.guidanceGroupsDao
+                .insertGuidanceGroup(guidanceGroup),
+          ),
+        );
+        final ids = [
+          existingIds,
+          newIds,
+        ].flattenedToList;
 
-      await managers.partfieldGuidanceGroups
-          .filter(
-            (f) =>
-                f.partfield.id.equals(partfield.id) &
-                f.guidanceGroup.id.not.isIn(ids),
-          )
-          .delete();
+        await managers.partfieldGuidanceGroups
+            .filter(
+              (f) =>
+                  f.partfield.id.equals(partfield.id) &
+                  f.guidanceGroup.id.not.isIn(ids),
+            )
+            .delete();
 
-      await managers.partfieldGuidanceGroups.bulkCreate(
-        (o) => ids.map(
-          (id) => o(partfield: partfield.id, guidanceGroup: id),
-        ),
-        onConflict: DoNothing(),
-      );
-    }
-    // Polygons
-    {
-      final existingIds = partfield.polygons
-          .map((p) => p.id)
-          .where((id) => id > 0);
+        await managers.partfieldGuidanceGroups.bulkCreate(
+          (o) => ids.map(
+            (id) => o(partfield: partfield.id, guidanceGroup: id),
+          ),
+          onConflict: DoNothing(),
+        );
+      }
+      // Polygons
+      {
+        final existingIds = partfield.polygons
+            .map((p) => p.id)
+            .where((id) => id > 0);
 
-      final newPolygons = partfield.polygons.where((l) => l.id < 0).toList();
-      final newIds = await Future.wait(
-        newPolygons.map(
-          (polygon) => attachedDatabase.polygonsDao.insertPolygon(polygon),
-        ),
-      );
-      final ids = [
-        existingIds,
-        newIds,
-      ].flattenedToList;
+        final newPolygons = partfield.polygons.where((l) => l.id < 0).toList();
+        final newIds = await Future.wait(
+          newPolygons.map(
+            (polygon) => attachedDatabase.polygonsDao.insertPolygon(polygon),
+          ),
+        );
+        final ids = [
+          existingIds,
+          newIds,
+        ].flattenedToList;
 
-      await managers.partfieldPolygons
-          .filter(
-            (f) =>
-                f.partfield.id.equals(partfield.id) &
-                f.polygon.id.not.isIn(ids),
-          )
-          .delete();
+        await managers.partfieldPolygons
+            .filter(
+              (f) =>
+                  f.partfield.id.equals(partfield.id) &
+                  f.polygon.id.not.isIn(ids),
+            )
+            .delete();
 
-      await managers.partfieldPoints.bulkCreate(
-        (o) => ids.map(
-          (id) => o(partfield: partfield.id, point: id),
-        ),
-        onConflict: DoNothing(),
-      );
-    }
+        await managers.partfieldPoints.bulkCreate(
+          (o) => ids.map(
+            (id) => o(partfield: partfield.id, point: id),
+          ),
+          onConflict: DoNothing(),
+        );
+      }
 
-    // LineStrings
-    {
-      final existingIds = partfield.lineStrings
-          .map((p) => p.id)
-          .where((id) => id > 0);
+      // LineStrings
+      {
+        final existingIds = partfield.lineStrings
+            .map((p) => p.id)
+            .where((id) => id > 0);
 
-      final newLineStrings = partfield.lineStrings
-          .where((l) => l.id < 0)
-          .toList();
-      final newIds = await Future.wait(
-        newLineStrings.map(
-          (lineString) =>
-              attachedDatabase.lineStringsDao.insertLineString(lineString),
-        ),
-      );
-      final ids = [
-        existingIds,
-        newIds,
-      ].flattenedToList;
+        final newLineStrings = partfield.lineStrings
+            .where((l) => l.id < 0)
+            .toList();
+        final newIds = await Future.wait(
+          newLineStrings.map(
+            (lineString) =>
+                attachedDatabase.lineStringsDao.insertLineString(lineString),
+          ),
+        );
+        final ids = [
+          existingIds,
+          newIds,
+        ].flattenedToList;
 
-      await managers.partfieldLineStrings
-          .filter(
-            (f) =>
-                f.partfield.id.equals(partfield.id) &
-                f.lineString.id.not.isIn(ids),
-          )
-          .delete();
+        await managers.partfieldLineStrings
+            .filter(
+              (f) =>
+                  f.partfield.id.equals(partfield.id) &
+                  f.lineString.id.not.isIn(ids),
+            )
+            .delete();
 
-      await managers.partfieldLineStrings.bulkCreate(
-        (o) => ids.map(
-          (id) => o(partfield: partfield.id, lineString: id),
-        ),
-        onConflict: DoNothing(),
-      );
-    }
-    // Points
-    {
-      final existingIds = partfield.points
-          .map((p) => p.id)
-          .where((id) => id > 0);
+        await managers.partfieldLineStrings.bulkCreate(
+          (o) => ids.map(
+            (id) => o(partfield: partfield.id, lineString: id),
+          ),
+          onConflict: DoNothing(),
+        );
+      }
+      // Points
+      {
+        final existingIds = partfield.points
+            .map((p) => p.id)
+            .where((id) => id > 0);
 
-      final newPoints = partfield.points.where((l) => l.id < 0).toList();
-      final newIds = await attachedDatabase.pointsDao.insertPoints(
-        newPoints,
-      );
-      final ids = [
-        existingIds,
-        newIds,
-      ].flattenedToList;
+        final newPoints = partfield.points.where((l) => l.id < 0).toList();
+        final newIds = switch (newPoints) {
+          [_, ...] => await attachedDatabase.pointsDao.insertPoints(
+            newPoints,
+          ),
+          _ => <int>[],
+        };
+        final ids = [
+          existingIds,
+          newIds,
+        ].flattenedToList;
 
-      await managers.partfieldPoints
-          .filter(
-            (f) =>
-                f.partfield.id.equals(partfield.id) & f.point.id.not.isIn(ids),
-          )
-          .delete();
+        await managers.partfieldPoints
+            .filter(
+              (f) =>
+                  f.partfield.id.equals(partfield.id) &
+                  f.point.id.not.isIn(ids),
+            )
+            .delete();
 
-      await managers.partfieldPoints.bulkCreate(
-        (o) => ids.map(
-          (id) => o(partfield: partfield.id, point: id),
-        ),
-        onConflict: DoNothing(),
-      );
+        await managers.partfieldPoints.bulkCreate(
+          (o) => ids.map(
+            (id) => o(partfield: partfield.id, point: id),
+          ),
+          onConflict: DoNothing(),
+        );
+      }
     }
     Logger.instance.i('Updated partfield ${partfield.id}: ${partfield.name}.');
+  }
+
+  /// Delete partfield with [id] from the database.
+  Future<void> deletePartfield(int id) async {
+    await managers.partfieldGuidanceGroups
+        .filter((f) => f.partfield.id.equals(id))
+        .delete();
+
+    await managers.partfieldPolygons
+        .filter((f) => f.partfield.id.equals(id))
+        .delete();
+
+    await managers.partfieldLineStrings
+        .filter((f) => f.partfield.id.equals(id))
+        .delete();
+
+    await managers.partfieldPoints
+        .filter((f) => f.partfield.id.equals(id))
+        .delete();
+
+    await managers.partfields.filter((p) => p.id.equals(id)).delete();
+
+    await managers.links
+        .filter((l) => l.tableRef.equals(.partfields) & l.refId.equals(id))
+        .delete();
+
+    Logger.instance.i('Deleted partfield $id.');
   }
 
   /// Get the object with [id] from the database. Child objects/refs will also
@@ -322,6 +371,10 @@ class PartfieldsDao extends DatabaseAccessor<Database>
           ),
     );
 
+    final link = await managers.links
+        .filter((l) => l.tableRef.equals(.partfields) & l.refId.equals(id))
+        .getSingleOrNull();
+
     return PartfieldWithRefs(
       partfield: partfield,
       parent: partfield.parentField != null
@@ -342,6 +395,7 @@ class PartfieldsDao extends DatabaseAccessor<Database>
               ])..where(partfieldPoints.partfield.equals(id)))
               .map((row) => row.readTable(points))
               .get(),
+      link: link,
     );
   }
 
@@ -363,4 +417,94 @@ class PartfieldsDao extends DatabaseAccessor<Database>
         )
         .get(),
   );
+
+  /// Watches the object with [id] from the database. Child objects/refs are
+  /// also watched and loaded.
+  Stream<PartfieldWithRefs> watchPartfield(int id) =>
+      CombineLatestStream.combine5(
+        managers.partfields
+            .filter((f) => f.id.equals(id))
+            .watchSingle()
+            .asyncMap(
+              (partfield) async {
+                final link = await managers.links
+                    .filter(
+                      (l) =>
+                          l.tableRef.equals(.partfields) & l.refId.equals(id),
+                    )
+                    .getSingleOrNull();
+
+                return PartfieldWithRefs(
+                  partfield: partfield,
+                  parent: partfield.parentField != null
+                      ? await getPartfield(partfield.parentField!)
+                      : null,
+                  link: link,
+                );
+              },
+            ),
+        managers.partfieldGuidanceGroups
+            .filter((g) => g.partfield.id.equals(id))
+            .map((row) => row.guidanceGroup)
+            .watch()
+            .asyncMap(
+              (ids) async => Future.wait(
+                ids.map(
+                  (id) =>
+                      attachedDatabase.guidanceGroupsDao.getGuidanceGroup(id),
+                ),
+              ),
+            ),
+        managers.partfieldPolygons
+            .filter((g) => g.partfield.id.equals(id))
+            .map((row) => row.polygon)
+            .watch()
+            .asyncMap(
+              (ids) async => Future.wait(
+                ids.map(
+                  (id) => attachedDatabase.polygonsDao.getPolygon(id),
+                ),
+              ),
+            ),
+        managers.partfieldLineStrings
+            .filter((g) => g.partfield.id.equals(id))
+            .map((row) => row.lineString)
+            .watch()
+            .asyncMap(
+              (ids) async => Future.wait(
+                ids.map(
+                  (id) => attachedDatabase.lineStringsDao.getLineString(id),
+                ),
+              ),
+            ),
+        (select(points).join([
+              innerJoin(
+                partfieldPoints,
+                partfieldPoints.point.equalsExp(
+                  points.id,
+                ),
+                useColumns: false,
+              ),
+            ])..where(partfieldPoints.partfield.equals(id)))
+            .map((row) => row.readTable(points))
+            .watch(),
+
+        (partfield, guidanceGroups, polygons, lineStrings, points) =>
+            (partfield, guidanceGroups, polygons, lineStrings, points),
+      ).asyncMap(
+        (values) async {
+          final (partfield, guidanceGroups, polygons, lineStrings, points) =
+              values;
+
+          return PartfieldWithRefs(
+            partfield: partfield,
+            parent: partfield.parent,
+            guidanceGroups: guidanceGroups,
+            polygons: polygons,
+            lineStrings: lineStrings,
+            points: points,
+            link: partfield.link,
+          );
+        },
+      );
 }

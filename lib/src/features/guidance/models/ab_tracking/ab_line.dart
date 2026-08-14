@@ -40,7 +40,7 @@ class ABLine extends ABTracking {
     super.baseLineSidewaysOffset,
     super.correctedBaseLine,
     super.name,
-    super.uuid,
+    super.link,
     super.id,
   }) : assert(
          baseLine.length == 2,
@@ -64,7 +64,7 @@ class ABLine extends ABTracking {
     super.correctedBaseLine,
     super.baseLineSidewaysOffset,
     super.name,
-    super.uuid,
+    super.link,
   }) : super(type: ABTrackingType.abLine) {
     this.lines.addAll(lines ?? {});
     this.finishedOffsets.addAll(finishedOffsets ?? []);
@@ -131,7 +131,12 @@ class ABLine extends ABTracking {
       correctedBaseLine: correctedBaseLine,
       baseLineSidewaysOffset: json['base_line_sideways_offset'] as double?,
       name: json['name'] as String?,
-      uuid: json['uuid'] as String?,
+      link: Link(
+        tableRef: .guidancePatterns,
+        refId: -1,
+        linkValue: json['uuid'] as String? ?? const Uuid().v4(),
+        name: json['name'] as String?,
+      ),
     );
   }
 }

@@ -66,7 +66,7 @@ class _EquipmentWorkedPathsLayerState
       final activationStatus = equipment.sectionActivationStatus;
       final (:sections, :origin, :prevActivePosition) = ref.watch(
         equipmentMapPathsProvider(
-          equipment.id!,
+          equipment.id,
           forMiniMap: widget.forMiniMap,
         ),
       );

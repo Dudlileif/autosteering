@@ -21,6 +21,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:autosteering/src/features/common/common.dart';
+import 'package:autosteering/src/features/database/database.dart' show Link;
 import 'package:autosteering/src/features/guidance/guidance.dart';
 import 'package:autosteering/src/features/vehicle/vehicle.dart';
 import 'package:collection/collection.dart';
@@ -73,9 +74,17 @@ sealed class ABTracking {
     this.name,
     double? baseLineSidewaysOffset,
     this.correctedBaseLine,
-    String? uuid,
-    this.id,
-  }) : uuid = uuid ?? const Uuid().v4(),
+    Link? link,
+    int? id,
+  }) : id = id ?? -1,
+       link =
+           link ??
+           Link(
+             tableRef: .guidancePatterns,
+             refId: -1,
+             linkValue: const Uuid().v4(),
+             name: name,
+           ),
        start = baseLine.first,
        end = baseLine.last,
        baseLineSidewaysOffset = baseLineSidewaysOffset ?? 0,
@@ -124,12 +133,12 @@ sealed class ABTracking {
     return ABLine.fromJson(json);
   }
 
-  /// The local database ID of this.
-  int? id;
+  /// Local database id. If this value is negative, then this object is not
+  /// stored in the database yet.
+  final int id;
 
-  /// The unique identifier for this.
-  @Deprecated('To be removed')
-  final String uuid;
+  /// The external identifier for this.
+  final Link link;
 
   /// Which subtype of [ABTracking] this is.
   final ABTrackingType type;
@@ -1372,7 +1381,7 @@ sealed class ABTracking {
   /// Creates a json compatible structure of the object.
   Map<String, dynamic> toJson() {
     final map = {
-      'uuid': uuid,
+      'uuid': link.linkValue,
       'type': type.name,
       'name': name,
       'base_line': baseLine.map((e) => e.toJson()).toList(),

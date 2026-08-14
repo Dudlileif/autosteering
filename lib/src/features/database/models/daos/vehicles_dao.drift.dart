@@ -6,6 +6,7 @@ mixin _$VehiclesDaoMixin on DatabaseAccessor<Database> {
   $VehiclesTable get vehicles => attachedDatabase.vehicles;
   $ImplementsTable get implements => attachedDatabase.implements;
   $ConnectorsTable get connectors => attachedDatabase.connectors;
+  $LinksTable get links => attachedDatabase.links;
   VehiclesDaoManager get managers => VehiclesDaoManager(this);
 }
 
@@ -18,4 +19,6 @@ class VehiclesDaoManager {
       $$ImplementsTableTableManager(_db.attachedDatabase, _db.implements);
   $$ConnectorsTableTableManager get connectors =>
       $$ConnectorsTableTableManager(_db.attachedDatabase, _db.connectors);
+  $$LinksTableTableManager get links =>
+      $$LinksTableTableManager(_db.attachedDatabase, _db.links);
 }

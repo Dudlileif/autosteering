@@ -36,9 +36,12 @@ class LineStringsDao extends DatabaseAccessor<Database>
       (_) => lineString.toCompanion(true).copyWith(id: const Value.absent()),
     );
 
-    final pointIds = await attachedDatabase.pointsDao.insertPoints(
-      lineString.points,
-    );
+    final pointIds = switch (lineString.points) {
+      [_, ...] => await attachedDatabase.pointsDao.insertPoints(
+        lineString.points,
+      ),
+      _ => <int>[],
+    };
 
     await managers.lineStringPoints.bulkCreate(
       (o) => pointIds.map(

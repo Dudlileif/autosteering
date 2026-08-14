@@ -88,7 +88,7 @@ class VirtualLedBarTesting extends _$VirtualLedBarTesting {
     listenSelf((previous, next) {
       if (next) {
         ref.read(virtualLedBarTestingDistanceProvider.notifier).update(0);
-      } else {
+      } else if (previous != null) {
         ref.invalidate(virtualLedBarTestingDistanceProvider);
       }
     });

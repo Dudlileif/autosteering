@@ -40,7 +40,7 @@ final class Harvester extends AxleSteeredVehicle {
     super.childConnections,
     super.name,
     super.id,
-    super.uuid,
+    super.link,
     super.createdAt,
     super.lastUpdatedAt,
     super.manufacturerColors,
@@ -61,7 +61,12 @@ final class Harvester extends AxleSteeredVehicle {
 
     return Harvester(
       name: info['name'] as String?,
-      uuid: info['uuid'] as String?,
+      link: Link(
+        tableRef: .vehicles,
+        refId: -1,
+        linkValue: info['uuid'] as String? ?? const Uuid().v4(),
+        name: info['name'] as String?,
+      ),
       geometry: AxleSteeredVehicleGeometry(
         length: dimensions['length'] as double,
         width: dimensions['width'] as double,
@@ -142,12 +147,12 @@ final class Harvester extends AxleSteeredVehicle {
     double? nudgeDistance,
     double? wheelsRolledDistance,
     String? name,
-    String? uuid,
     ManufacturerColors? manufacturerColors,
     bool? manualSimulationMode,
     List<Connector>? connectors,
     List<Connection>? childConnections,
     int? id,
+    Link? link,
   }) => Harvester(
     id: id ?? this.id,
     geometry: switch (geometry) {
@@ -171,11 +176,11 @@ final class Harvester extends AxleSteeredVehicle {
     nudgeDistance: nudgeDistance ?? this.nudgeDistance,
     wheelsRolledDistance: wheelsRolledDistance ?? this.wheelsRolledDistance,
     name: name ?? this.name,
-    uuid: uuid ?? this.uuid,
     manufacturerColors: manufacturerColors ?? this.manufacturerColors,
     manualSimulationMode: manualSimulationMode ?? this.manualSimulationMode,
     connectors: connectors ?? this.connectors,
     childConnections: childConnections ?? this.childConnections,
+    link: link ?? this.link,
   )..wheelsRolledDistance = wheelsRolledDistance ?? 0;
 
   @override

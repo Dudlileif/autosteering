@@ -37,11 +37,12 @@ import 'package:autosteering/src/features/database/database.dart';
 import 'package:autosteering/src/features/database/models/tables/tables.dart';
 import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
 
 part 'tasks_dao.drift.dart';
 
 /// A database accessor object for [Tasks] related interactions.
-@DriftAccessor(tables: [Connections, GuidanceAllocations, Tasks])
+@DriftAccessor(tables: [Connections, GuidanceAllocations, Links, Tasks])
 class TasksDao extends DatabaseAccessor<Database> with _$TasksDaoMixin {
   /// A database accessor object for [Tasks] related interactions.
   TasksDao(super.attachedDatabase);
@@ -68,6 +69,16 @@ class TasksDao extends DatabaseAccessor<Database> with _$TasksDaoMixin {
         (connection) =>
             connection.toCompanion(true).copyWith(task: Value(createdTask)),
       ),
+    );
+
+    await managers.links.create(
+      (l) => l(
+        refId: createdTask,
+        tableRef: .tasks,
+        name: Value.absentIfNull(task.name),
+        linkValue: Value(task.link?.linkValue ?? const Uuid().v4()),
+      ),
+      onConflict: DoNothing(),
     );
 
     Logger.instance.i('Inserted task $createdTask: ${task.name}.');
@@ -223,11 +234,16 @@ class TasksDao extends DatabaseAccessor<Database> with _$TasksDaoMixin {
         )
         .get();
 
+    final link = await managers.links
+        .filter((l) => l.tableRef.equals(.tasks) & l.refId.equals(id))
+        .getSingleOrNull();
+
     return TaskWithRefs(
       task: task,
       partfieldObj: partfieldObj,
       guidanceAllocations: guidanceAllocations,
       connections: connections,
+      link: link,
     );
   }
 

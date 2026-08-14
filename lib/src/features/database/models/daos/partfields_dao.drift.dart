@@ -3,6 +3,7 @@
 part of 'partfields_dao.dart';
 
 mixin _$PartfieldsDaoMixin on DatabaseAccessor<Database> {
+  $LinksTable get links => attachedDatabase.links;
   $PartfieldsTable get partfields => attachedDatabase.partfields;
   $PolygonsTable get polygons => attachedDatabase.polygons;
   $GuidanceGroupsTable get guidanceGroups => attachedDatabase.guidanceGroups;
@@ -21,6 +22,8 @@ mixin _$PartfieldsDaoMixin on DatabaseAccessor<Database> {
 class PartfieldsDaoManager {
   final _$PartfieldsDaoMixin _db;
   PartfieldsDaoManager(this._db);
+  $$LinksTableTableManager get links =>
+      $$LinksTableTableManager(_db.attachedDatabase, _db.links);
   $$PartfieldsTableTableManager get partfields =>
       $$PartfieldsTableTableManager(_db.attachedDatabase, _db.partfields);
   $$PolygonsTableTableManager get polygons =>

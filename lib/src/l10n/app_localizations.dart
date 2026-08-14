@@ -962,6 +962,12 @@ abstract class AppLocalizations {
   /// **'Export all'**
   String get exportAll;
 
+  /// No description provided for @exporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting'**
+  String get exporting;
+
   /// No description provided for @exportValue.
   ///
   /// In en, this message translates to:
@@ -1202,6 +1208,12 @@ abstract class AppLocalizations {
   /// **'Import/Export'**
   String get importExport;
 
+  /// No description provided for @importing.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing'**
+  String get importing;
+
   /// No description provided for @importValue.
   ///
   /// In en, this message translates to:
@@ -1357,6 +1369,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Line'**
   String get line;
+
+  /// lineStringType
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, other{Line} polygonExterior{Polygon exterior} polygonInterior{Polygon interior} tramline{Tramline} samplingRoute{Sampling route} guidancePattern{Guidance pattern} drainage{Drainage} fence{Fence} flag{Flag} obstacle{Obstacle}}'**
+  String lineStringType(String type);
 
   /// No description provided for @load.
   ///
@@ -1898,11 +1916,23 @@ abstract class AppLocalizations {
   /// **'Points behind'**
   String get pointsBehind;
 
+  /// pointType
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, flag{Flag} other{Other} fieldAccess{Field access} storage{Storage} obstacle{Obstacle} guidanceReferenceA{Guidance reference A} guidanceReferenceB{Guidance reference B} guidanceReferenceCenter{Guidance reference center} guidancePoint{Guidance point} partfieldReferencePoint{Partfield reference point} homebase{Homebase}}'**
+  String pointType(String type);
+
   /// No description provided for @polygons.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, other{Polygons} zero{Polygons} one{Polygon} two{Polygons} few{Polygons} many{Polygons}}'**
   String polygons(int count);
+
+  /// polygonType
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, partfieldBoundary{Partfield boundary} treatmentZone{Treatment zone} waterSurface{Water surface} building{Building} road{Road} obstacle{Obstacle} flag{Flag} other{Other} mainField{Mainfield} headland{Headland} bufferZone{Buffer zone} windbreak{Windbreak}}'**
+  String polygonType(String type);
 
   /// No description provided for @portNetwork.
   ///
@@ -1915,6 +1945,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Position'**
   String get position;
+
+  /// No description provided for @preparingExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing export'**
+  String get preparingExport;
+
+  /// No description provided for @preparingImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing import'**
+  String get preparingImport;
 
   /// No description provided for @preview.
   ///

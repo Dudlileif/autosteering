@@ -19,6 +19,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:autosteering/src/features/common/common.dart';
+import 'package:autosteering/src/features/database/database.dart';
 import 'package:autosteering/src/features/guidance/guidance.dart';
 import 'package:autosteering/src/features/vehicle/vehicle.dart';
 import 'package:geobase/geobase.dart';
@@ -86,9 +87,17 @@ sealed class PathTracking {
     this.interpolationDistance = 4,
     this.loopMode = PathTrackingLoopMode.none,
     this.name,
-    String? uuid,
-    this.id,
-  }) : uuid = uuid ?? const Uuid().v4() {
+    Link? link,
+    int? id,
+  }) : id = id ?? -1,
+       link =
+           link ??
+           Link(
+             tableRef: .guidancePatterns,
+             refId: -1,
+             linkValue: const Uuid().v4(),
+             name: name,
+           ) {
     interPolateWayPoints();
   }
 
@@ -106,24 +115,34 @@ sealed class PathTracking {
         interpolationDistance: interpolationDistance,
         loopMode: loopMode,
         name: json['name'] as String?,
-        uuid: json['uuid'] as String?,
+        link: Link(
+          tableRef: .guidancePatterns,
+          refId: -1,
+          linkValue: json['uuid'] as String? ?? const Uuid().v4(),
+          name: json['name'] as String?,
+        ),
       ),
       PathTrackingMode.stanley => StanleyPathTracking(
         wayPoints: wayPoints,
         interpolationDistance: interpolationDistance,
         loopMode: loopMode,
         name: json['name'] as String?,
-        uuid: json['uuid'] as String?,
+        link: Link(
+          tableRef: .guidancePatterns,
+          refId: -1,
+          linkValue: json['uuid'] as String? ?? const Uuid().v4(),
+          name: json['name'] as String?,
+        ),
       ),
     };
   }
 
-  /// The local database ID of this.
-  int? id;
+  /// Local database id. If this value is negative, then this object is not
+  /// stored in the database yet.
+  final int id;
 
-  /// The unique identifier for this.
-  @Deprecated('To be removed')
-  final String uuid;
+  /// The external identifier for this.
+  final Link link;
 
   /// Name or description of this.
   String? name;
@@ -425,6 +444,6 @@ sealed class PathTracking {
     'loop_mode': loopMode,
     'interpolation_distance': interpolationDistance,
     'name': name,
-    'uuid': uuid,
+    'uuid': link.linkValue,
   };
 }

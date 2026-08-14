@@ -452,7 +452,9 @@ Future<List<int>> importMissingABTrackingsToDatabase(
 
   final trackingsToAdd = <ABTracking>[];
   for (final tracking in trackings) {
-    if (!guidanceLinks.map((link) => link.linkValue).contains(tracking.uuid)) {
+    if (!guidanceLinks
+        .map((link) => link.linkValue)
+        .contains(tracking.link.linkValue)) {
       trackingsToAdd.add(tracking);
     }
   }
@@ -582,13 +584,12 @@ Future<List<int>> importMissingABTrackingsToDatabase(
       (o) => o(
         tableRef: .guidancePatterns,
         refId: patternId,
-        linkValue: Value(tracking.uuid),
+        linkValue: Value(tracking.link.linkValue),
         name: Value.absentIfNull(tracking.name),
       ),
     );
 
     guidanceLinks.add(link);
-    tracking.id = patternId;
     patternIds.add(patternId);
   }
   return patternIds;
@@ -660,7 +661,7 @@ FutureOr<ABTracking?> importABTracking(
   }
   if (abTracking != null) {
     Logger.instance.i(
-      'Imported AB tracking: ${abTracking.name ?? abTracking.uuid}',
+      'Imported AB tracking: ${abTracking.name ?? abTracking.link.linkValue}',
     );
     ref.read(configuredABTrackingProvider.notifier).update(abTracking);
     ref.read(showABTrackingProvider.notifier).update(value: true);

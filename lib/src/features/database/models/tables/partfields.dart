@@ -51,6 +51,7 @@ class PartfieldWithRefs extends Partfield {
     List<PolygonWithRefs>? polygons,
     List<LineStringWithRefs>? lineStrings,
     List<Point>? points,
+    Link? link,
   }) => PartfieldWithRefs._(
     id: partfield.id,
     parentField: partfield.parentField,
@@ -63,6 +64,7 @@ class PartfieldWithRefs extends Partfield {
     polygons: polygons ?? [],
     lineStrings: lineStrings ?? [],
     points: points ?? [],
+    link: link,
   );
 
   const PartfieldWithRefs._({
@@ -77,6 +79,7 @@ class PartfieldWithRefs extends Partfield {
     this.polygons = const [],
     this.lineStrings = const [],
     this.points = const [],
+    this.link,
   });
 
   /// The loaded optional parent partfield.
@@ -93,4 +96,7 @@ class PartfieldWithRefs extends Partfield {
 
   /// The loaded points.
   final List<Point> points;
+
+  /// The external link to this.
+  final Link? link;
 }

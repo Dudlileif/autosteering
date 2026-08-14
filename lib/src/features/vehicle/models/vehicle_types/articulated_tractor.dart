@@ -26,6 +26,7 @@ final class ArticulatedTractor extends Vehicle {
   /// at a pivot point.
   ArticulatedTractor({
     required ArticulatedVehicleGeometry geometry,
+    super.link,
     super.imu,
     super.was,
     super.gnssAntennaConfig,
@@ -43,7 +44,6 @@ final class ArticulatedTractor extends Vehicle {
     super.connectors,
     super.childConnections,
     super.name,
-    super.uuid,
     super.id,
     super.createdAt,
     super.lastUpdatedAt,
@@ -65,7 +65,12 @@ final class ArticulatedTractor extends Vehicle {
 
     return ArticulatedTractor(
       name: info['name'] as String?,
-      uuid: info['uuid'] as String?,
+      link: Link(
+        tableRef: .vehicles,
+        refId: -1,
+        linkValue: info['uuid'] as String? ?? const Uuid().v4(),
+        name: info['name'] as String?,
+      ),
       geometry: ArticulatedVehicleGeometry(
         length: dimensions['length'] as double,
         width: dimensions['width'] as double,
@@ -739,10 +744,10 @@ final class ArticulatedTractor extends Vehicle {
     List<Connector>? connectors,
     List<Connection>? childConnections,
     String? name,
-    String? uuid,
     ManufacturerColors? manufacturerColors,
     bool? manualSimulationMode,
     int? id,
+    Link? link,
   }) => ArticulatedTractor(
     id: id ?? this.id,
     geometry: switch (geometry) {
@@ -768,9 +773,9 @@ final class ArticulatedTractor extends Vehicle {
     connectors: connectors ?? this.connectors,
     childConnections: childConnections ?? this.childConnections,
     name: name ?? this.name,
-    uuid: uuid ?? this.uuid,
     manufacturerColors: manufacturerColors ?? this.manufacturerColors,
     manualSimulationMode: manualSimulationMode ?? this.manualSimulationMode,
+    link: link ?? this.link,
   )..wheelsRolledDistance = wheelsRolledDistance ?? 0;
 
   @override

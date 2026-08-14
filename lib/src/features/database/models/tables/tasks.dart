@@ -55,6 +55,7 @@ class TaskWithRefs extends Task {
     PartfieldWithRefs? partfieldObj,
     List<ConnectionWithRefs>? connections,
     List<GuidanceAllocationWithRefs>? guidanceAllocations,
+    Link? link,
   }) => TaskWithRefs._(
     id: task.id,
     name: task.name,
@@ -67,6 +68,7 @@ class TaskWithRefs extends Task {
     partfieldObj: partfieldObj,
     connections: connections ?? [],
     guidanceAllocations: guidanceAllocations ?? [],
+    link: link,
   );
 
   const TaskWithRefs._({
@@ -81,6 +83,7 @@ class TaskWithRefs extends Task {
     this.partfieldObj,
     this.connections = const [],
     this.guidanceAllocations = const [],
+    this.link,
   });
 
   /// The loaded optional partfield.
@@ -91,4 +94,7 @@ class TaskWithRefs extends Task {
 
   /// The loaded guidance allocations.
   final List<GuidanceAllocationWithRefs> guidanceAllocations;
+
+  /// The external link to this.
+  final Link? link;
 }

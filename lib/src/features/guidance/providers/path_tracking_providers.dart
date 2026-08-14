@@ -286,7 +286,9 @@ Future<List<int>> importMissingPathTrackingsToDatabase(
 
   final trackingsToAdd = <PathTracking>[];
   for (final tracking in trackings) {
-    if (!guidanceLinks.map((link) => link.linkValue).contains(tracking.uuid)) {
+    if (!guidanceLinks
+        .map((link) => link.linkValue)
+        .contains(tracking.link.linkValue)) {
       trackingsToAdd.add(tracking);
     }
   }
@@ -349,13 +351,12 @@ Future<List<int>> importMissingPathTrackingsToDatabase(
       (o) => o(
         tableRef: .guidancePatterns,
         refId: patternId,
-        linkValue: Value(tracking.uuid),
+        linkValue: Value(tracking.link.linkValue),
         name: Value.absentIfNull(tracking.name),
       ),
     );
 
     guidanceLinks.add(link);
-    tracking.id = patternId;
     patternIds.add(patternId);
   }
   return patternIds;
@@ -427,7 +428,7 @@ FutureOr<PathTracking?> importPathTracking(
   }
   if (pathTracking != null) {
     Logger.instance.i(
-      'Imported Path tracking: ${pathTracking.name ?? pathTracking.uuid}',
+      '''Imported Path tracking: ${pathTracking.name ?? pathTracking.link.linkValue}''',
     );
     ref.read(configuredPathTrackingProvider.notifier).update(pathTracking);
     ref.read(showPathTrackingProvider.notifier).update(value: true);

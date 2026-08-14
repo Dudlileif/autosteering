@@ -82,7 +82,7 @@ class DebugEquipmentTravelledPathList
     if (ref.watch(debugEquipmentTravelledPathProvider)) {
       ref.listen(allEquipmentsProvider, (prev, next) {
         for (final equipment in next.values) {
-          add(equipment.id!, equipment.position.latLng);
+          add(equipment.id, equipment.position.latLng);
         }
       });
     }

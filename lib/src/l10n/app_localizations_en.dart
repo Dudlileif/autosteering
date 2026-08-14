@@ -588,6 +588,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportAll => 'Export all';
 
   @override
+  String get exporting => 'Exporting';
+
+  @override
   String exportValue(String value) {
     return 'Export $value';
   }
@@ -753,6 +756,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importExport => 'Import/Export';
 
   @override
+  String get importing => 'Importing';
+
+  @override
   String importValue(String value) {
     return 'Import $value';
   }
@@ -847,6 +853,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get line => 'Line';
+
+  @override
+  String lineStringType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'other': 'Line',
+        'polygonExterior': 'Polygon exterior',
+        'polygonInterior': 'Polygon interior',
+        'tramline': 'Tramline',
+        'samplingRoute': 'Sampling route',
+        'guidancePattern': 'Guidance pattern',
+        'drainage': 'Drainage',
+        'fence': 'Fence',
+        'flag': 'Flag',
+        'obstacle': 'Obstacle',
+      },
+    );
+    return '$_temp0';
+  }
 
   @override
   String get load => 'Load';
@@ -1215,6 +1241,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pointsBehind => 'Points behind';
 
   @override
+  String pointType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'flag': 'Flag',
+        'other': 'Other',
+        'fieldAccess': 'Field access',
+        'storage': 'Storage',
+        'obstacle': 'Obstacle',
+        'guidanceReferenceA': 'Guidance reference A',
+        'guidanceReferenceB': 'Guidance reference B',
+        'guidanceReferenceCenter': 'Guidance reference center',
+        'guidancePoint': 'Guidance point',
+        'partfieldReferencePoint': 'Partfield reference point',
+        'homebase': 'Homebase',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String polygons(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1230,10 +1277,38 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String polygonType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'partfieldBoundary': 'Partfield boundary',
+        'treatmentZone': 'Treatment zone',
+        'waterSurface': 'Water surface',
+        'building': 'Building',
+        'road': 'Road',
+        'obstacle': 'Obstacle',
+        'flag': 'Flag',
+        'other': 'Other',
+        'mainField': 'Mainfield',
+        'headland': 'Headland',
+        'bufferZone': 'Buffer zone',
+        'windbreak': 'Windbreak',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get portNetwork => 'Port';
 
   @override
   String get position => 'Position';
+
+  @override
+  String get preparingExport => 'Preparing export';
+
+  @override
+  String get preparingImport => 'Preparing import';
 
   @override
   String get preview => 'Preview';

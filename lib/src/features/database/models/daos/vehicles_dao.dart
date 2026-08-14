@@ -42,7 +42,7 @@ import 'package:drift/drift.dart';
 part 'vehicles_dao.drift.dart';
 
 /// A database accessor object for [Vehicles] related interactions.
-@DriftAccessor(tables: [Connectors, Vehicles])
+@DriftAccessor(tables: [Connectors, Links, Vehicles])
 class VehiclesDao extends DatabaseAccessor<Database> with _$VehiclesDaoMixin {
   /// A database accessor object for [Vehicles] related interactions.
   VehiclesDao(super.attachedDatabase);
@@ -89,6 +89,17 @@ class VehiclesDao extends DatabaseAccessor<Database> with _$VehiclesDaoMixin {
         ),
       ),
     );
+
+    await managers.links.create(
+      (l) => l(
+        refId: vehicleId,
+        tableRef: .vehicles,
+        name: Value.absentIfNull(vehicle.name),
+        linkValue: Value(vehicle.link.linkValue),
+      ),
+      onConflict: DoNothing(),
+    );
+
     Logger.instance.i(
       '''Inserted vehicle $vehicleId: ${vehicle.name}, ${vehicle.type} with ${vehicle.connectors.length} connectors.''',
     );
@@ -166,28 +177,50 @@ class VehiclesDao extends DatabaseAccessor<Database> with _$VehiclesDaoMixin {
 
   /// Get the object with [id] from the database. Child objects/refs will also
   /// be loaded.
-  Future<Vehicle> getVehicle(int id) async => managers.vehicles
-      .filter((v) => v.id.equals(id))
-      .withReferences((prefetch) => prefetch(connectorVehicle: true))
-      .map(
-        (row) =>
-            row.$1.copyWith(connectors: row.$2.connectorVehicle.prefetchedData),
-      )
-      .getSingle();
+  Future<Vehicle> getVehicle(int id) async {
+    final vehicle = await managers.vehicles
+        .filter((v) => v.id.equals(id))
+        .withReferences((prefetch) => prefetch(connectorVehicle: true))
+        .map(
+          (row) => row.$1.copyWith(
+            connectors: row.$2.connectorVehicle.prefetchedData,
+          ),
+        )
+        .getSingle();
+
+    final link = await managers.links
+        .filter((l) => l.tableRef.equals(.vehicles) & l.refId.equals(id))
+        .getSingleOrNull();
+
+    return vehicle.copyWith(link: link);
+  }
 
   /// Get the last used vehicle from the database, otherwise the last
   /// created/updated. Child objects/refs will also be loaded.
-  Future<Vehicle?> get getLastUsedVehicle => managers.vehicles
-      .orderBy(
-        (vehicle) => vehicle.lastUpdatedAt.desc() & vehicle.createdAt.desc(),
-      )
-      .withReferences((prefetch) => prefetch(connectorVehicle: true))
-      .limit(1)
-      .map(
-        (row) =>
-            row.$1.copyWith(connectors: row.$2.connectorVehicle.prefetchedData),
-      )
-      .getSingleOrNull();
+  Future<Vehicle?> get getLastUsedVehicle async {
+    final vehicle = await managers.vehicles
+        .orderBy(
+          (vehicle) => vehicle.lastUpdatedAt.desc() & vehicle.createdAt.desc(),
+        )
+        .withReferences((prefetch) => prefetch(connectorVehicle: true))
+        .limit(1)
+        .map(
+          (row) => row.$1.copyWith(
+            connectors: row.$2.connectorVehicle.prefetchedData,
+          ),
+        )
+        .getSingleOrNull();
+
+    if (vehicle != null) {
+      final link = await managers.links
+          .filter(
+            (l) => l.tableRef.equals(.vehicles) & l.refId.equals(vehicle.id),
+          )
+          .getSingleOrNull();
+      return vehicle.copyWith(link: link);
+    }
+    return null;
+  }
 
   /// Get objects from the database. [limit], [offset] and [orderBy] can be
   /// set to alter the query.

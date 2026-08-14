@@ -15,12 +15,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Autosteering.  If not, see <https://www.gnu.org/licenses/>.
 
+import 'package:autosteering/src/features/database/database.dart' show Link;
 import 'package:autosteering/src/features/equipment/equipment.dart';
 import 'package:autosteering/src/features/hitching/hitching.dart';
 import 'package:autosteering/src/features/vehicle/models/models.dart';
 import 'package:collection/collection.dart';
 import 'package:geobase/geobase.dart';
-import 'package:uuid/uuid.dart';
 
 //?: make this sealed/final for vehicle and equipment
 
@@ -31,25 +31,25 @@ abstract class Hitchable {
   /// giving them parent <-> children relations.
   ///
   /// Give a [name] to make it easier to identify in the UI.
-  /// If a [uuid] is not supplied, a new one will be generated.
+  /// If a [link] is not supplied, a new one will be generated.
   Hitchable({
+    required this.link,
     this.name,
     this.connectors = const [],
     this.childConnections = const [],
-    this.id,
-    @Deprecated('To be removed') String? uuid,
+    int? id,
     DateTime? createdAt,
     DateTime? lastUpdatedAt,
-  }) : uuid = uuid ?? const Uuid().v4(),
+  }) : id = id ?? -1,
        createdAt = createdAt ?? DateTime.now(),
        lastUpdatedAt = lastUpdatedAt ?? DateTime.now();
 
-  /// Local database id;
-  final int? id;
+  /// Local database id. If this value is negative, then this object is not
+  /// stored in the database yet.
+  final int id;
 
-  /// A unique identifier for every [Hitchable].
-  @Deprecated('To be removed')
-  String? uuid;
+  /// The external link to this.
+  final Link link;
 
   /// The name/id of this.
   String? name;
@@ -160,8 +160,8 @@ abstract class Hitchable {
       )..parentConnection = null;
       childConnections.removeWhere(
         (connection) =>
-            connection.child.uuid == childToAttach.uuid &&
-            connection.parent.uuid == uuid,
+            connection.child.link.linkValue == childToAttach.link.linkValue &&
+            connection.parent.link.linkValue == link.linkValue,
       );
     }
     final connection = Connection(
@@ -264,7 +264,7 @@ abstract class Hitchable {
     foundChild?.parentConnection = null;
   }
 
-  /// Detaches all children from the child with given [uuid] from the hierarchy.
+  /// Detaches all children from the child with given [id] from the hierarchy.
   void detachAllFrom(int? id, {bool isVehicle = false}) {
     final foundChild = switch (this) {
       Vehicle(id: final vehicleId) when isVehicle && vehicleId == id => this,
@@ -325,7 +325,8 @@ abstract class Hitchable {
     List<Connector>? connectors,
     List<Connection>? childConnections,
     String? name,
-    String? uuid,
+    Link? link,
+    int? id,
   });
 
   /// Converts the object to a json compatible structure.

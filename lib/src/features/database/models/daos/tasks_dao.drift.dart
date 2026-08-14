@@ -13,6 +13,7 @@ mixin _$TasksDaoMixin on DatabaseAccessor<Database> {
   $GuidanceGroupsTable get guidanceGroups => attachedDatabase.guidanceGroups;
   $GuidanceAllocationsTable get guidanceAllocations =>
       attachedDatabase.guidanceAllocations;
+  $LinksTable get links => attachedDatabase.links;
   TasksDaoManager get managers => TasksDaoManager(this);
 }
 
@@ -43,4 +44,6 @@ class TasksDaoManager {
         _db.attachedDatabase,
         _db.guidanceAllocations,
       );
+  $$LinksTableTableManager get links =>
+      $$LinksTableTableManager(_db.attachedDatabase, _db.links);
 }

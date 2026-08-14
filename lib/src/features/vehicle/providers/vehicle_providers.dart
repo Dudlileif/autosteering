@@ -106,8 +106,7 @@ FutureOr<void> exportVehicle(
 }) async => ref.watch(
   exportJsonToFileDirectoryProvider(
     object: vehicle,
-    fileName:
-        overrideName ?? vehicle.name ?? vehicle.uuid ?? 'vehicle_${vehicle.id}',
+    fileName: overrideName ?? vehicle.name ?? vehicle.link.linkValue,
     folder: 'vehicles',
     downloadIfWeb: downloadIfWeb,
     dialogTitle: dialogTitle,
@@ -132,7 +131,7 @@ FutureOr<List<Vehicle>> savedVehicles(Ref ref) async => await ref
       for (final vehicle in vehicles) {
         if (!vehicleLinks
             .map((link) => link.linkValue)
-            .contains(vehicle.uuid)) {
+            .contains(vehicle.link.linkValue)) {
           vehiclesToAddToDatabase.add(vehicle);
         }
       }
@@ -142,7 +141,7 @@ FutureOr<List<Vehicle>> savedVehicles(Ref ref) async => await ref
           (o) => o(
             tableRef: .vehicles,
             refId: vehicleId,
-            linkValue: Value.absentIfNull(vehicle.uuid),
+            linkValue: Value.absentIfNull(vehicle.link.linkValue),
             name: Value.absentIfNull(vehicle.name),
           ),
         );
@@ -153,7 +152,7 @@ FutureOr<List<Vehicle>> savedVehicles(Ref ref) async => await ref
           (vehicle) async {
             final id = vehicleLinks
                 .firstWhereOrNull(
-                  (link) => link.linkValue == vehicle.uuid,
+                  (link) => link.linkValue == vehicle.link.linkValue,
                 )
                 ?.refId;
             return vehicle.copyWith(
@@ -177,8 +176,7 @@ FutureOr<void> deleteVehicle(
   String? overrideName,
 }) async => ref.watch(
   deleteJsonFromFileDirectoryProvider(
-    fileName:
-        overrideName ?? vehicle.name ?? vehicle.uuid ?? 'vehicle_${vehicle.id}',
+    fileName: overrideName ?? vehicle.name ?? vehicle.link.linkValue,
     folder: 'vehicles',
   ).future,
 );
@@ -257,17 +255,11 @@ FutureOr<Vehicle?> importVehicle(Ref ref, {required String dialogTitle}) async {
         final vehicleLinks = await database.managers.links
             .filter((link) => link.tableRef.equals(.vehicles))
             .get();
-        if (!vehicleLinks.any((link) => link.linkValue == vehicle!.uuid)) {
-          final vehicleId = await database.vehiclesDao.insertVehicle(vehicle);
-          final link = await database.managers.links.createReturning(
-            (o) => o(
-              tableRef: .vehicles,
-              refId: vehicleId,
-              linkValue: Value.absentIfNull(vehicle!.uuid),
-              name: Value.absentIfNull(vehicle.name),
-            ),
-          );
-          vehicleLinks.add(link);
+        if (!vehicleLinks.any(
+          (link) => link.linkValue == vehicle!.link.linkValue,
+        )) {
+          final id = await database.vehiclesDao.insertVehicle(vehicle);
+          vehicle = await database.vehiclesDao.getVehicle(id);
         }
       } on Exception catch (error, stackTrace) {
         Logger.instance.w(
@@ -288,7 +280,9 @@ FutureOr<Vehicle?> importVehicle(Ref ref, {required String dialogTitle}) async {
     }
   }
   if (vehicle != null) {
-    Logger.instance.i('Imported vehicle: ${vehicle.name ?? vehicle.uuid}.');
+    Logger.instance.i(
+      'Imported vehicle: ${vehicle.name ?? vehicle.link.linkValue}.',
+    );
     final position = ref.watch(
       mainVehicleProvider.select((value) => value.position),
     );

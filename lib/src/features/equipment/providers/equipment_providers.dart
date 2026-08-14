@@ -29,7 +29,6 @@ import 'package:autosteering/src/features/map/map.dart';
 import 'package:autosteering/src/features/vehicle/vehicle.dart';
 import 'package:autosteering/src/features/work_session/work_session.dart';
 import 'package:collection/collection.dart';
-import 'package:drift/drift.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geobase/geobase.dart';
@@ -70,11 +69,11 @@ class AllEquipments extends _$AllEquipments {
       final toRemove = <int>[];
       for (final equipment in next.values) {
         if (equipment.parentConnection == null) {
-          toRemove.add(equipment.id!);
+          toRemove.add(equipment.id);
         }
-        if (ref.exists(equipmentPathsProvider(equipment.id!))) {
+        if (ref.exists(equipmentPathsProvider(equipment.id))) {
           ref
-              .read(equipmentPathsProvider(equipment.id!).notifier)
+              .read(equipmentPathsProvider(equipment.id).notifier)
               .update(equipment);
         }
       }
@@ -94,7 +93,7 @@ class AllEquipments extends _$AllEquipments {
   void update(Hitchable equipment) => Future(
     () => state = Map.of(state)
       ..update(
-        equipment.id!,
+        equipment.id,
         (value) => equipment as Equipment,
         ifAbsent: () => equipment as Equipment,
       ),
@@ -109,10 +108,10 @@ class AllEquipments extends _$AllEquipments {
   /// Clear all the painted areas for all the equipments.
   void clearPaintedArea() => Future(() {
     for (final equipment in state.values) {
-      ref.read(equipmentPathsProvider(equipment.id!).notifier).clear();
+      ref.read(equipmentPathsProvider(equipment.id).notifier).clear();
       ref
           .read(activeWorkSessionProvider.notifier)
-          .deleteLogRecordsFile(equipment.id!);
+          .deleteLogRecordsFile(equipment.id);
     }
     ref.read(equipmentWorkedAreaProvider.notifier).clear();
     ref.read(activeWorkSessionProvider.notifier).updateStartTime(null);
@@ -481,7 +480,7 @@ class EquipmentPaths extends _$EquipmentPaths {
 // and recalculating all the paths when they change.
 
 /// A provider for the map screen points for the worked paths for the given
-/// [Equipment.uuid].
+/// [Equipment.id].
 @riverpod
 class EquipmentMapPaths extends _$EquipmentMapPaths {
   late Offset _origin;
@@ -657,11 +656,7 @@ Future<void> exportEquipment(
 }) async => ref.watch(
   exportJsonToFileDirectoryProvider(
     object: equipment,
-    fileName:
-        overrideName ??
-        equipment.name ??
-        equipment.uuid ??
-        'equipment_${equipment.id}',
+    fileName: overrideName ?? equipment.name ?? equipment.link.linkValue,
     folder: 'equipment',
     downloadIfWeb: downloadIfWeb,
     dialogTitle: dialogTitle,
@@ -690,41 +685,15 @@ FutureOr<List<Equipment>> savedEquipments(Ref ref) async => await ref
       for (final implement in implements) {
         if (!implementLinks
             .map((link) => link.linkValue)
-            .contains(implement.uuid)) {
+            .contains(implement.link.linkValue)) {
           implementsToAddToDatabase.add(implement);
         }
       }
       for (final implement in implementsToAddToDatabase) {
-        final implementId = await database.implementsDao.insertImplement(
-          implement,
-        );
-
-        final link = await database.managers.links.createReturning(
-          (o) => o(
-            tableRef: .implements,
-            refId: implementId,
-            linkValue: Value.absentIfNull(implement.uuid),
-            name: Value.absentIfNull(implement.name),
-          ),
-        );
-        implementLinks.add(link);
+        await database.implementsDao.insertImplement(implement);
       }
 
-      return Future.wait(
-        implements.map(
-          (implement) async {
-            final id = implementLinks
-                .firstWhereOrNull((link) => link.linkValue == implement.uuid)
-                ?.refId;
-            return implement.copyWith(
-              id: id,
-              connectors: await database.managers.connectors
-                  .filter((connector) => connector.implement.id.equals(id))
-                  .get(),
-            );
-          },
-        ).toList(),
-      );
+      return implements;
     });
 
 /// A provider for deleting [equipment] from the user file system.
@@ -737,11 +706,7 @@ Future<void> deleteEquipment(
   String? overrideName,
 }) async => ref.watch(
   deleteJsonFromFileDirectoryProvider(
-    fileName:
-        overrideName ??
-        equipment.name ??
-        equipment.uuid ??
-        'equipment_${equipment.id}',
+    fileName: overrideName ?? equipment.name ?? equipment.link.linkValue,
     folder: 'equipment',
   ).future,
 );
@@ -768,6 +733,16 @@ FutureOr<Equipment?> importEquipment(
       try {
         final json = jsonDecode(String.fromCharCodes(data));
         equipment = Equipment.fromJson(Map<String, dynamic>.from(json as Map));
+        final database = ref.watch(databaseProvider);
+        final implementLinks = await database.managers.links
+            .filter((link) => link.tableRef.equals(.implements))
+            .get();
+        if (!implementLinks.any(
+          (link) => link.linkValue == equipment!.link.linkValue,
+        )) {
+          final id = await database.implementsDao.insertImplement(equipment);
+          equipment = await database.implementsDao.getImplement(id);
+        }
       } on Exception catch (error, stackTrace) {
         Logger.instance.w(
           'Failed to import equipment.',
@@ -790,7 +765,7 @@ FutureOr<Equipment?> importEquipment(
   }
   if (equipment != null) {
     Logger.instance.i(
-      'Imported equipment: ${equipment.name ?? equipment.uuid}.',
+      'Imported equipment: ${equipment.name ?? equipment.link.linkValue}.',
     );
     ref.read(loadedEquipmentProvider.notifier).update(equipment);
     await ref.watch(insertImplementProvider(equipment).future);

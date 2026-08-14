@@ -167,7 +167,7 @@ final class VirtualLedBarTestingProvider
 }
 
 String _$virtualLedBarTestingHash() =>
-    r'53c1979ff9d5c8abcf6276282e2cda455e4c5be8';
+    r'2698a5417b591bfdf36f8ad831038c3071cf2161';
 
 /// A provider for whether we're testing the virtual LED bar with
 /// [VirtualLedBarTestingDistance].

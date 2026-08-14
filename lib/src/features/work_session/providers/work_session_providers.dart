@@ -51,18 +51,18 @@ class ActiveWorkSession extends _$ActiveWorkSession {
     if (state != null) {
       for (final equipment
           in state!.equipmentSetup!.allAttached.cast<Equipment>()) {
-        if (equipment.id != null) {
+        if (equipment.id > 0) {
           if (state!.equipmentLogs[equipment.id] == null ||
               state!.equipmentLogs[equipment.id]!.isEmpty) {
             if (ref.read(
               equipmentLogRecordsProvider(
-                equipment.id!,
+                equipment.id,
               ).select((value) => value != null && value.isNotEmpty),
             )) {
               unawaited(
                 setEquipmentLogRecords(
-                  equipment.id!,
-                  ref.read(equipmentLogRecordsProvider(equipment.id!)) ?? [],
+                  equipment.id,
+                  ref.read(equipmentLogRecordsProvider(equipment.id)) ?? [],
                 ),
               );
             }
@@ -125,7 +125,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
     state = state
       ?..abTracking =
           (state?.abTracking
-            ?..removeWhere((element) => element.uuid == uuid)) ??
+            ?..removeWhere((element) => element.link.linkValue == uuid)) ??
           [];
     if (state != null) {
       ref.read(saveWorkSessionProvider(state!));
@@ -135,7 +135,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
   /// Removes the [PathTracking] with [uuid] from [WorkSession.pathTracking].
   void removePathTracking(String uuid) => Future(() {
     final newState = state
-      ?..pathTracking.removeWhere((element) => element.uuid == uuid);
+      ?..pathTracking.removeWhere((element) => element.link.linkValue == uuid);
     state = newState;
     if (state != null) {
       ref.read(saveWorkSessionProvider(state!));
@@ -146,7 +146,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
   void updateABTracking(ABTracking tracking) => Future(() {
     if (state != null) {
       final index = state?.abTracking.indexWhere(
-        (element) => element.uuid == tracking.uuid,
+        (element) => element.link.linkValue == tracking.link.linkValue,
       );
       var changed = false;
       if (index != null && index >= 0) {
@@ -174,7 +174,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
   void updatePathTracking(PathTracking tracking) => Future(() {
     if (state != null) {
       final index = state?.pathTracking.indexWhere(
-        (element) => element.uuid == tracking.uuid,
+        (element) => element.link.linkValue == tracking.link.linkValue,
       );
       var changed = false;
       if (index != null && index >= 0) {
@@ -310,7 +310,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
           in workSession.equipmentSetup!.allAttached.cast<Equipment>()) {
         final equipmentId = equipmentLinks
             .firstWhereOrNull(
-              (link) => link.linkValue == equipment.uuid,
+              (link) => link.linkValue == equipment.link.linkValue,
             )
             ?.refId;
         if (equipmentId != null) {
@@ -321,7 +321,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
               'work_sessions',
               workSession.name ?? workSession.uuid,
               'equipment_logs',
-              '${equipment.uuid}.log',
+              '${equipment.link.linkValue}.log',
             );
             final fileUuid = File(fileNameUuid);
 
@@ -339,7 +339,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
                   .toList();
               if (records.isNotEmpty) {
                 workSession.equipmentLogsUuids.update(
-                  equipment.uuid!,
+                  equipment.link.linkValue,
                   (oldRecords) => oldRecords.isEmpty
                       ? [...records]
                       : [
@@ -401,7 +401,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
                 .toList();
             if (records.isNotEmpty) {
               workSession.equipmentLogs.update(
-                equipment.id!,
+                equipment.id,
                 (oldRecords) => oldRecords.isEmpty
                     ? [...records]
                     : [
@@ -420,7 +420,7 @@ class ActiveWorkSession extends _$ActiveWorkSession {
             );
 
             ref
-                .read(equipmentPathsProvider(equipment.id!).notifier)
+                .read(equipmentPathsProvider(equipment.id).notifier)
                 .updateFromLogRecords(
                   records: records,
                   equipment: equipment,
@@ -675,7 +675,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
             (element) => element.field != null,
           )) {
             if (fieldLinks.none(
-                  (link) => link.linkValue == session.field!.uuid,
+                  (link) => link.linkValue == session.field!.link.linkValue,
                 ) &&
                 savedFields.none(
                   (field) => field.id == session.field!.id,
@@ -707,7 +707,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
             (element) => element.field != null,
           )) {
             for (final link in updatedLinks) {
-              if (link.linkValue == session.field!.uuid) {
+              if (link.linkValue == session.field!.link.linkValue) {
                 session.field = session.field!.copyWith(
                   id: link.refId,
                 );
@@ -751,7 +751,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                 equipment.copyWith(
                   id: equipmentLinks
                       .firstWhereOrNull(
-                        (link) => link.linkValue == equipment.uuid,
+                        (link) => link.linkValue == equipment.link.linkValue,
                       )
                       ?.refId,
                 ),
@@ -763,7 +763,10 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
           if (!taskLinks.any((link) => link.linkValue == session.uuid)) {
             final fieldId = await database.managers.links
                 .filter((link) => link.tableRef.equals(.partfields))
-                .filter((link) => link.linkValue.equals(session.field?.uuid))
+                .filter(
+                  (link) =>
+                      link.linkValue.equals(session.field?.link.linkValue),
+                )
                 .map((link) => link.refId)
                 .getSingleOrNull();
 
@@ -797,8 +800,8 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                   .filter((link) => link.tableRef.equals(.guidancePatterns))
                   .filter(
                     (link) => link.linkValue.isIn([
-                      ...session.abTracking.map((t) => t.uuid),
-                      ...session.pathTracking.map((t) => t.uuid),
+                      ...session.abTracking.map((t) => t.link.linkValue),
+                      ...session.pathTracking.map((t) => t.link.linkValue),
                     ]),
                   )
                   .map((link) => link.refId)
@@ -830,7 +833,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                       database.links,
                       database.links.tableRef.equalsValue(.vehicles) &
                           database.links.linkValue.equals(
-                            session.vehicle!.uuid!,
+                            session.vehicle!.link.linkValue,
                           ) &
                           database.links.refId.equalsExp(
                             database.connectors.vehicle,
@@ -848,7 +851,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                         database.links,
                         database.links.tableRef.equalsValue(.implements) &
                             database.links.linkValue.equals(
-                              child.uuid!,
+                              child.link.linkValue,
                             ) &
                             database.links.refId.equalsExp(
                               database.connectors.implement,
@@ -885,7 +888,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                     .get();
                 final equipmentId = equipmentLinks
                     .firstWhereOrNull(
-                      (link) => link.linkValue == equipment.uuid,
+                      (link) => link.linkValue == equipment.link.linkValue,
                     )
                     ?.refId;
                 if (equipmentId != null) {
@@ -896,7 +899,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                       'work_sessions',
                       session.name ?? session.uuid,
                       'equipment_logs',
-                      '${equipment.uuid}.log',
+                      '${equipment.link.linkValue}.log',
                     );
                     final fileUuid = File(fileNameUuid);
 
@@ -916,7 +919,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                           .toList();
                       if (records.isNotEmpty) {
                         session.equipmentLogsUuids.update(
-                          equipment.uuid!,
+                          equipment.link.linkValue,
                           (oldRecords) => oldRecords.isEmpty
                               ? [...records]
                               : [
@@ -1075,7 +1078,7 @@ FutureOr<WorkSession?> importWorkSession(
         final records = workSession.equipmentLogs[equipment.id];
         if (records != null) {
           ref
-              .read(equipmentPathsProvider(equipment.id!).notifier)
+              .read(equipmentPathsProvider(equipment.id).notifier)
               .updateFromLogRecords(
                 records: records,
                 equipment: equipment,

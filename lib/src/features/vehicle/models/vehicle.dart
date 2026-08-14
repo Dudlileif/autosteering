@@ -20,6 +20,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:autosteering/src/features/common/common.dart';
+import 'package:autosteering/src/features/database/database.dart' show Link;
 import 'package:autosteering/src/features/gnss/gnss.dart';
 import 'package:autosteering/src/features/guidance/guidance.dart';
 import 'package:autosteering/src/features/hardware/hardware.dart';
@@ -30,6 +31,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart' as map;
 import 'package:geobase/geobase.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:uuid/uuid.dart';
 
 part 'vehicle_types/articulated_tractor.dart';
 part 'vehicle_types/axle_steered_vehicle.dart';
@@ -53,7 +55,7 @@ sealed class Vehicle extends Hitchable {
     this.thresholds = const VehicleThresholds(),
     super.name,
     super.id,
-    super.uuid,
+    Link? link,
     Imu? imu,
     Was? was,
     GnssAntennaConfig? gnssAntennaConfig,
@@ -75,7 +77,17 @@ sealed class Vehicle extends Hitchable {
        steeringHardwareConfig =
            steeringHardwareConfig ?? const SteeringHardwareConfig(),
        pathTrackingParameters =
-           pathTrackingParameters ?? const PathTrackingParameters();
+           pathTrackingParameters ?? const PathTrackingParameters(),
+       super(
+         link:
+             link ??
+             Link(
+               refId: -1,
+               linkValue: const Uuid().v4(),
+               tableRef: .vehicles,
+               name: name,
+             ),
+       );
 
   /// Creates the appropriate [Vehicle] subclass from the [json] object.
   ///
@@ -921,12 +933,12 @@ sealed class Vehicle extends Hitchable {
     double? nudgeDistance,
     double? wheelsRolledDistance,
     String? name,
-    String? uuid,
     ManufacturerColors? manufacturerColors,
     bool? manualSimulationMode,
     List<Connector>? connectors,
     List<Connection>? childConnections,
     int? id,
+    Link? link,
   });
 
   /// Converts the object to a json compatible structure.
@@ -935,7 +947,7 @@ sealed class Vehicle extends Hitchable {
     final map = SplayTreeMap<String, dynamic>();
     map['info'] = {
       'name': name,
-      'uuid': uuid,
+      'uuid': link.linkValue,
     };
     map['gnss_antenna_config'] = gnssAntennaConfig;
 

@@ -624,7 +624,8 @@ class _CreateWorkSessionDialogState
       hintText: strings.field,
       onSelected: (value) => setState(() => workSession.field = value),
       initialSelection: fields.firstWhereOrNull(
-        (element) => element.uuid == workSession.field?.uuid,
+        (element) =>
+            element.link.linkValue == workSession.field?.link.linkValue,
       ),
       dropdownMenuEntries: fields
           .map((field) => DropdownMenuEntry(value: field, label: field.name))
@@ -904,7 +905,7 @@ class _WorkSessionMenuItem extends ConsumerWidget {
               final records = workSession.equipmentLogs[equipment.id];
               if (records != null) {
                 ref
-                    .read(equipmentPathsProvider(equipment.id!).notifier)
+                    .read(equipmentPathsProvider(equipment.id).notifier)
                     .updateFromLogRecords(
                       records: records,
                       equipment: equipment,
@@ -1008,11 +1009,11 @@ class _ABTrackingMenu extends ConsumerWidget {
                         builder: (context) => Consumer(
                           builder: (context, ref, child) => ConfirmationDialog(
                             title: strings.removeValue(
-                              tracking.name ?? tracking.uuid,
+                              tracking.name ?? strings.noName,
                             ),
                             onConfirmation: () async => ref
                                 .read(activeWorkSessionProvider.notifier)
-                                .removeABTracking(tracking.uuid),
+                                .removeABTracking(tracking.link.linkValue),
                           ),
                         ),
                       ),
@@ -1023,7 +1024,7 @@ class _ABTrackingMenu extends ConsumerWidget {
                 title: ConstrainedBox(
                   constraints: const BoxConstraints(minWidth: 200),
                   child: Text(
-                    tracking.name ?? tracking.uuid,
+                    tracking.name ?? strings.noName,
                     style: theme.menuButtonWithChildrenText,
                   ),
                 ),
@@ -1165,11 +1166,11 @@ class _PathTrackingMenu extends ConsumerWidget {
                         builder: (context) => Consumer(
                           builder: (context, ref, child) => ConfirmationDialog(
                             title: strings.removeValue(
-                              tracking.name ?? tracking.uuid,
+                              tracking.name ?? strings.noName,
                             ),
                             onConfirmation: () async => ref
                                 .read(activeWorkSessionProvider.notifier)
-                                .removePathTracking(tracking.uuid),
+                                .removePathTracking(tracking.link.linkValue),
                           ),
                         ),
                       ),
@@ -1180,7 +1181,7 @@ class _PathTrackingMenu extends ConsumerWidget {
                 title: ConstrainedBox(
                   constraints: const BoxConstraints(minWidth: 200),
                   child: Text(
-                    tracking.name ?? tracking.uuid,
+                    tracking.name ?? strings.noName,
                     style: theme.menuButtonWithChildrenText,
                   ),
                 ),

@@ -589,6 +589,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get exportAll => 'Eksporter alt';
 
   @override
+  String get exporting => 'Eksporterer';
+
+  @override
   String exportValue(String value) {
     return 'Eksporter $value';
   }
@@ -754,6 +757,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get importExport => 'Importer/Eksporter';
 
   @override
+  String get importing => 'Importerer';
+
+  @override
   String importValue(String value) {
     return 'Importer $value';
   }
@@ -849,6 +855,26 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get line => 'Linje';
+
+  @override
+  String lineStringType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'other': 'Linje',
+        'polygonExterior': 'Polygoneksteriør',
+        'polygonInterior': 'Polygoninteriør',
+        'tramline': 'Sprøytespor',
+        'samplingRoute': 'Prøvetakingsrute',
+        'guidancePattern': 'Navigasjonsmønster',
+        'drainage': 'Grøfting',
+        'fence': 'Fence',
+        'flag': 'Gjerde',
+        'obstacle': 'Hindring',
+      },
+    );
+    return '$_temp0';
+  }
 
   @override
   String get load => 'Last inn';
@@ -1219,6 +1245,27 @@ class AppLocalizationsNb extends AppLocalizations {
   String get pointsBehind => 'Punkter bak';
 
   @override
+  String pointType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'flag': 'Flagg',
+        'other': 'Annet',
+        'fieldAccess': 'Åkerinnkjørsel',
+        'storage': 'Lager',
+        'obstacle': 'Hindring',
+        'guidanceReferenceA': 'Navigasjonreferanse A',
+        'guidanceReferenceB': 'Navigasjonreferanse B',
+        'guidanceReferenceCenter': 'Navigasjon-referansesentrum',
+        'guidancePoint': 'Navigasjonspunkt',
+        'partfieldReferencePoint': 'Åker-referansepunkt',
+        'homebase': 'Hjemmebase',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String polygons(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1234,10 +1281,38 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String polygonType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'partfieldBoundary': 'Åkerkant',
+        'treatmentZone': 'Behandlingssone',
+        'waterSurface': 'Vannoverflate',
+        'building': 'Bygning',
+        'road': 'Vei',
+        'obstacle': 'Hindring',
+        'flag': 'Flagg',
+        'other': 'Annet',
+        'mainField': 'Hovedåker',
+        'headland': 'Vendeteig',
+        'bufferZone': 'Buffersone',
+        'windbreak': 'Vindfang',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get portNetwork => 'Port';
 
   @override
   String get position => 'Posisjon';
+
+  @override
+  String get preparingExport => 'Forbereder eksport';
+
+  @override
+  String get preparingImport => 'Forbereder import';
 
   @override
   String get preview => 'Forhåndsvisning';

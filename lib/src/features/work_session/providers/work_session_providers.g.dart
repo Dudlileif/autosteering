@@ -44,7 +44,7 @@ final class ActiveWorkSessionProvider
   }
 }
 
-String _$activeWorkSessionHash() => r'4d8129747227aeef33376dd0e1fa70d85a91ec99';
+String _$activeWorkSessionHash() => r'0762994534bbd01d671efa4b7f5328cddde54250';
 
 /// A provider for holding the active [WorkSession].
 
@@ -565,7 +565,7 @@ final class SavedWorkSessionsProvider
   }
 }
 
-String _$savedWorkSessionsHash() => r'3a8cfafbe6ba1725f6c84fe9f46b8492c0839134';
+String _$savedWorkSessionsHash() => r'737bd1da42759a880f0ce19f91b9049fe7a8837e';
 
 /// A provider for deleting [workSession] from the user file system.
 ///
@@ -731,7 +731,7 @@ final class ImportWorkSessionProvider
   }
 }
 
-String _$importWorkSessionHash() => r'8b8b97fe627889e7925c241fcab09b0d7886ebe5';
+String _$importWorkSessionHash() => r'e6497f5cd374a22e57f99f256760a601e45e6831';
 
 /// A provider for importing a work session from a file and applying it
 /// to the [ActiveWorkSession] provider.

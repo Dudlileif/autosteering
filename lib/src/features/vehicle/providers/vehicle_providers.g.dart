@@ -204,7 +204,7 @@ final class ExportVehicleProvider
   }
 }
 
-String _$exportVehicleHash() => r'c5a3a3f50ad5466e4258b0c33e15fc7cb5eb2a62';
+String _$exportVehicleHash() => r'b96b7571baef2b47453d5070eb63ac374fd09cbe';
 
 /// A provider for saving [vehicle] to a file.
 ///
@@ -298,7 +298,7 @@ final class SavedVehiclesProvider
   }
 }
 
-String _$savedVehiclesHash() => r'1ed98e4ea3a0e3b67f0f903aa34a45ef02dd89d5';
+String _$savedVehiclesHash() => r'9721b4cfc7d88eb5c8ec07420b671858dc2afa1d';
 
 /// A provider for deleting [vehicle] from the user file system.
 ///
@@ -360,7 +360,7 @@ final class DeleteVehicleProvider
   }
 }
 
-String _$deleteVehicleHash() => r'50d2a7f2c9c2dfff4c7338d19922bb8b1452c8c8';
+String _$deleteVehicleHash() => r'c7d9547c809b219bdbf133d5e8cd2d6fa8e44a33';
 
 /// A provider for deleting [vehicle] from the user file system.
 ///
@@ -640,7 +640,7 @@ final class ImportVehicleProvider
   }
 }
 
-String _$importVehicleHash() => r'8496b0950053b0482471a21f634f8f077a22170f';
+String _$importVehicleHash() => r'eff783c2fcb0b9018cce04a2f55e664a65086664';
 
 /// A provider for importing a vehicle configuration from a file and applying it
 /// to the [ConfiguredVehicle] provider.

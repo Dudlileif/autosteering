@@ -277,7 +277,7 @@ class _SaveImplementButton extends ConsumerWidget {
                   updatedEquipment: implement,
                 ));
 
-                if (implement.id == null) {
+                if (implement.id < 1) {
                   await ref.read(
                     insertImplementProvider(implement, setLoaded: true).future,
                   );

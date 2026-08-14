@@ -16,6 +16,7 @@
 // along with Autosteering.  If not, see <https://www.gnu.org/licenses/>.
 
 import 'package:autosteering/src/features/common/common.dart';
+import 'package:autosteering/src/features/database/database.dart' show Link;
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart' as map;
@@ -33,13 +34,21 @@ class Field {
     required this.boundingBox,
     DateTime? createdAt,
     DateTime? lastUpdatedAt,
-    String? uuid,
-    this.id,
+    int? id,
+    Link? link,
     this.parentFieldId,
     FeatureCollection? geometry,
-  }) : createdAt = createdAt ?? DateTime.now(),
+  }) : id = id ?? -1,
+       createdAt = createdAt ?? DateTime.now(),
        lastUpdatedAt = lastUpdatedAt ?? DateTime.now(),
-       uuid = uuid ?? const Uuid().v4(),
+       link =
+           link ??
+           Link(
+             tableRef: .partfields,
+             refId: -1,
+             linkValue: const Uuid().v4(),
+             name: name,
+           ),
        geometry = geometry ?? FeatureCollection([Feature(geometry: polygon)]);
 
   /// Creates a [Field] from a json map object.
@@ -57,7 +66,6 @@ class Field {
   /// the GeoJson polygon itself.
   factory Field.fromJson(Map<String, dynamic> json) {
     final name = json['name'] as String;
-    final uuid = json['uuid'] as String?;
     final polygon = Polygon.parse(json['polygon'] as String);
     final boundingBox = polygon.exterior != null
         ? GeoBox.from(polygon.exterior!.toGeographicPositions)
@@ -65,7 +73,12 @@ class Field {
 
     return Field(
       name: name,
-      uuid: uuid,
+      link: Link(
+        tableRef: .partfields,
+        refId: -1,
+        linkValue: json['uuid'] as String? ?? const Uuid().v4(),
+        name: name,
+      ),
       polygon: polygon,
       boundingBox: boundingBox,
     );
@@ -73,9 +86,9 @@ class Field {
 
   /// Constructor for use with the local database.
   factory Field.fromDatabase({
+    required int id,
     required String? name,
     required FeatureCollection? geometry,
-    int? id,
     int? parentFieldId,
     DateTime? createdAt,
     DateTime? lastUpdatedAt,
@@ -102,15 +115,15 @@ class Field {
     );
   }
 
-  /// Local database id.
-  final int? id;
+  /// Local database id. If this value is negative, then this object is not
+  /// stored in the database yet.
+  final int id;
 
-  /// Unique identifier for parent field.
+  /// Id for optional parent field.
   final int? parentFieldId;
 
-  /// The unique identifier for this.
-  @Deprecated('To be removed')
-  String? uuid;
+  /// The external identifier for this.
+  final Link link;
 
   /// The name of the field.
   final String name;
@@ -261,13 +274,13 @@ class Field {
     String? name,
     Polygon? polygon,
     GeoBox? boundingBox,
-    String? uuid,
+    Link? link,
     int? id,
   }) => Field(
     name: name ?? this.name,
     polygon: polygon ?? this.polygon,
     boundingBox: boundingBox ?? this.boundingBox,
-    uuid: uuid ?? this.uuid,
+    link: link ?? this.link,
     id: id ?? this.id,
   );
 
@@ -275,7 +288,7 @@ class Field {
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['name'] = name;
-    map['uuid'] = uuid;
+    map['uuid'] = link.linkValue;
     map['polygon'] = polygon.toText();
     return map;
   }

@@ -21,7 +21,6 @@ import 'dart:convert';
 import 'package:autosteering/src/features/common/common.dart';
 import 'package:autosteering/src/features/database/database.dart'
     hide LineString, Point, Polygon;
-import 'package:autosteering/src/features/database/models/tables/tables.dart';
 import 'package:autosteering/src/features/equipment/equipment.dart';
 import 'package:autosteering/src/features/field/field.dart';
 import 'package:autosteering/src/features/work_session/work_session.dart';
@@ -278,7 +277,7 @@ Future<Field?> bufferedField(Ref ref) async {
                   (!bufferedPolygon.exterior!.isEmptyByGeometry)
               ? GeoBox.from(bufferedPolygon.exterior!.toGeographicPositions)
               : null,
-          uuid: const Uuid().v4(),
+          link: field.link.copyWith(refId: -1, linkValue: const Uuid().v4()),
         );
       } on Exception catch (error, stackTrace) {
         Logger.instance.e(
@@ -413,14 +412,16 @@ FutureOr<List<Field>> savedFields(Ref ref) async => await ref
           .filter((link) => link.tableRef.equals(.partfields))
           .get();
       for (final field in fields) {
-        if (!fieldLinks.map((field) => field.linkValue).contains(field.uuid)) {
+        if (!fieldLinks
+            .map((field) => field.linkValue)
+            .contains(field.link.linkValue)) {
           fieldsToAddToDatabase.add(field);
         }
       }
       for (final field in fieldsToAddToDatabase) {
         final createdField = await database.managers.partfields.createReturning(
           (o) => o(
-            id: Value.absentIfNull(field.id),
+            id: const Value.absent(),
             parentField: Value.absentIfNull(field.parentFieldId),
             name: Value(field.name),
             area: field.areaWithoutHoles,
@@ -432,7 +433,7 @@ FutureOr<List<Field>> savedFields(Ref ref) async => await ref
           (o) => o(
             tableRef: .partfields,
             refId: createdField.id,
-            linkValue: Value.absentIfNull(field.uuid),
+            linkValue: Value.absentIfNull(field.link.linkValue),
             name: Value(field.name),
           ),
         );
@@ -542,7 +543,9 @@ FutureOr<List<Field>> savedFields(Ref ref) async => await ref
           .map(
             (field) => field.copyWith(
               id: fieldLinks
-                  .firstWhereOrNull((link) => link.linkValue == field.uuid)
+                  .firstWhereOrNull(
+                    (link) => link.linkValue == field.link.linkValue,
+                  )
                   ?.refId,
             ),
           )
@@ -642,37 +645,3 @@ FutureOr<void> exportFields(
     dialogTitle: dialogTitle,
   ).future,
 );
-
-// Database related providers
-
-/// A provider for getting fields from the database.
-@riverpod
-Future<List<PartfieldWithRefs>> partfields(Ref ref) async =>
-    ref.watch(databaseProvider).partfieldsDao.list();
-
-/// A provider for getting a partfield from the database.
-@riverpod
-Future<PartfieldWithRefs> partfield(Ref ref, int id) async =>
-    ref.watch(databaseProvider).partfieldsDao.getPartfield(id);
-
-/// A provider for inserting [partfield] into the database.
-@Riverpod(keepAlive: true)
-FutureOr<void> insertPartfield(Ref ref, PartfieldWithRefs partfield) async {
-  final database = ref.watch(databaseProvider);
-
-  await database.partfieldsDao.insertPartfield(partfield);
-  ref.invalidateSelf();
-}
-
-/// A provider for updating [partfield] in the database.
-@Riverpod(keepAlive: true)
-FutureOr<void> updatePartfield(Ref ref, PartfieldWithRefs partfield) async {
-  final database = ref.watch(databaseProvider);
-
-  await database.partfieldsDao.updatePartfield(partfield);
-
-  Logger.instance.i(
-    'Updated partfield ${partfield.id}: ${partfield.name}.',
-  );
-  ref.invalidateSelf();
-}

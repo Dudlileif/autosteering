@@ -251,7 +251,8 @@ class _LoadPathTrackingMenu extends ConsumerWidget {
                                     child,
                                   ) => DeleteDialog(
                                     name:
-                                        pathTracking.name ?? pathTracking.uuid,
+                                        pathTracking.name ??
+                                        pathTracking.link.linkValue,
                                     onDelete: () async => await ref.watch(
                                       deletePathTrackingProvider(
                                         pathTracking,
@@ -372,7 +373,7 @@ class _LoadABTrackingMenu extends ConsumerWidget {
                                     ref,
                                     child,
                                   ) => DeleteDialog(
-                                    name: abTracking.name ?? abTracking.uuid,
+                                    name: abTracking.name ?? strings.noName,
                                     onDelete: () async => await ref.watch(
                                       deleteABTrackingProvider(
                                         abTracking,

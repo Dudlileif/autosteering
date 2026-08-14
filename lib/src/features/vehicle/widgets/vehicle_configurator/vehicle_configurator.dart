@@ -159,7 +159,7 @@ class _SaveVehicleButton extends ConsumerWidget {
               ref.read(mainVehicleProvider.notifier).update(vehicle);
 
               ref.read(simInputProvider.notifier).send(vehicle);
-              if (vehicle.id == null) {
+              if (vehicle.id < 1) {
                 ref.read(insertVehicleProvider(vehicle));
               } else {
                 ref.read(updateVehicleProvider(vehicle));

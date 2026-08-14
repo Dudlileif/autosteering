@@ -291,7 +291,7 @@ final class DebugEquipmentTravelledPathListProvider
 }
 
 String _$debugEquipmentTravelledPathListHash() =>
-    r'118059aed79cd43ae37cb1a73211f46fc866c49f';
+    r'ff6a3bf23e18f00d72d6f9531c5f052fe90eccda';
 
 /// A list of the last [DebugEquipmentTravelledPathSize] position points for the
 /// equipments.

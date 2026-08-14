@@ -466,6 +466,8 @@
     "@exportAction": {},
     "exportAll": "Export all",
     "@exportAll": {},
+    "exporting": "Exporting",
+    "@exporting": {},
     "exportValue": "Export {value}",
     "@exportValue": {
         "placeholders": {
@@ -583,6 +585,8 @@
     "@importAction": {},
     "importExport": "Import/Export",
     "@importExport": {},
+    "importing": "Importing",
+    "@importing": {},
     "importValue": "Import {value}",
     "@importValue": {
         "placeholders": {
@@ -674,6 +678,16 @@
     "@limitMode": {},
     "line": "Line",
     "@line": {},
+    "lineStringType": "{type, select, other{Line} polygonExterior{Polygon exterior} polygonInterior{Polygon interior} tramline{Tramline} samplingRoute{Sampling route} guidancePattern{Guidance pattern} drainage{Drainage} fence{Fence} flag{Flag} obstacle{Obstacle}}",
+    "@lineStringType": {
+        "description": "lineStringType",
+        "placeholders": {
+            "type": {
+                "type": "String",
+                "example": "polygonExterior"
+            }
+        }
+    },
     "load": "Load",
     "@load": {},
     "loadValue": "Load {value}",
@@ -995,6 +1009,16 @@
     "@pointsAhead": {},
     "pointsBehind": "Points behind",
     "@pointsBehind": {},
+    "pointType": "{type, select, flag{Flag} other{Other} fieldAccess{Field access} storage{Storage} obstacle{Obstacle} guidanceReferenceA{Guidance reference A} guidanceReferenceB{Guidance reference B} guidanceReferenceCenter{Guidance reference center} guidancePoint{Guidance point} partfieldReferencePoint{Partfield reference point} homebase{Homebase}}",
+    "@pointType": {
+        "description": "pointType",
+        "placeholders": {
+            "type": {
+                "type": "String",
+                "example": "flag"
+            }
+        }
+    },
     "polygons": "{count, plural, other{Polygons} zero{Polygons} one{Polygon} two{Polygons} few{Polygons} many{Polygons}}",
     "@polygons": {
         "placeholders": {
@@ -1004,10 +1028,24 @@
             }
         }
     },
+    "polygonType": "{type, select, partfieldBoundary{Partfield boundary} treatmentZone{Treatment zone} waterSurface{Water surface} building{Building} road{Road} obstacle{Obstacle} flag{Flag} other{Other} mainField{Mainfield} headland{Headland} bufferZone{Buffer zone} windbreak{Windbreak}}",
+    "@polygonType": {
+        "description": "polygonType",
+        "placeholders": {
+            "type": {
+                "type": "String",
+                "example": "partfieldBoundary"
+            }
+        }
+    },
     "portNetwork": "Port",
     "@portNetwork": {},
     "position": "Position",
     "@position": {},
+    "preparingExport": "Preparing export",
+    "@preparingExport": {},
+    "preparingImport": "Preparing import",
+    "@preparingImport": {},
     "preview": "Preview",
     "@preview": {},
     "primaryColor": "{option, select, other{Color} red{Red} pink{Pink} purple{Purple} deepPurple{Deep purple} indigo{Indigo} blue{Blue} lightBlue{Light blue} cyan{Cyan} teal{Teal} green{Green} lightGreen{Light green} lime{Lime} yellow{Yellow} amber{Amber} orange{Orange} deepOrange{Deep orange} brown{Brown} blueGrey{Blue grey}}",

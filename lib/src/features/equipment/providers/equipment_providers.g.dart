@@ -166,7 +166,7 @@ final class AllEquipmentsProvider
   }
 }
 
-String _$allEquipmentsHash() => r'9495e8427fadc2a57c9dabd3e39d2861fc19ae17';
+String _$allEquipmentsHash() => r'14fd8552cbed15952b1a4c92f9f6968678f63a6a';
 
 /// A provider that holds all of the equipments.
 
@@ -373,13 +373,13 @@ abstract class _$EquipmentPaths
 }
 
 /// A provider for the map screen points for the worked paths for the given
-/// [Equipment.uuid].
+/// [Equipment.id].
 
 @ProviderFor(EquipmentMapPaths)
 final equipmentMapPathsProvider = EquipmentMapPathsFamily._();
 
 /// A provider for the map screen points for the worked paths for the given
-/// [Equipment.uuid].
+/// [Equipment.id].
 final class EquipmentMapPathsProvider
     extends
         $NotifierProvider<
@@ -391,7 +391,7 @@ final class EquipmentMapPathsProvider
           })
         > {
   /// A provider for the map screen points for the worked paths for the given
-  /// [Equipment.uuid].
+  /// [Equipment.id].
   EquipmentMapPathsProvider._({
     required EquipmentMapPathsFamily super.from,
     required (int, {bool forMiniMap}) super.argument,
@@ -453,7 +453,7 @@ final class EquipmentMapPathsProvider
 String _$equipmentMapPathsHash() => r'22b3039e8c658577f9b66df358c4627ba70676b6';
 
 /// A provider for the map screen points for the worked paths for the given
-/// [Equipment.uuid].
+/// [Equipment.id].
 
 final class EquipmentMapPathsFamily extends $Family
     with
@@ -486,7 +486,7 @@ final class EquipmentMapPathsFamily extends $Family
       );
 
   /// A provider for the map screen points for the worked paths for the given
-  /// [Equipment.uuid].
+  /// [Equipment.id].
 
   EquipmentMapPathsProvider call(int id, {bool forMiniMap = false}) =>
       EquipmentMapPathsProvider._(
@@ -499,7 +499,7 @@ final class EquipmentMapPathsFamily extends $Family
 }
 
 /// A provider for the map screen points for the worked paths for the given
-/// [Equipment.uuid].
+/// [Equipment.id].
 
 abstract class _$EquipmentMapPaths
     extends
@@ -846,7 +846,7 @@ final class ExportEquipmentProvider
   }
 }
 
-String _$exportEquipmentHash() => r'08e15b52b8ce3e50b37a3cd5e70d118ac4e2158b';
+String _$exportEquipmentHash() => r'b80e0d4be831a9e8621da8e3f47a345f666ae2fe';
 
 /// A provider for exporting [equipment] to a file.
 ///
@@ -940,7 +940,7 @@ final class SavedEquipmentsProvider
   }
 }
 
-String _$savedEquipmentsHash() => r'841b5cc8afade7fcfb968e8d383e5c4a10244028';
+String _$savedEquipmentsHash() => r'1eb85824adbd45ee3c6ad9e3f15ea00aff8f19a4';
 
 /// A provider for deleting [equipment] from the user file system.
 ///
@@ -1006,7 +1006,7 @@ final class DeleteEquipmentProvider
   }
 }
 
-String _$deleteEquipmentHash() => r'69e4d4ea028c34229a32cd131388cd9432e3e99e';
+String _$deleteEquipmentHash() => r'1baafd4c5afbc2c79d3c68394f7fb1f54de1c90a';
 
 /// A provider for deleting [equipment] from the user file system.
 ///
@@ -1103,7 +1103,7 @@ final class ImportEquipmentProvider
   }
 }
 
-String _$importEquipmentHash() => r'd3e5d4da814c2d45694f7e6cbc912e993f1f0057';
+String _$importEquipmentHash() => r'd88ccf6e96dac948a982aac4cb3e71171369845a';
 
 /// A provider for importing a equipment configuration from a file and applying
 /// it to the [ConfiguredImplement] provider.

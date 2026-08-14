@@ -19,7 +19,7 @@ import 'dart:ui';
 
 import 'package:autosteering/src/features/common/common.dart';
 import 'package:autosteering/src/features/equipment/equipment.dart';
-import 'package:autosteering/src/features/field/field.dart';
+import 'package:autosteering/src/features/partfield/providers/providers.dart';
 import 'package:autosteering/src/features/settings/settings.dart';
 import 'package:autosteering/src/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -38,7 +38,7 @@ class EquipmentWorkedAreaGauge extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final fieldArea = ref.watch(
-      activeFieldProvider.select((value) => value?.area),
+      activePartfieldProvider.select((value) => value.asData?.value?.area),
     );
 
     final area = ref.watch(

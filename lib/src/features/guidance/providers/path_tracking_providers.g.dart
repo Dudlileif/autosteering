@@ -925,7 +925,7 @@ final class ImportMissingPathTrackingsToDatabaseProvider
 }
 
 String _$importMissingPathTrackingsToDatabaseHash() =>
-    r'7ba8679050b57cefc2300c881debe12354c08822';
+    r'ff803ea31611485a9281796e0a77528bab470fdd';
 
 /// A provider for importing missing path trackings to the database.
 
@@ -1128,7 +1128,7 @@ final class ImportPathTrackingProvider
 }
 
 String _$importPathTrackingHash() =>
-    r'81c1a0d7b0e3e708804a6684421961186c516cc7';
+    r'3b6fef70e8e7efe92f3911fa1a6920bcaae1e5b9';
 
 /// A provider for importing a [PathTracking] from a file and applying it to
 /// the [ConfiguredPathTracking] provider.
