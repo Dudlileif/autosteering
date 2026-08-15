@@ -600,7 +600,7 @@ FutureOr<Field?> importField(Ref ref, {required String dialogTitle}) async {
 
   Field? field;
   if (Device.isWeb) {
-    final data = await pickedFiles?.files.first.readAsBytes();
+    final data = await pickedFiles.firstOrNull?.readAsBytes();
     if (data != null) {
       try {
         final json = jsonDecode(String.fromCharCodes(data));
@@ -616,7 +616,7 @@ FutureOr<Field?> importField(Ref ref, {required String dialogTitle}) async {
       Logger.instance.w('Failed to import field, data is null.');
     }
   } else {
-    final filePath = pickedFiles?.paths.first;
+    final filePath = pickedFiles.firstOrNull?.path;
     if (filePath != null) {
       field = await ref.watch(loadFieldFromFileProvider(filePath).future);
     } else {

@@ -257,7 +257,7 @@ FutureOr<Map<String, dynamic>?> importSettings(
 
   Map<String, dynamic>? settings;
   if (Device.isWeb) {
-    final data = await pickedFiles?.files.first.readAsBytes();
+    final data = await pickedFiles.firstOrNull?.readAsBytes();
     if (data != null) {
       try {
         final json = jsonDecode(String.fromCharCodes(data));
@@ -273,7 +273,7 @@ FutureOr<Map<String, dynamic>?> importSettings(
       Logger.instance.w('Failed to import settings, data is null.');
     }
   } else {
-    final filePath = pickedFiles?.paths.first;
+    final filePath = pickedFiles.firstOrNull?.path;
     if (filePath != null) {
       final file = File(filePath);
       if (file.existsSync()) {

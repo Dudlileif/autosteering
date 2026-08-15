@@ -653,10 +653,10 @@ FutureOr<void> importWholeFileDirectory(
         type: FileType.custom,
         allowedExtensions: ['zip'],
       );
-      if (importFile != null && importFile.files.firstOrNull?.path != null) {
+      if (importFile.firstOrNull?.path case final zipFilePath?) {
         final dirPath = ref.watch(fileDirectoryProvider).requireValue.path;
 
-        final inputStream = InputFileStream(importFile.files.first.path!);
+        final inputStream = InputFileStream(zipFilePath);
 
         final archive = ZipDecoder().decodeStream(inputStream);
         final files = archive.files.where((f) => f.isFile);
@@ -685,7 +685,7 @@ FutureOr<void> importWholeFileDirectory(
         ref.read(importProgressProvider.notifier).update(1);
 
         Logger.instance.i('''
-Imported whole file directory from ${importFile.files.first.path}.'
+Imported whole file directory from $zipFilePath.'
 Reloading all settings and files...''');
         ref
           ..invalidate(startupLoadingProvider)

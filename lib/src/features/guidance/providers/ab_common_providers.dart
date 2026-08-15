@@ -631,7 +631,7 @@ FutureOr<ABTracking?> importABTracking(
   );
   ABTracking? abTracking;
   if (Device.isWeb) {
-    final data = await pickedFiles?.files.first.readAsBytes();
+    final data = await pickedFiles.firstOrNull?.readAsBytes();
     if (data != null) {
       try {
         final json = jsonDecode(String.fromCharCodes(data));
@@ -650,7 +650,7 @@ FutureOr<ABTracking?> importABTracking(
       Logger.instance.w('Failed to import AB tracking, data is null.');
     }
   } else {
-    final filePath = pickedFiles?.paths.first;
+    final filePath = pickedFiles.firstOrNull?.path;
     if (filePath != null) {
       abTracking = await ref.watch(
         loadABTrackingFromFileProvider(filePath).future,

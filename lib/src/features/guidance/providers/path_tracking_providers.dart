@@ -398,7 +398,7 @@ FutureOr<PathTracking?> importPathTracking(
 
   PathTracking? pathTracking;
   if (Device.isWeb) {
-    final data = await pickedFiles?.files.first.readAsBytes();
+    final data = await pickedFiles.firstOrNull?.readAsBytes();
     if (data != null) {
       try {
         final json = jsonDecode(String.fromCharCodes(data));
@@ -417,7 +417,7 @@ FutureOr<PathTracking?> importPathTracking(
       Logger.instance.w('Failed to import Path tracking, data is null.');
     }
   } else {
-    final filePath = pickedFiles?.paths.first;
+    final filePath = pickedFiles.firstOrNull?.path;
     if (filePath != null) {
       pathTracking = await ref.watch(
         loadPathTrackingFromFileProvider(filePath).future,

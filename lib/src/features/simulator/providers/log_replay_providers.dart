@@ -105,7 +105,7 @@ FutureOr<LogReplay?> importLogReplay(
 
   LogReplay? replay;
   if (Device.isWeb) {
-    final data = await pickedFiles?.files.first.readAsBytes();
+    final data = await pickedFiles.firstOrNull?.readAsBytes();
     if (data != null) {
       try {
         replay = LogReplay(
@@ -123,7 +123,7 @@ FutureOr<LogReplay?> importLogReplay(
       Logger.instance.w('Failed to import log replay, data is null.');
     }
   } else {
-    final filePath = pickedFiles?.paths.first;
+    final filePath = pickedFiles.firstOrNull?.path;
     if (filePath != null) {
       replay = await ref.watch(loadLogReplayFromFileProvider(filePath).future);
     } else {

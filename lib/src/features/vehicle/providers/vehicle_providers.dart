@@ -246,7 +246,7 @@ FutureOr<Vehicle?> importVehicle(Ref ref, {required String dialogTitle}) async {
 
   Vehicle? vehicle;
   if (Device.isWeb) {
-    final data = await pickedFiles?.files.first.readAsBytes();
+    final data = await pickedFiles.firstOrNull?.readAsBytes();
     if (data != null) {
       try {
         final json = jsonDecode(String.fromCharCodes(data));
@@ -272,7 +272,7 @@ FutureOr<Vehicle?> importVehicle(Ref ref, {required String dialogTitle}) async {
       Logger.instance.w('Failed to import vehicle, data is null.');
     }
   } else {
-    final filePath = pickedFiles?.paths.first;
+    final filePath = pickedFiles.firstOrNull?.path;
     if (filePath != null) {
       vehicle = await ref.watch(loadVehicleFromFileProvider(filePath).future);
     } else {

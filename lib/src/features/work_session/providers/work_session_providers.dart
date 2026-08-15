@@ -1028,7 +1028,7 @@ FutureOr<WorkSession?> importWorkSession(
 
   WorkSession? workSession;
   if (Device.isWeb) {
-    final data = await pickedFiles?.files.first.readAsBytes();
+    final data = await pickedFiles.firstOrNull?.readAsBytes();
     if (data != null) {
       try {
         final json = jsonDecode(String.fromCharCodes(data));
@@ -1046,7 +1046,7 @@ FutureOr<WorkSession?> importWorkSession(
       Logger.instance.w('Failed to import work session, data is null.');
     }
   } else {
-    final filePath = pickedFiles?.paths.first;
+    final filePath = pickedFiles.firstOrNull?.path;
     if (filePath != null) {
       workSession = await ref.watch(
         loadWorkSessionFromFileProvider(filePath).future,
