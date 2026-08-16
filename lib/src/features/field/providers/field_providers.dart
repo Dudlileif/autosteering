@@ -419,122 +419,78 @@ FutureOr<List<Field>> savedFields(Ref ref) async => await ref
         }
       }
       for (final field in fieldsToAddToDatabase) {
-        final createdField = await database.managers.partfields.createReturning(
-          (o) => o(
-            id: const Value.absent(),
-            parentField: Value.absentIfNull(field.parentFieldId),
-            name: Value(field.name),
-            area: field.areaWithoutHoles,
-            createdAt: Value.absentIfNull(field.createdAt),
-            lastUpdatedAt: Value.absentIfNull(field.lastUpdatedAt),
-          ),
-        );
-        final link = await database.managers.links.createReturning(
-          (o) => o(
-            tableRef: .partfields,
-            refId: createdField.id,
-            linkValue: Value.absentIfNull(field.link.linkValue),
-            name: Value(field.name),
-          ),
-        );
-        for (final feature in field.geometry.features) {
-          if (feature.geometry case final Polygon polygon) {
-            final createdPolygon = await database.managers.polygons
-                .createReturning(
-                  (o) => o(
+        final id = await database.partfieldsDao.insertPartfield(
+          PartfieldWithRefs(
+            partfield: Partfield(
+              id: -1,
+              name: field.name,
+              area: field.areaWithoutHoles,
+              createdAt: field.createdAt,
+              lastUpdatedAt: field.lastUpdatedAt,
+            ),
+            link: field.link,
+            polygons: [
+              for (final feature in field.geometry.features.where(
+                (feature) => feature.geometry is Polygon,
+              ))
+                PolygonWithRefs(
+                  polygon: db.Polygon(
+                    id: -1,
                     type: .partfieldBoundary,
+                    createdAt: DateTime.now(),
                   ),
-                );
-            await database.managers.partfieldPolygons.create(
-              (o) => o(partfield: createdField.id, polygon: createdPolygon.id),
-            );
-            if (polygon.exterior case final PositionSeries exterior) {
-              final lineString = await database.managers.lineStrings
-                  .createReturning(
-                    (o) => o(
-                      type: .polygonExterior,
-                    ),
-                  );
-
-              await database.managers.polygonLineStrings.create(
-                (o) => o(
-                  polygon: createdPolygon.id,
-                  lineString: lineString.id,
+                  lineStrings: [
+                    if ((feature.geometry as Polygon?)?.exterior
+                        case final PositionSeries exterior)
+                      LineStringWithRefs(
+                        lineString: LineString(
+                          id: -1,
+                          type: .polygonExterior,
+                          createdAt: DateTime.now(),
+                        ),
+                        points: exterior.toGeographicPositions
+                            .map(
+                              (position) => Point(
+                                id: -1,
+                                type: .other,
+                                latitude: position.lat,
+                                longitude: position.lon,
+                                elevation: position.is3D ? position.elev : null,
+                                createdAt: DateTime.now(),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    for (final interior
+                        in (feature.geometry as Polygon?)?.interior ??
+                            <PositionSeries>[])
+                      LineStringWithRefs(
+                        lineString: LineString(
+                          id: -1,
+                          type: .polygonInterior,
+                          createdAt: DateTime.now(),
+                        ),
+                        points: interior.toGeographicPositions
+                            .map(
+                              (position) => Point(
+                                id: -1,
+                                type: .other,
+                                latitude: position.lat,
+                                longitude: position.lon,
+                                elevation: position.is3D ? position.elev : null,
+                                createdAt: DateTime.now(),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                  ],
                 ),
-              );
-              final maxPointId =
-                  await database.managers.points
-                      .orderBy((p) => p.id.desc())
-                      .limit(1)
-                      .map((p) => p.id)
-                      .getSingleOrNull() ??
-                  0;
-              await database.managers.points.bulkCreate(
-                (o) => exterior.toGeographicPositions.map(
-                  (position) => o(
-                    type: .other,
-                    latitude: position.lat,
-                    longitude: position.lon,
-                    elevation: Value.absentIfNull(
-                      position.is3D ? position.elev : null,
-                    ),
-                  ),
-                ),
-              );
-              final pointIds = await database.managers.points
-                  .filter((p) => p.id.isBiggerThan(maxPointId))
-                  .map((p) => p.id)
-                  .get();
-              await database.managers.lineStringPoints.bulkCreate(
-                (o) => pointIds.map(
-                  (id) => o(lineString: lineString.id, point: id),
-                ),
-              );
-            }
-            for (final interior in polygon.interior) {
-              final lineString = await database.managers.lineStrings
-                  .createReturning(
-                    (o) => o(
-                      type: .polygonInterior,
-                    ),
-                  );
-              await database.managers.polygonLineStrings.create(
-                (o) => o(
-                  polygon: createdPolygon.id,
-                  lineString: lineString.id,
-                ),
-              );
-              final maxPointId =
-                  await database.managers.points
-                      .orderBy((p) => p.id.desc())
-                      .limit(1)
-                      .map((p) => p.id)
-                      .getSingleOrNull() ??
-                  0;
-              await database.managers.points.bulkCreate(
-                (o) => interior.toGeographicPositions.map(
-                  (position) => o(
-                    type: .other,
-                    latitude: position.lat,
-                    longitude: position.lon,
-                    elevation: Value.absentIfNull(
-                      position.is3D ? position.elev : null,
-                    ),
-                  ),
-                ),
-              );
-              final pointIds = await database.managers.points
-                  .filter((p) => p.id.isBiggerThan(maxPointId))
-                  .map((p) => p.id)
-                  .get();
-              await database.managers.lineStringPoints.bulkCreate(
-                (o) => pointIds.map(
-                  (id) => o(lineString: lineString.id, point: id),
-                ),
-              );
-            }
-          }
-        }
+            ],
+          ),
+        );
+        final link = await database.managers.links
+            .filter((f) => f.tableRef.equals(.partfields) & f.refId.equals(id))
+            .getSingle();
 
         fieldLinks.add(link);
       }

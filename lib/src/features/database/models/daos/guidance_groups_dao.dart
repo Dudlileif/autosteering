@@ -193,7 +193,7 @@ class GuidanceGroupsDao extends DatabaseAccessor<Database>
     await managers.guidanceGroups
         .orderBy(
           orderBy ??
-              (g) => g.lastUpdatedAt.desc(nulls: .last) & g.createdAt.desc(),
+              (g) => g.lastUpdatedAt.desc(nulls: .first) & g.createdAt.desc(),
         )
         .limit(limit, offset: offset)
         .map((row) => getGuidanceGroup(row.id))

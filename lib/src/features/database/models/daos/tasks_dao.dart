@@ -257,7 +257,7 @@ class TasksDao extends DatabaseAccessor<Database> with _$TasksDaoMixin {
     await managers.tasks
         .orderBy(
           orderBy ??
-              (t) => t.lastUpdatedAt.desc(nulls: .last) & t.createdAt.desc(),
+              (t) => t.lastUpdatedAt.desc(nulls: .first) & t.createdAt.desc(),
         )
         .limit(limit, offset: offset)
         .map(

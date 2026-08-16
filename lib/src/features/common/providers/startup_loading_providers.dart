@@ -40,6 +40,10 @@ FutureOr<void> webArtificialStartupDelay(Ref ref) async =>
 bool startupLoading(Ref ref) {
   // Return on web as there is no files to be read.
   if (Device.isWeb) {
+    ref
+      ..watch(loggingProvider)
+      ..watch(databaseProvider);
+
     return ref.watch(lastUsedVehicleProvider) is! AsyncData ||
         ref.watch(webArtificialStartupDelayProvider) is! AsyncData;
   }

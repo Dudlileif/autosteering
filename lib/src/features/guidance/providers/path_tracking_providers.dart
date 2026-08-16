@@ -20,6 +20,8 @@ import 'dart:convert';
 
 import 'package:autosteering/src/features/common/common.dart';
 import 'package:autosteering/src/features/database/database.dart';
+import 'package:autosteering/src/features/database/models/tables/tables.dart'
+    show GuidancePatternWithRefs, LineStringWithRefs;
 import 'package:autosteering/src/features/guidance/guidance.dart';
 import 'package:autosteering/src/features/simulator/simulator.dart';
 import 'package:autosteering/src/features/vehicle/vehicle.dart';
@@ -294,70 +296,53 @@ Future<List<int>> importMissingPathTrackingsToDatabase(
   }
   final patternIds = <int>[];
   for (final tracking in trackingsToAdd) {
-    final createdLineString = await database.managers.lineStrings
-        .createReturning(
-          (o) => o(
-            type: .guidancePattern,
-            length: Value(
-              (tracking.cumulativePathSegmentLengths.last * 100).round(),
-            ),
-          ),
-        );
-
-    final maxPointId =
-        await database.managers.points
-            .orderBy((p) => p.id.desc())
-            .limit(1)
-            .map((p) => p.id)
-            .getSingleOrNull() ??
-        0;
-    await database.managers.points.bulkCreate(
-      (o) => tracking.path.mapIndexed(
-        (index, wayPoint) => o(
-          type: switch (index) {
-            0 => .guidanceReferenceA,
-            final index when index == tracking.path.length - 1 =>
-              .guidanceReferenceB,
-            _ => .guidancePoint,
-          },
-          latitude: wayPoint.position.lat,
-          longitude: wayPoint.position.lon,
-          elevation: Value.absentIfNull(
-            wayPoint.position.is3D ? wayPoint.position.elev : null,
-          ),
+    final id = await database.guidancePatternsDao.insertGuidancePattern(
+      GuidancePatternWithRefs(
+        guidancePattern: GuidancePattern(
+          id: -1,
+          type: .spiral,
+          lineString: -1,
+          createdAt: DateTime.now(),
         ),
-      ),
-    );
-    final pointIds = await database.managers.points
-        .filter((p) => p.id.isBiggerThan(maxPointId))
-        .map((p) => p.id)
-        .get();
-    await database.managers.lineStringPoints.bulkCreate(
-      (o) => pointIds.map(
-        (id) => o(lineString: createdLineString.id, point: id),
+        lineStringObj: LineStringWithRefs(
+          lineString: LineString(
+            id: -1,
+            type: .guidancePattern,
+            createdAt: DateTime.now(),
+            length: (tracking.cumulativePathSegmentLengths.last * 100).round(),
+          ),
+          points: tracking.path
+              .mapIndexed(
+                (index, wayPoint) => Point(
+                  id: -1,
+                  type: switch (index) {
+                    0 => .guidanceReferenceA,
+                    final index when index == tracking.path.length - 1 =>
+                      .guidanceReferenceB,
+                    _ => .guidancePoint,
+                  },
+                  latitude: wayPoint.position.lat,
+                  longitude: wayPoint.position.lon,
+                  elevation: wayPoint.position.is3D
+                      ? wayPoint.position.elev
+                      : null,
+                  createdAt: DateTime.now(),
+                ),
+              )
+              .toList(),
+        ),
+        link: tracking.link,
       ),
     );
 
-    final patternId = await database.managers.guidancePatterns.create(
-      (o) => o(
-        lineString: createdLineString.id,
-        type: .spiral,
-        name: Value.absentIfNull(tracking.name),
-        propagationDirection: const Value(.noPropagation),
-        extension: const Value(.noExtensions),
-      ),
-    );
-    final link = await database.managers.links.createReturning(
-      (o) => o(
-        tableRef: .guidancePatterns,
-        refId: patternId,
-        linkValue: Value(tracking.link.linkValue),
-        name: Value.absentIfNull(tracking.name),
-      ),
-    );
+    final link = await database.managers.links
+        .filter(
+          (l) => l.tableRef.equals(.guidancePatterns) & l.refId.equals(id),
+        )
+        .getSingle();
 
     guidanceLinks.add(link);
-    patternIds.add(patternId);
+    patternIds.add(id);
   }
   return patternIds;
 }

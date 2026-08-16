@@ -290,7 +290,7 @@ class ImplementsDao extends DatabaseAccessor<Database>
       .orderBy(
         orderBy ??
             (implement) =>
-                implement.lastUpdatedAt.desc(nulls: .last) &
+                implement.lastUpdatedAt.desc(nulls: .first) &
                 implement.createdAt.desc(),
       )
       .withReferences(

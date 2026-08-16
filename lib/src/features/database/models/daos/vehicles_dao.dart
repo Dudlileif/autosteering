@@ -232,7 +232,7 @@ class VehiclesDao extends DatabaseAccessor<Database> with _$VehiclesDaoMixin {
       .orderBy(
         orderBy ??
             (vehicle) =>
-                vehicle.lastUpdatedAt.desc(nulls: .last) &
+                vehicle.lastUpdatedAt.desc(nulls: .first) &
                 vehicle.createdAt.desc(),
       )
       .withReferences((prefetch) => prefetch(connectorVehicle: true))

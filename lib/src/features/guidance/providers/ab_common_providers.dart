@@ -20,6 +20,8 @@ import 'dart:convert';
 
 import 'package:autosteering/src/features/common/common.dart';
 import 'package:autosteering/src/features/database/database.dart';
+import 'package:autosteering/src/features/database/models/tables/tables.dart'
+    show GuidancePatternWithRefs, LineStringWithRefs, PolygonWithRefs;
 import 'package:autosteering/src/features/equipment/providers/equipment_providers.dart';
 import 'package:autosteering/src/features/guidance/guidance.dart';
 import 'package:autosteering/src/features/simulator/simulator.dart';
@@ -460,137 +462,99 @@ Future<List<int>> importMissingABTrackingsToDatabase(
   }
   final patternIds = <int>[];
   for (final tracking in trackingsToAdd) {
-    final createdLineString = await database.managers.lineStrings
-        .createReturning(
-          (o) => o(
-            type: .guidancePattern,
-            width: Value((tracking.width * 100).round()),
-            length: Value((tracking.length * 100).round()),
-          ),
-        );
-
-    final maxPointId =
-        await database.managers.points
-            .orderBy((p) => p.id.desc())
-            .limit(1)
-            .map((p) => p.id)
-            .getSingleOrNull() ??
-        0;
-    await database.managers.points.bulkCreate(
-      (o) => tracking.baseLine.mapIndexed(
-        (index, wayPoint) => o(
-          type: switch (index) {
-            0 => .guidanceReferenceA,
-            final index when index == tracking.baseLine.length - 1 =>
-              .guidanceReferenceB,
-            _ => .guidancePoint,
-          },
-          latitude: wayPoint.position.lat,
-          longitude: wayPoint.position.lon,
-          elevation: Value.absentIfNull(
-            wayPoint.position.is3D ? wayPoint.position.elev : null,
-          ),
-        ),
-      ),
-    );
-    final pointIds = await database.managers.points
-        .filter((p) => p.id.isBiggerThan(maxPointId))
-        .map((p) => p.id)
-        .get();
-    await database.managers.lineStringPoints.bulkCreate(
-      (o) => pointIds.map(
-        (id) => o(lineString: createdLineString.id, point: id),
-      ),
-    );
-
-    int? borderPolygonId;
+    PolygonWithRefs? borderPolygon;
     if (tracking.boundary?.exterior?.toGeographicPositions
         case final boundary?) {
-      borderPolygonId = await database.managers.polygons.create(
-        (o) => o(type: .partfieldBoundary),
-      );
-
-      final createdLineString = await database.managers.lineStrings
-          .createReturning(
-            (o) => o(
+      borderPolygon = PolygonWithRefs(
+        polygon: Polygon(id: -1, type: .mainfield, createdAt: DateTime.now()),
+        lineStrings: [
+          LineStringWithRefs(
+            lineString: LineString(
+              id: -1,
               type: .polygonExterior,
+              createdAt: DateTime.now(),
             ),
-          );
-      await database.managers.polygonLineStrings.create(
-        (o) => o(
-          polygon: borderPolygonId!,
-          lineString: createdLineString.id,
-        ),
-      );
-
-      final maxPointId =
-          await database.managers.points
-              .orderBy((p) => p.id.desc())
-              .limit(1)
-              .map((p) => p.id)
-              .getSingleOrNull() ??
-          0;
-      await database.managers.points.bulkCreate(
-        (o) => boundary.map(
-          (position) => o(
-            type: .other,
-            latitude: position.lat,
-            longitude: position.lon,
-            elevation: Value.absentIfNull(
-              position.is3D ? position.elev : null,
-            ),
+            points: boundary
+                .map(
+                  (position) => Point(
+                    id: -1,
+                    type: .other,
+                    latitude: position.lat,
+                    longitude: position.lon,
+                    elevation: position.is3D ? position.elev : null,
+                    createdAt: DateTime.now(),
+                  ),
+                )
+                .toList(),
           ),
-        ),
-      );
-      final pointIds = await database.managers.points
-          .filter((p) => p.id.isBiggerThan(maxPointId))
-          .map((p) => p.id)
-          .get();
-      await database.managers.lineStringPoints.bulkCreate(
-        (o) => pointIds.map(
-          (id) => o(lineString: createdLineString.id, point: id),
-        ),
+        ],
       );
     }
-    final patternId = await database.managers.guidancePatterns.create(
-      (o) => o(
-        lineString: createdLineString.id,
-        type: switch (tracking) {
-          APlusLine() => .aPlus,
-          ABCurve() => .curve,
-          ABLine() => .ab,
-        },
-        name: Value.absentIfNull(tracking.name),
-        borderPolygon: Value.absentIfNull(borderPolygonId),
-        heading: Value.absentIfNull(
-          tracking.baseLine.firstOrNull?.bearing,
-        ),
-        numberOfSwathsLeft: Value.absentIfNull(
-          switch (tracking.offsetsInsideBoundary?.min) {
+
+    final id = await database.guidancePatternsDao.insertGuidancePattern(
+      GuidancePatternWithRefs(
+        guidancePattern: GuidancePattern(
+          id: -1,
+          lineString: -1,
+          type: switch (tracking) {
+            APlusLine() => .aPlus,
+            ABCurve() => .curve,
+            ABLine() => .ab,
+          },
+          name: tracking.name,
+          heading: tracking.baseLine.firstOrNull?.bearing,
+          numberOfSwathsLeft: switch (tracking.offsetsInsideBoundary?.min) {
             final value? when value < 0 => -value,
             _ => null,
           },
-        ),
-        numberOfSwathsRight: Value.absentIfNull(
-          switch (tracking.offsetsInsideBoundary?.max) {
+          numberOfSwathsRight: switch (tracking.offsetsInsideBoundary?.max) {
             final value? when value > 0 => value,
             _ => null,
           },
+          extension: .fromBoth,
+          createdAt: DateTime.now(),
         ),
-        extension: const Value(.fromBoth),
-      ),
-    );
-    final link = await database.managers.links.createReturning(
-      (o) => o(
-        tableRef: .guidancePatterns,
-        refId: patternId,
-        linkValue: Value(tracking.link.linkValue),
-        name: Value.absentIfNull(tracking.name),
+        lineStringObj: LineStringWithRefs(
+          lineString: LineString(
+            id: -1,
+            type: .guidancePattern,
+            width: (tracking.width * 100).round(),
+            length: (tracking.length * 100).round(),
+            createdAt: DateTime.now(),
+          ),
+          points: tracking.baseLine
+              .mapIndexed(
+                (index, wayPoint) => Point(
+                  id: -1,
+                  type: switch (index) {
+                    0 => .guidanceReferenceA,
+                    final index when index == tracking.baseLine.length - 1 =>
+                      .guidanceReferenceB,
+                    _ => .guidancePoint,
+                  },
+                  latitude: wayPoint.position.lat,
+                  longitude: wayPoint.position.lon,
+                  elevation: wayPoint.position.is3D
+                      ? wayPoint.position.elev
+                      : null,
+                  createdAt: DateTime.now(),
+                ),
+              )
+              .toList(),
+        ),
+        borderPolygonObj: borderPolygon,
+        link: tracking.link,
       ),
     );
 
+    final link = await database.managers.links
+        .filter(
+          (l) => l.tableRef.equals(.guidancePatterns) & l.refId.equals(id),
+        )
+        .getSingle();
+
     guidanceLinks.add(link);
-    patternIds.add(patternId);
+    patternIds.add(id);
   }
   return patternIds;
 }

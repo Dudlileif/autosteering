@@ -409,7 +409,7 @@ class PartfieldsDao extends DatabaseAccessor<Database>
     await managers.partfields
         .orderBy(
           orderBy ??
-              (p) => p.lastUpdatedAt.desc(nulls: .last) & p.createdAt.desc(),
+              (p) => p.lastUpdatedAt.desc(nulls: .first) & p.createdAt.desc(),
         )
         .limit(limit, offset: offset)
         .map(

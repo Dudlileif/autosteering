@@ -170,7 +170,7 @@ class GuidancePatternsDao extends DatabaseAccessor<Database>
     await managers.guidancePatterns
         .orderBy(
           orderBy ??
-              (g) => g.lastUpdatedAt.desc(nulls: .last) & g.createdAt.desc(),
+              (g) => g.lastUpdatedAt.desc(nulls: .first) & g.createdAt.desc(),
         )
         .limit(limit, offset: offset)
         .map((row) => getGuidancePattern(row.id))
