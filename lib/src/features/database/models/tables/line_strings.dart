@@ -78,6 +78,28 @@ enum LineStringType {
 
   /// A short description of the value.
   final String description;
+
+  /// Line string types that do not need a [Polygon] parent.
+  static const List<LineStringType> standalone = [
+    .drainage,
+    .fence,
+    .flag,
+    .obstacle,
+    .samplingRoute,
+    .tramline,
+  ];
+
+  /// Valid point types for this.
+  List<PointType> get pointTypes => switch (this) {
+    .guidancePattern => [
+      .guidanceReferenceA,
+      .guidanceReferenceB,
+      .guidancePoint,
+      .guidanceReferenceCenter,
+    ],
+    .polygonExterior || .polygonInterior => [.other],
+    _ => [],
+  };
 }
 
 /// An SQL enum converter for [LineStringType].

@@ -85,6 +85,17 @@ enum PointType {
 
   /// Short description of the value.
   final String description;
+
+  /// Point types that do not need a [LineString] parent.
+  static const List<PointType> standalone = [
+    .fieldAccess,
+    .flag,
+    .homebase,
+    .obstacle,
+    .other,
+    .partfieldReferencePoint,
+    .storage,
+  ];
 }
 
 /// An SQL enum converter for [PointType].

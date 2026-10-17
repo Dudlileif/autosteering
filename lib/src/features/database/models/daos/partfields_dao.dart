@@ -153,8 +153,12 @@ class PartfieldsDao extends DatabaseAccessor<Database>
     return createdPartfield;
   }
 
-  /// Update [partfield] in the database.
-  Future<void> updatePartfield(Partfield partfield) async {
+  /// Update [partfield] in the database. Optionally the polygons, line strings
+  /// and points geometries can also be updated with [updateGeometry].
+  Future<void> updatePartfield(
+    Partfield partfield, {
+    bool updateGeometry = false,
+  }) async {
     await managers.partfields.replace(
       partfield
           .toCompanion(true)
@@ -227,6 +231,25 @@ class PartfieldsDao extends DatabaseAccessor<Database>
           ),
           onConflict: DoNothing(),
         );
+
+        if (updateGeometry && existingIds.isNotEmpty) {
+          final existingPolygons = partfield.polygons
+              .where((l) => l.id > 0)
+              .toList();
+
+          await Future.wait(
+            existingPolygons.map(
+              (polygon) => attachedDatabase.polygonsDao.updatePolygon(
+                polygon,
+                updateLineStrings: true,
+              ),
+            ),
+          );
+
+          Logger.instance.i(
+            '''Updated partfield polygons: ${partfield.id}: ${existingPolygons.length}.''',
+          );
+        }
       }
 
       // LineStrings
@@ -263,6 +286,25 @@ class PartfieldsDao extends DatabaseAccessor<Database>
           ),
           onConflict: DoNothing(),
         );
+
+        if (updateGeometry && existingIds.isNotEmpty) {
+          final existingLineStrings = partfield.lineStrings
+              .where((l) => l.id > 0)
+              .toList();
+
+          await Future.wait(
+            existingLineStrings.map(
+              (lineString) => attachedDatabase.lineStringsDao.updateLineString(
+                lineString,
+                updatePoints: true,
+              ),
+            ),
+          );
+
+          Logger.instance.i(
+            '''Updated partfield line strings ${partfield.id}: ${existingLineStrings.length}.''',
+          );
+        }
       }
       // Points
       {
@@ -296,6 +338,23 @@ class PartfieldsDao extends DatabaseAccessor<Database>
           ),
           onConflict: DoNothing(),
         );
+        if (updateGeometry && existingIds.isNotEmpty) {
+          final existingPoints = partfield.points
+              .where((p) => p.id > 0)
+              .toList();
+
+          await Future.wait(
+            existingPoints.map(
+              (point) => attachedDatabase.pointsDao.updatePoint(
+                point,
+              ),
+            ),
+          );
+
+          Logger.instance.i(
+            '''Updated partfield points ${partfield.id}: ${existingPoints.length}.''',
+          );
+        }
       }
     }
     Logger.instance.i('Updated partfield ${partfield.id}: ${partfield.name}.');
@@ -507,4 +566,101 @@ class PartfieldsDao extends DatabaseAccessor<Database>
           );
         },
       );
+
+  /// Add [Polygon], [LineString], [Point] and [GuidanceGroup] relations to a
+  /// [Partfield] via [partfieldId] and the features' ids.
+  Future<void> addRelations({
+    required int partfieldId,
+    List<int>? polygons,
+    List<int>? lineStrings,
+    List<int>? points,
+    List<int>? guidanceGroups,
+  }) async {
+    if (polygons case final polygons? when polygons.isNotEmpty) {
+      final existingRelationIds = await attachedDatabase
+          .managers
+          .partfieldPolygons
+          .map((pp) => pp.polygon)
+          .get();
+
+      final newIds = polygons
+          .where((id) => existingRelationIds.none((existing) => existing == id))
+          .toList();
+
+      if (newIds.isNotEmpty) {
+        await attachedDatabase.managers.partfieldPolygons.bulkCreate(
+          (o) => newIds.map((id) => o(partfield: partfieldId, polygon: id)),
+        );
+
+        Logger.instance.i(
+          '''Added polygons to partfield $partfieldId: $newIds.''',
+        );
+      }
+    }
+    if (lineStrings case final lineStrings? when lineStrings.isNotEmpty) {
+      final existingRelationIds = await attachedDatabase
+          .managers
+          .partfieldLineStrings
+          .map((pl) => pl.lineString)
+          .get();
+
+      final newIds = lineStrings
+          .where((id) => existingRelationIds.none((existing) => existing == id))
+          .toList();
+
+      if (newIds.isNotEmpty) {
+        await attachedDatabase.managers.partfieldLineStrings.bulkCreate(
+          (o) => newIds.map((id) => o(partfield: partfieldId, lineString: id)),
+        );
+
+        Logger.instance.i(
+          '''Added line strings to partfield $partfieldId: $newIds.''',
+        );
+      }
+    }
+    if (points case final points? when points.isNotEmpty) {
+      final existingRelationIds = await attachedDatabase
+          .managers
+          .partfieldPoints
+          .map((pp) => pp.point)
+          .get();
+
+      final newIds = points
+          .where((id) => existingRelationIds.none((existing) => existing == id))
+          .toList();
+
+      if (newIds.isNotEmpty) {
+        await attachedDatabase.managers.partfieldPoints.bulkCreate(
+          (o) => newIds.map((id) => o(partfield: partfieldId, point: id)),
+        );
+
+        Logger.instance.i(
+          '''Added points to partfield $partfieldId: $newIds.''',
+        );
+      }
+    }
+    if (guidanceGroups case final guidanceGroups?
+        when guidanceGroups.isNotEmpty) {
+      final existingRelationIds = await attachedDatabase
+          .managers
+          .partfieldGuidanceGroups
+          .map((pg) => pg.guidanceGroup)
+          .get();
+
+      final newIds = guidanceGroups
+          .where((id) => existingRelationIds.none((existing) => existing == id))
+          .toList();
+
+      if (newIds.isNotEmpty) {
+        await attachedDatabase.managers.partfieldGuidanceGroups.bulkCreate(
+          (o) =>
+              newIds.map((id) => o(partfield: partfieldId, guidanceGroup: id)),
+        );
+
+        Logger.instance.i(
+          '''Added guidance groups to partfield $partfieldId: $newIds.''',
+        );
+      }
+    }
+  }
 }

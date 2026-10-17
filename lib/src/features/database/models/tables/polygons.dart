@@ -78,6 +78,12 @@ enum PolygonType {
 
   /// A short description of the value.
   final String description;
+
+  /// Valid line string types for this.
+  List<LineStringType> get lineStringTypes => switch (this) {
+    .partfieldBoundary => [.polygonExterior, .polygonInterior],
+    _ => [.polygonExterior],
+  };
 }
 
 /// An SQL enum converter for [PolygonType].

@@ -44,8 +44,8 @@ class LineStringsDao extends DatabaseAccessor<Database>
     };
 
     await managers.lineStringPoints.bulkCreate(
-      (o) => pointIds.map(
-        (id) => o(lineString: createdLineString, point: id),
+      (o) => pointIds.mapIndexed(
+        (i, id) => o(lineString: createdLineString, point: id, index: i),
       ),
     );
 
@@ -56,10 +56,12 @@ class LineStringsDao extends DatabaseAccessor<Database>
     return createdLineString;
   }
 
-  /// Update [lineString] in the database.
+  /// Update [lineString] in the database. Optionally the points can also be
+  /// updates with [updatePoints].
   Future<void> updateLineString(
-    LineStringWithRefs lineString,
-  ) async {
+    LineStringWithRefs lineString, {
+    bool updatePoints = false,
+  }) async {
     await managers.lineStrings.replace(
       lineString
           .toCompanion(true)
@@ -84,10 +86,19 @@ class LineStringsDao extends DatabaseAccessor<Database>
     final ids = [existingPointIds, newPointIds].flattenedToList;
 
     await managers.lineStringPoints.bulkCreate(
-      (o) => ids.map(
-        (id) => o(lineString: lineString.id, point: id),
+      (o) => ids.mapIndexed(
+        (i, id) => o(lineString: lineString.id, point: id, index: i),
       ),
     );
+
+    if (updatePoints && existingPointIds.isNotEmpty) {
+      final existingPoints = lineString.points.where((p) => p.id > 0).toList();
+      await managers.points.bulkReplace(existingPoints);
+
+      Logger.instance.i(
+        '''Updated line string points ${lineString.id}: ${existingPoints.length}.''',
+      );
+    }
 
     Logger.instance.i(
       '''Updated line string ${lineString.id}: ${lineString.name}, ${lineString.type}.''',
@@ -105,20 +116,22 @@ class LineStringsDao extends DatabaseAccessor<Database>
       lineString: lineString,
       points:
           await (select(points).join(
-                [
-                  innerJoin(
-                    lineStringPoints,
-                    lineStringPoints.point.equalsExp(
-                      points.id,
+                  [
+                    innerJoin(
+                      lineStringPoints,
+                      lineStringPoints.point.equalsExp(
+                        points.id,
+                      ),
+                      useColumns: false,
                     ),
-                    useColumns: false,
+                  ],
+                )
+                ..where(
+                  lineStringPoints.lineString.equals(
+                    id,
                   ),
-                ],
-              )..where(
-                lineStringPoints.lineString.equals(
-                  id,
-                ),
-              ))
+                )
+                ..orderBy([.asc(lineStringPoints.index)]))
               .map((row) => row.readTable(points))
               .get(),
     );

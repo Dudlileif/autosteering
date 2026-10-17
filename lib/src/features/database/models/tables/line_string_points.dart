@@ -35,8 +35,16 @@ class LineStringPoints extends Table {
     #id,
   )();
 
+  /// Which index of the [LineString] the [Point] is.
+  late final Column<int> index = integer()();
+
   @override
   Set<Column<Object>>? get primaryKey => {lineString, point};
+
+  @override
+  List<Set<Column<Object>>>? get uniqueKeys => [
+    {lineString, point, index},
+  ];
 
   @override
   bool get withoutRowId => true;

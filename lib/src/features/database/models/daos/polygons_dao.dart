@@ -56,14 +56,18 @@ class PolygonsDao extends DatabaseAccessor<Database> with _$PolygonsDaoMixin {
     }
 
     Logger.instance.i(
-      'Insertered polygon ${polygon.id}: ${polygon.name}, ${polygon.type}.',
+      'Inserted polygon $createdPolygon: ${polygon.name}, ${polygon.type}.',
     );
 
     return createdPolygon;
   }
 
-  /// Update [polygon] in the database.
-  Future<void> updatePolygon(PolygonWithRefs polygon) async {
+  /// Update [polygon] in the database. Optionally the line strings can be
+  /// updated with [updateLineStrings].
+  Future<void> updatePolygon(
+    PolygonWithRefs polygon, {
+    bool updateLineStrings = false,
+  }) async {
     await managers.polygons.replace(
       polygon.toCompanion(true).copyWith(lastUpdatedAt: Value(DateTime.now())),
     );
@@ -98,6 +102,26 @@ class PolygonsDao extends DatabaseAccessor<Database> with _$PolygonsDaoMixin {
       ),
       onConflict: DoNothing(),
     );
+
+    if (updateLineStrings && existingLineStringIds.isNotEmpty) {
+      final existingLineStrings = polygon.lineStrings
+          .where((l) => l.id > 0)
+          .toList();
+
+      await Future.wait(
+        existingLineStrings.map(
+          (lineString) => attachedDatabase.lineStringsDao.updateLineString(
+            lineString,
+            updatePoints: true,
+          ),
+        ),
+      );
+
+      Logger.instance.i(
+        '''Updated polygon line strings ${polygon.id}: ${existingLineStrings.length}.''',
+      );
+    }
+
     Logger.instance.i(
       'Updated polygon ${polygon.id}: ${polygon.name}, ${polygon.type}.',
     );
@@ -126,5 +150,34 @@ class PolygonsDao extends DatabaseAccessor<Database> with _$PolygonsDaoMixin {
       polygon: polygon,
       lineStrings: lineStrings,
     );
+  }
+
+  /// Add [LineString] relations to a [Polygon] via [polygonId] and the
+  /// features' ids.
+  Future<void> addLineStrings({
+    required int polygonId,
+    required List<int> lineStrings,
+  }) async {
+    if (lineStrings case final lineStrings when lineStrings.isNotEmpty) {
+      final existingRelationIds = await attachedDatabase
+          .managers
+          .polygonLineStrings
+          .map((pl) => pl.lineString)
+          .get();
+
+      final newIds = lineStrings
+          .where((id) => existingRelationIds.none((existing) => existing == id))
+          .toList();
+
+      if (newIds.isNotEmpty) {
+        await attachedDatabase.managers.polygonLineStrings.bulkCreate(
+          (o) => newIds.map((id) => o(polygon: polygonId, lineString: id)),
+        );
+
+        Logger.instance.i(
+          '''Added line strings to polygon $polygonId: $newIds.''',
+        );
+      }
+    }
   }
 }
