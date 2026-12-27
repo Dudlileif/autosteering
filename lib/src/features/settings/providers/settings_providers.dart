@@ -65,24 +65,29 @@ Storage webLocalStorage(Ref ref) {
 @Riverpod(keepAlive: true)
 class Settings extends _$Settings {
   bool _saveToRemoveDeprecated = false;
+  Timer? _saveDebounceTimer;
+
   @override
   SplayTreeMap<String, dynamic> build() {
     listenSelf((previous, next) {
       if ((previous != null && previous != next) || _saveToRemoveDeprecated) {
-        if (Device.isWeb) {
-          ref.watch(webLocalStorageProvider)['settings'] = jsonEncode(next);
-          Logger.instance.i('Saved settings to web localStorage.');
-        } else {
-          ref
-              .watch(settingsFileProvider)
-              .requireValue
-              .writeAsStringSync(
-                const JsonEncoder.withIndent('    ').convert(next),
-              );
-          Logger.instance.i('Saved settings to file.');
-        }
+        _saveDebounceTimer?.cancel();
+        _saveDebounceTimer = Timer(const Duration(milliseconds: 500), () {
+          if (Device.isWeb) {
+            ref.watch(webLocalStorageProvider)['settings'] = jsonEncode(next);
+            Logger.instance.i('Saved settings to web localStorage.');
+          } else {
+            ref
+                .watch(settingsFileProvider)
+                .requireValue
+                .writeAsStringSync(
+                  const JsonEncoder.withIndent('    ').convert(next),
+                );
+            Logger.instance.i('Saved settings to file.');
+          }
+        });
+        _saveToRemoveDeprecated = false;
       }
-      _saveToRemoveDeprecated = false;
     });
 
     final fileString = switch (Device.isWeb) {

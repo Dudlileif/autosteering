@@ -133,7 +133,7 @@ final class SettingsProvider
   }
 }
 
-String _$settingsHash() => r'05647fa8fc03ea0d1d4cdce1650207fe3372e404';
+String _$settingsHash() => r'2a655b70484aced01c3b319dbe44234bb239e021';
 
 /// A provider for the settings map for the application.
 
@@ -463,7 +463,7 @@ final class ImportSettingsProvider
   }
 }
 
-String _$importSettingsHash() => r'ef80741b11f647eadba4ce092493fb091a659284';
+String _$importSettingsHash() => r'c560c8c6755b03b5a7590b534c6b10401423aca5';
 
 /// A provider for importing [Settings] from a file.
 
