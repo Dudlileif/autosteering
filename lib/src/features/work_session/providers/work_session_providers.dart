@@ -770,7 +770,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                 .map((link) => link.refId)
                 .getSingleOrNull();
 
-            final task = await database.managers.tasks.createReturning(
+            final taskId = await database.managers.tasks.create(
               (o) => o(
                 name: session.name!,
                 note: Value.absentIfNull(session.note),
@@ -783,7 +783,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
             final link = await database.managers.links.createReturning(
               (o) => o(
                 tableRef: .tasks,
-                refId: task.id,
+                refId: taskId,
                 linkValue: Value(session.uuid!),
                 name: Value.absentIfNull(session.name),
               ),
@@ -794,7 +794,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
               final guidanceGroupId = await database.managers.guidanceGroups
                   .create((o) => o());
               await database.managers.guidanceAllocations.create(
-                (o) => o(task: task.id, guidanceGroup: guidanceGroupId),
+                (o) => o(task: taskId, guidanceGroup: guidanceGroupId),
               );
               final existing = await database.managers.links
                   .filter((link) => link.tableRef.equals(.guidancePatterns))
@@ -870,7 +870,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
                 );
                 await database.managers.connections.create(
                   (o) => o(
-                    task: task.id,
+                    task: taskId,
                     parentConnector: parentConnector.id!,
                     childConnector: childConnector.id!,
                   ),
@@ -878,7 +878,7 @@ FutureOr<List<WorkSession>> savedWorkSessions(Ref ref) async => await ref
               }
             }
 
-            session.id = task.id;
+            session.id = taskId;
 
             if (Device.isNative) {
               for (final equipment
