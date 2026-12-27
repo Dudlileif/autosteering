@@ -111,13 +111,15 @@ class Section {
     final precedingWidth = json['preceding_width'] as double? ?? 0;
     final length = json['length'] as double? ?? 1;
     final longitudinalOffset = -(json['longitudinal_offset'] as double? ?? 1);
-    final lateralOffset = json['lateral_offset'] as double? ?? 0;
+    final lateralOffset = json['lateral_offset'] as double?;
 
     return Section(
-      lateralOffset: switch ((sectionCount, precedingWidth)) {
-        (1, 0) => 0,
-        _ => precedingWidth + width / 2,
-      },
+      lateralOffset:
+          lateralOffset ??
+          switch ((sectionCount, precedingWidth)) {
+            (1, 0) => 0,
+            _ => precedingWidth + width / 2,
+          },
       length: length,
       longitudinalOffset: longitudinalOffset,
       index: index,
@@ -208,6 +210,8 @@ class Section {
     final map = <String, dynamic>{};
     map['index'] = index;
     map['width'] = width;
+    map['longitudinal_offset'] = longitudinalOffset;
+    map['lateral_offset'] = lateralOffset;
     // map['active'] = active;
     map['automate_activation'] = automateActivation;
     map['color'] = const ColorSerializerNullable().toJson(color);
