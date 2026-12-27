@@ -44,6 +44,7 @@ class GuidanceAllocationWithRefs extends GuidanceAllocation {
     required GuidanceAllocation guidanceAllocation,
     required GuidanceGroupWithRefs guidanceGroupObj,
     required Task taskObj,
+    List<GuidanceShift>? guidanceShifts,
   }) => GuidanceAllocationWithRefs._(
     id: guidanceAllocation.id,
     task: guidanceAllocation.task,
@@ -52,6 +53,7 @@ class GuidanceAllocationWithRefs extends GuidanceAllocation {
     lastUpdatedAt: guidanceAllocation.lastUpdatedAt,
     guidanceGroupObj: guidanceGroupObj,
     taskObj: taskObj,
+    guidanceShifts: guidanceShifts ?? [],
   );
 
   const GuidanceAllocationWithRefs._({
@@ -60,6 +62,7 @@ class GuidanceAllocationWithRefs extends GuidanceAllocation {
     required super.guidanceGroup,
     required this.guidanceGroupObj,
     required this.taskObj,
+    required this.guidanceShifts,
     required super.createdAt,
     super.lastUpdatedAt,
   });
@@ -69,4 +72,7 @@ class GuidanceAllocationWithRefs extends GuidanceAllocation {
 
   /// The loaded task.
   final Task taskObj;
+
+  /// The loaded guidance shifts for this.
+  final List<GuidanceShift> guidanceShifts;
 }

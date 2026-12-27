@@ -20,6 +20,7 @@ export 'connectors.dart';
 export 'guidance_allocations.dart';
 export 'guidance_group_patterns.dart';
 export 'guidance_groups.dart';
+export 'guidance_pattern_line_strings.dart';
 export 'guidance_patterns.dart';
 export 'guidance_shifts.dart';
 export 'implements.dart';

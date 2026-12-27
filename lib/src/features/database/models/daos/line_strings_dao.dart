@@ -31,23 +31,25 @@ class LineStringsDao extends DatabaseAccessor<Database>
   LineStringsDao(super.attachedDatabase);
 
   /// Insert [lineString] into the database.
-  Future<int> insertLineString(LineStringWithRefs lineString) async {
+  Future<int> insertLineString(LineString lineString) async {
     final createdLineString = await managers.lineStrings.create(
       (_) => lineString.toCompanion(true).copyWith(id: const Value.absent()),
     );
 
-    final pointIds = switch (lineString.points) {
-      [_, ...] => await attachedDatabase.pointsDao.insertPoints(
-        lineString.points,
-      ),
-      _ => <int>[],
-    };
+    if (lineString case LineStringWithRefs()) {
+      final pointIds = switch (lineString.points) {
+        [_, ...] => await attachedDatabase.pointsDao.insertPoints(
+          lineString.points,
+        ),
+        _ => <int>[],
+      };
 
-    await managers.lineStringPoints.bulkCreate(
-      (o) => pointIds.mapIndexed(
-        (i, id) => o(lineString: createdLineString, point: id, index: i),
-      ),
-    );
+      await managers.lineStringPoints.bulkCreate(
+        (o) => pointIds.mapIndexed(
+          (i, id) => o(lineString: createdLineString, point: id, index: i),
+        ),
+      );
+    }
 
     Logger.instance.i(
       '''Inserted line string $createdLineString: ${lineString.name}, ${lineString.type}.''',
@@ -59,7 +61,7 @@ class LineStringsDao extends DatabaseAccessor<Database>
   /// Update [lineString] in the database. Optionally the points can also be
   /// updates with [updatePoints].
   Future<void> updateLineString(
-    LineStringWithRefs lineString, {
+    LineString lineString, {
     bool updatePoints = false,
   }) async {
     await managers.lineStrings.replace(
@@ -67,37 +69,40 @@ class LineStringsDao extends DatabaseAccessor<Database>
           .toCompanion(true)
           .copyWith(lastUpdatedAt: Value(DateTime.now())),
     );
+    if (lineString case LineStringWithRefs()) {
+      await managers.lineStringPoints
+          .filter((f) => f.lineString.id.equals(lineString.id))
+          .delete();
 
-    await managers.lineStringPoints
-        .filter((f) => f.lineString.id.equals(lineString.id))
-        .delete();
+      final existingPointIds = lineString.points
+          .map((p) => p.id)
+          .where((id) => id > 0);
 
-    final existingPointIds = lineString.points
-        .map((p) => p.id)
-        .where((id) => id > 0);
+      final newPoints = lineString.points.where((p) => p.id < 0).toList();
+      final newPointIds = switch (newPoints) {
+        [_, ...] => await attachedDatabase.pointsDao.insertPoints(
+          newPoints,
+        ),
+        _ => <int>[],
+      };
+      final ids = [existingPointIds, newPointIds].flattenedToList;
 
-    final newPoints = lineString.points.where((p) => p.id < 0).toList();
-    final newPointIds = switch (newPoints) {
-      [_, ...] => await attachedDatabase.pointsDao.insertPoints(
-        newPoints,
-      ),
-      _ => <int>[],
-    };
-    final ids = [existingPointIds, newPointIds].flattenedToList;
-
-    await managers.lineStringPoints.bulkCreate(
-      (o) => ids.mapIndexed(
-        (i, id) => o(lineString: lineString.id, point: id, index: i),
-      ),
-    );
-
-    if (updatePoints && existingPointIds.isNotEmpty) {
-      final existingPoints = lineString.points.where((p) => p.id > 0).toList();
-      await managers.points.bulkReplace(existingPoints);
-
-      Logger.instance.i(
-        '''Updated line string points ${lineString.id}: ${existingPoints.length}.''',
+      await managers.lineStringPoints.bulkCreate(
+        (o) => ids.mapIndexed(
+          (i, id) => o(lineString: lineString.id, point: id, index: i),
+        ),
       );
+
+      if (updatePoints && existingPointIds.isNotEmpty) {
+        final existingPoints = lineString.points
+            .where((p) => p.id > 0)
+            .toList();
+        await managers.points.bulkReplace(existingPoints);
+
+        Logger.instance.i(
+          '''Updated line string points ${lineString.id}: ${existingPoints.length}.''',
+        );
+      }
     }
 
     Logger.instance.i(

@@ -26,13 +26,6 @@ class GuidancePatterns extends Table with TableTimestamps {
   /// The local database ID of this.
   late final Column<int> id = integer().autoIncrement()();
 
-  /// A reference to a [LineString].
-  @ReferenceName('guidancePatternLineString')
-  late final Column<int> lineString = integer().references(
-    LineStrings,
-    #id,
-  )();
-
   /// A reference to a border [Polygon].
   @ReferenceName('guidancePatternBorderPolygon')
   late final Column<int> borderPolygon = integer()
@@ -78,6 +71,9 @@ class GuidancePatterns extends Table with TableTimestamps {
   /// The number of swaths to the right of the linestring, as seen from the
   /// point A in the direction to the first next point or the [heading].
   late final Column<int> numberOfSwathsRight = integer().nullable()();
+
+  /// Overrides [LineString.width] for reusability of the line string.
+  late final Column<int> swathWidth = integer().nullable()();
 }
 
 /// An enumeration for the type of [GuidancePattern].
@@ -250,12 +246,11 @@ class GuidancePatternWithRefs extends GuidancePattern {
   /// A [GuidancePattern] extended with all children/refs loaded.
   factory GuidancePatternWithRefs({
     required GuidancePattern guidancePattern,
-    required LineStringWithRefs lineStringObj,
+    required Map<int, LineStringWithRefs> lineStrings,
     PolygonWithRefs? borderPolygonObj,
     Link? link,
   }) => GuidancePatternWithRefs._(
     id: guidancePattern.id,
-    lineString: guidancePattern.lineString,
     borderPolygon: guidancePattern.borderPolygon,
     type: guidancePattern.type,
     name: guidancePattern.name,
@@ -269,15 +264,14 @@ class GuidancePatternWithRefs extends GuidancePattern {
     createdAt: guidancePattern.createdAt,
     lastUpdatedAt: guidancePattern.lastUpdatedAt,
     borderPolygonObj: borderPolygonObj,
-    lineStringObj: lineStringObj,
+    lineStrings: lineStrings,
     link: link,
   );
   GuidancePatternWithRefs._({
     required super.id,
-    required super.lineString,
+    required this.lineStrings,
     required super.type,
     required super.createdAt,
-    required this.lineStringObj,
     super.borderPolygon,
     super.name,
     super.heading,
@@ -295,8 +289,8 @@ class GuidancePatternWithRefs extends GuidancePattern {
   /// The loaded optional border polygon.
   final PolygonWithRefs? borderPolygonObj;
 
-  /// The loaded line string.
-  final LineStringWithRefs lineStringObj;
+  /// The loaded guidance pattern line strings.
+  final Map<int, LineStringWithRefs> lineStrings;
 
   /// The external link to this.
   final Link? link;

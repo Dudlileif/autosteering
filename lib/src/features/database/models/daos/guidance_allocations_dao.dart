@@ -97,10 +97,15 @@ class GuidanceAllocationsDao extends DatabaseAccessor<Database>
           guidanceAllocation.task,
         );
 
+    final guidanceShifts = await attachedDatabase.managers.guidanceShifts
+        .filter((p) => p.guidanceAllocation.id.equals(id))
+        .get();
+
     return GuidanceAllocationWithRefs(
       guidanceAllocation: guidanceAllocation,
       guidanceGroupObj: guidanceGroup,
       taskObj: task,
+      guidanceShifts: guidanceShifts,
     );
   }
 }

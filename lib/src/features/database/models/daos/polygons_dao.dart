@@ -30,28 +30,30 @@ class PolygonsDao extends DatabaseAccessor<Database> with _$PolygonsDaoMixin {
   PolygonsDao(super.attachedDatabase);
 
   /// Insert [polygon] into the database.
-  Future<int> insertPolygon(PolygonWithRefs polygon) async {
+  Future<int> insertPolygon(Polygon polygon) async {
     final createdPolygon = await managers.polygons.create(
       (o) => polygon.toCompanion(true).copyWith(id: const Value.absent()),
     );
 
-    for (final lineString in polygon.lineStrings) {
-      if (lineString.id < 0) {
-        final createdLineString = await attachedDatabase.lineStringsDao
-            .insertLineString(lineString);
-        await managers.polygonLineStrings.create(
-          (o) => o(
-            polygon: createdPolygon,
-            lineString: createdLineString,
-          ),
-        );
-      } else {
-        await managers.polygonLineStrings.create(
-          (o) => o(
-            polygon: createdPolygon,
-            lineString: lineString.id,
-          ),
-        );
+    if (polygon case PolygonWithRefs()) {
+      for (final lineString in polygon.lineStrings) {
+        if (lineString.id < 0) {
+          final createdLineString = await attachedDatabase.lineStringsDao
+              .insertLineString(lineString);
+          await managers.polygonLineStrings.create(
+            (o) => o(
+              polygon: createdPolygon,
+              lineString: createdLineString,
+            ),
+          );
+        } else {
+          await managers.polygonLineStrings.create(
+            (o) => o(
+              polygon: createdPolygon,
+              lineString: lineString.id,
+            ),
+          );
+        }
       }
     }
 
@@ -65,61 +67,64 @@ class PolygonsDao extends DatabaseAccessor<Database> with _$PolygonsDaoMixin {
   /// Update [polygon] in the database. Optionally the line strings can be
   /// updated with [updateLineStrings].
   Future<void> updatePolygon(
-    PolygonWithRefs polygon, {
+    Polygon polygon, {
     bool updateLineStrings = false,
   }) async {
     await managers.polygons.replace(
       polygon.toCompanion(true).copyWith(lastUpdatedAt: Value(DateTime.now())),
     );
+    if (polygon case PolygonWithRefs()) {
+      final existingLineStringIds = polygon.lineStrings
+          .map((p) => p.id)
+          .where((id) => id > 0);
 
-    final existingLineStringIds = polygon.lineStrings
-        .map((p) => p.id)
-        .where((id) => id > 0);
-
-    final newLineStrings = polygon.lineStrings.where((l) => l.id < 0).toList();
-    final newLineStringIds = await Future.wait(
-      newLineStrings.map(
-        (lineString) =>
-            attachedDatabase.lineStringsDao.insertLineString(lineString),
-      ),
-    );
-    final lineStringIds = [
-      existingLineStringIds,
-      newLineStringIds,
-    ].flattenedToList;
-
-    await managers.polygonLineStrings
-        .filter(
-          (f) =>
-              f.polygon.id.equals(polygon.id) &
-              f.lineString.id.not.isIn(lineStringIds),
-        )
-        .delete();
-
-    await managers.polygonLineStrings.bulkCreate(
-      (o) => lineStringIds.map(
-        (id) => o(polygon: polygon.id, lineString: id),
-      ),
-      onConflict: DoNothing(),
-    );
-
-    if (updateLineStrings && existingLineStringIds.isNotEmpty) {
-      final existingLineStrings = polygon.lineStrings
-          .where((l) => l.id > 0)
+      final newLineStrings = polygon.lineStrings
+          .where((l) => l.id < 0)
           .toList();
-
-      await Future.wait(
-        existingLineStrings.map(
-          (lineString) => attachedDatabase.lineStringsDao.updateLineString(
-            lineString,
-            updatePoints: true,
-          ),
+      final newLineStringIds = await Future.wait(
+        newLineStrings.map(
+          (lineString) =>
+              attachedDatabase.lineStringsDao.insertLineString(lineString),
         ),
       );
+      final lineStringIds = [
+        existingLineStringIds,
+        newLineStringIds,
+      ].flattenedToList;
 
-      Logger.instance.i(
-        '''Updated polygon line strings ${polygon.id}: ${existingLineStrings.length}.''',
+      await managers.polygonLineStrings
+          .filter(
+            (f) =>
+                f.polygon.id.equals(polygon.id) &
+                f.lineString.id.not.isIn(lineStringIds),
+          )
+          .delete();
+
+      await managers.polygonLineStrings.bulkCreate(
+        (o) => lineStringIds.map(
+          (id) => o(polygon: polygon.id, lineString: id),
+        ),
+        onConflict: DoNothing(),
       );
+
+      if (updateLineStrings && existingLineStringIds.isNotEmpty) {
+        final existingLineStrings = polygon.lineStrings
+            .where((l) => l.id > 0)
+            .toList();
+
+        await Future.wait(
+          existingLineStrings.map(
+            (lineString) => attachedDatabase.lineStringsDao.updateLineString(
+              lineString,
+              updatePoints: true,
+            ),
+          ),
+        );
+
+        Logger.instance.i(
+          '''Updated polygon line strings ${polygon.id}: ${existingLineStrings.length}.''',
+        );
+      }
     }
 
     Logger.instance.i(

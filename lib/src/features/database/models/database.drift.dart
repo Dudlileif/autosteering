@@ -3554,6 +3554,1140 @@ class GuidanceAllocationsCompanion extends UpdateCompanion<GuidanceAllocation> {
   }
 }
 
+class $GuidancePatternsTable extends GuidancePatterns
+    with TableInfo<$GuidancePatternsTable, GuidancePattern> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GuidancePatternsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _lastUpdatedAtMeta = const VerificationMeta(
+    'lastUpdatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastUpdatedAt =
+      GeneratedColumn<DateTime>(
+        'last_updated_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _borderPolygonMeta = const VerificationMeta(
+    'borderPolygon',
+  );
+  @override
+  late final GeneratedColumn<int> borderPolygon = GeneratedColumn<int>(
+    'border_polygon',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES polygons (id)',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<GuidancePatternType, int> type =
+      GeneratedColumn<int>(
+        'type',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<GuidancePatternType>(
+        $GuidancePatternsTable.$convertertype,
+      );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _headingMeta = const VerificationMeta(
+    'heading',
+  );
+  @override
+  late final GeneratedColumn<double> heading = GeneratedColumn<double>(
+    'heading',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _radiusMeta = const VerificationMeta('radius');
+  @override
+  late final GeneratedColumn<int> radius = GeneratedColumn<int>(
+    'radius',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<GuidancePatternOptions?, int>
+  options =
+      GeneratedColumn<int>(
+        'options',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<GuidancePatternOptions?>(
+        $GuidancePatternsTable.$converteroptionsn,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<
+    GuidancePatternPropagationDirection?,
+    int
+  >
+  propagationDirection =
+      GeneratedColumn<int>(
+        'propagation_direction',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<GuidancePatternPropagationDirection?>(
+        $GuidancePatternsTable.$converterpropagationDirectionn,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<GuidancePatternExtension?, int>
+  extension =
+      GeneratedColumn<int>(
+        'extension',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<GuidancePatternExtension?>(
+        $GuidancePatternsTable.$converterextensionn,
+      );
+  static const VerificationMeta _numberOfSwathsLeftMeta =
+      const VerificationMeta('numberOfSwathsLeft');
+  @override
+  late final GeneratedColumn<int> numberOfSwathsLeft = GeneratedColumn<int>(
+    'number_of_swaths_left',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _numberOfSwathsRightMeta =
+      const VerificationMeta('numberOfSwathsRight');
+  @override
+  late final GeneratedColumn<int> numberOfSwathsRight = GeneratedColumn<int>(
+    'number_of_swaths_right',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _swathWidthMeta = const VerificationMeta(
+    'swathWidth',
+  );
+  @override
+  late final GeneratedColumn<int> swathWidth = GeneratedColumn<int>(
+    'swath_width',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    createdAt,
+    lastUpdatedAt,
+    id,
+    borderPolygon,
+    type,
+    name,
+    heading,
+    radius,
+    options,
+    propagationDirection,
+    extension,
+    numberOfSwathsLeft,
+    numberOfSwathsRight,
+    swathWidth,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'guidance_patterns';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GuidancePattern> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('last_updated_at')) {
+      context.handle(
+        _lastUpdatedAtMeta,
+        lastUpdatedAt.isAcceptableOrUnknown(
+          data['last_updated_at']!,
+          _lastUpdatedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('border_polygon')) {
+      context.handle(
+        _borderPolygonMeta,
+        borderPolygon.isAcceptableOrUnknown(
+          data['border_polygon']!,
+          _borderPolygonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    }
+    if (data.containsKey('heading')) {
+      context.handle(
+        _headingMeta,
+        heading.isAcceptableOrUnknown(data['heading']!, _headingMeta),
+      );
+    }
+    if (data.containsKey('radius')) {
+      context.handle(
+        _radiusMeta,
+        radius.isAcceptableOrUnknown(data['radius']!, _radiusMeta),
+      );
+    }
+    if (data.containsKey('number_of_swaths_left')) {
+      context.handle(
+        _numberOfSwathsLeftMeta,
+        numberOfSwathsLeft.isAcceptableOrUnknown(
+          data['number_of_swaths_left']!,
+          _numberOfSwathsLeftMeta,
+        ),
+      );
+    }
+    if (data.containsKey('number_of_swaths_right')) {
+      context.handle(
+        _numberOfSwathsRightMeta,
+        numberOfSwathsRight.isAcceptableOrUnknown(
+          data['number_of_swaths_right']!,
+          _numberOfSwathsRightMeta,
+        ),
+      );
+    }
+    if (data.containsKey('swath_width')) {
+      context.handle(
+        _swathWidthMeta,
+        swathWidth.isAcceptableOrUnknown(data['swath_width']!, _swathWidthMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GuidancePattern map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GuidancePattern(
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      lastUpdatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_updated_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      borderPolygon: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}border_polygon'],
+      ),
+      type: $GuidancePatternsTable.$convertertype.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}type'],
+        )!,
+      ),
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      ),
+      heading: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}heading'],
+      ),
+      radius: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}radius'],
+      ),
+      options: $GuidancePatternsTable.$converteroptionsn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}options'],
+        ),
+      ),
+      propagationDirection: $GuidancePatternsTable
+          .$converterpropagationDirectionn
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.int,
+              data['${effectivePrefix}propagation_direction'],
+            ),
+          ),
+      extension: $GuidancePatternsTable.$converterextensionn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}extension'],
+        ),
+      ),
+      numberOfSwathsLeft: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}number_of_swaths_left'],
+      ),
+      numberOfSwathsRight: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}number_of_swaths_right'],
+      ),
+      swathWidth: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}swath_width'],
+      ),
+    );
+  }
+
+  @override
+  $GuidancePatternsTable createAlias(String alias) {
+    return $GuidancePatternsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<GuidancePatternType, int> $convertertype =
+      const GuidancePatternTypeConverter();
+  static TypeConverter<GuidancePatternOptions, int> $converteroptions =
+      const GuidancePatternOptionsConverter();
+  static TypeConverter<GuidancePatternOptions?, int?> $converteroptionsn =
+      NullAwareTypeConverter.wrap($converteroptions);
+  static TypeConverter<GuidancePatternPropagationDirection, int>
+  $converterpropagationDirection =
+      const GuidancePatternPropagationDirectionConverter();
+  static TypeConverter<GuidancePatternPropagationDirection?, int?>
+  $converterpropagationDirectionn = NullAwareTypeConverter.wrap(
+    $converterpropagationDirection,
+  );
+  static TypeConverter<GuidancePatternExtension, int> $converterextension =
+      const GuidancePatternExtensionConverter();
+  static TypeConverter<GuidancePatternExtension?, int?> $converterextensionn =
+      NullAwareTypeConverter.wrap($converterextension);
+}
+
+class GuidancePattern extends DataClass implements Insertable<GuidancePattern> {
+  /// When this was created.
+  final DateTime createdAt;
+
+  /// When this was last updated.
+  final DateTime? lastUpdatedAt;
+
+  /// The local database ID of this.
+  final int id;
+
+  /// A reference to a border [Polygon].
+  final int? borderPolygon;
+
+  /// Which type of guidance pattern this is.
+  final GuidancePatternType type;
+
+  /// The name of this.
+  final String? name;
+
+  /// Heading/bearing of the pattern.
+  final double? heading;
+
+  /// Radius in millimeters for pivot guidance pattern.
+  final int? radius;
+
+  /// Options if [type] is [GuidancePatternType.pivot].
+  final GuidancePatternOptions? options;
+
+  /// Which directions this pattern can propagate in.
+  final GuidancePatternPropagationDirection? propagationDirection;
+
+  /// In which directions the pattern should extend past the A and B points.
+  final GuidancePatternExtension? extension;
+
+  /// The number of swaths to the left of the linestring, as seen from the
+  /// point A in the direction to the first next point or the [heading].
+  final int? numberOfSwathsLeft;
+
+  /// The number of swaths to the right of the linestring, as seen from the
+  /// point A in the direction to the first next point or the [heading].
+  final int? numberOfSwathsRight;
+
+  /// Overrides [LineString.width] for reusability of the line string.
+  final int? swathWidth;
+  const GuidancePattern({
+    required this.createdAt,
+    this.lastUpdatedAt,
+    required this.id,
+    this.borderPolygon,
+    required this.type,
+    this.name,
+    this.heading,
+    this.radius,
+    this.options,
+    this.propagationDirection,
+    this.extension,
+    this.numberOfSwathsLeft,
+    this.numberOfSwathsRight,
+    this.swathWidth,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || lastUpdatedAt != null) {
+      map['last_updated_at'] = Variable<DateTime>(lastUpdatedAt);
+    }
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || borderPolygon != null) {
+      map['border_polygon'] = Variable<int>(borderPolygon);
+    }
+    {
+      map['type'] = Variable<int>(
+        $GuidancePatternsTable.$convertertype.toSql(type),
+      );
+    }
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    if (!nullToAbsent || heading != null) {
+      map['heading'] = Variable<double>(heading);
+    }
+    if (!nullToAbsent || radius != null) {
+      map['radius'] = Variable<int>(radius);
+    }
+    if (!nullToAbsent || options != null) {
+      map['options'] = Variable<int>(
+        $GuidancePatternsTable.$converteroptionsn.toSql(options),
+      );
+    }
+    if (!nullToAbsent || propagationDirection != null) {
+      map['propagation_direction'] = Variable<int>(
+        $GuidancePatternsTable.$converterpropagationDirectionn.toSql(
+          propagationDirection,
+        ),
+      );
+    }
+    if (!nullToAbsent || extension != null) {
+      map['extension'] = Variable<int>(
+        $GuidancePatternsTable.$converterextensionn.toSql(extension),
+      );
+    }
+    if (!nullToAbsent || numberOfSwathsLeft != null) {
+      map['number_of_swaths_left'] = Variable<int>(numberOfSwathsLeft);
+    }
+    if (!nullToAbsent || numberOfSwathsRight != null) {
+      map['number_of_swaths_right'] = Variable<int>(numberOfSwathsRight);
+    }
+    if (!nullToAbsent || swathWidth != null) {
+      map['swath_width'] = Variable<int>(swathWidth);
+    }
+    return map;
+  }
+
+  GuidancePatternsCompanion toCompanion(bool nullToAbsent) {
+    return GuidancePatternsCompanion(
+      createdAt: Value(createdAt),
+      lastUpdatedAt: lastUpdatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastUpdatedAt),
+      id: Value(id),
+      borderPolygon: borderPolygon == null && nullToAbsent
+          ? const Value.absent()
+          : Value(borderPolygon),
+      type: Value(type),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      heading: heading == null && nullToAbsent
+          ? const Value.absent()
+          : Value(heading),
+      radius: radius == null && nullToAbsent
+          ? const Value.absent()
+          : Value(radius),
+      options: options == null && nullToAbsent
+          ? const Value.absent()
+          : Value(options),
+      propagationDirection: propagationDirection == null && nullToAbsent
+          ? const Value.absent()
+          : Value(propagationDirection),
+      extension: extension == null && nullToAbsent
+          ? const Value.absent()
+          : Value(extension),
+      numberOfSwathsLeft: numberOfSwathsLeft == null && nullToAbsent
+          ? const Value.absent()
+          : Value(numberOfSwathsLeft),
+      numberOfSwathsRight: numberOfSwathsRight == null && nullToAbsent
+          ? const Value.absent()
+          : Value(numberOfSwathsRight),
+      swathWidth: swathWidth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(swathWidth),
+    );
+  }
+
+  factory GuidancePattern.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GuidancePattern(
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      lastUpdatedAt: serializer.fromJson<DateTime?>(json['lastUpdatedAt']),
+      id: serializer.fromJson<int>(json['id']),
+      borderPolygon: serializer.fromJson<int?>(json['borderPolygon']),
+      type: serializer.fromJson<GuidancePatternType>(json['type']),
+      name: serializer.fromJson<String?>(json['name']),
+      heading: serializer.fromJson<double?>(json['heading']),
+      radius: serializer.fromJson<int?>(json['radius']),
+      options: serializer.fromJson<GuidancePatternOptions?>(json['options']),
+      propagationDirection: serializer
+          .fromJson<GuidancePatternPropagationDirection?>(
+            json['propagationDirection'],
+          ),
+      extension: serializer.fromJson<GuidancePatternExtension?>(
+        json['extension'],
+      ),
+      numberOfSwathsLeft: serializer.fromJson<int?>(json['numberOfSwathsLeft']),
+      numberOfSwathsRight: serializer.fromJson<int?>(
+        json['numberOfSwathsRight'],
+      ),
+      swathWidth: serializer.fromJson<int?>(json['swathWidth']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'lastUpdatedAt': serializer.toJson<DateTime?>(lastUpdatedAt),
+      'id': serializer.toJson<int>(id),
+      'borderPolygon': serializer.toJson<int?>(borderPolygon),
+      'type': serializer.toJson<GuidancePatternType>(type),
+      'name': serializer.toJson<String?>(name),
+      'heading': serializer.toJson<double?>(heading),
+      'radius': serializer.toJson<int?>(radius),
+      'options': serializer.toJson<GuidancePatternOptions?>(options),
+      'propagationDirection': serializer
+          .toJson<GuidancePatternPropagationDirection?>(propagationDirection),
+      'extension': serializer.toJson<GuidancePatternExtension?>(extension),
+      'numberOfSwathsLeft': serializer.toJson<int?>(numberOfSwathsLeft),
+      'numberOfSwathsRight': serializer.toJson<int?>(numberOfSwathsRight),
+      'swathWidth': serializer.toJson<int?>(swathWidth),
+    };
+  }
+
+  GuidancePattern copyWith({
+    DateTime? createdAt,
+    Value<DateTime?> lastUpdatedAt = const Value.absent(),
+    int? id,
+    Value<int?> borderPolygon = const Value.absent(),
+    GuidancePatternType? type,
+    Value<String?> name = const Value.absent(),
+    Value<double?> heading = const Value.absent(),
+    Value<int?> radius = const Value.absent(),
+    Value<GuidancePatternOptions?> options = const Value.absent(),
+    Value<GuidancePatternPropagationDirection?> propagationDirection =
+        const Value.absent(),
+    Value<GuidancePatternExtension?> extension = const Value.absent(),
+    Value<int?> numberOfSwathsLeft = const Value.absent(),
+    Value<int?> numberOfSwathsRight = const Value.absent(),
+    Value<int?> swathWidth = const Value.absent(),
+  }) => GuidancePattern(
+    createdAt: createdAt ?? this.createdAt,
+    lastUpdatedAt: lastUpdatedAt.present
+        ? lastUpdatedAt.value
+        : this.lastUpdatedAt,
+    id: id ?? this.id,
+    borderPolygon: borderPolygon.present
+        ? borderPolygon.value
+        : this.borderPolygon,
+    type: type ?? this.type,
+    name: name.present ? name.value : this.name,
+    heading: heading.present ? heading.value : this.heading,
+    radius: radius.present ? radius.value : this.radius,
+    options: options.present ? options.value : this.options,
+    propagationDirection: propagationDirection.present
+        ? propagationDirection.value
+        : this.propagationDirection,
+    extension: extension.present ? extension.value : this.extension,
+    numberOfSwathsLeft: numberOfSwathsLeft.present
+        ? numberOfSwathsLeft.value
+        : this.numberOfSwathsLeft,
+    numberOfSwathsRight: numberOfSwathsRight.present
+        ? numberOfSwathsRight.value
+        : this.numberOfSwathsRight,
+    swathWidth: swathWidth.present ? swathWidth.value : this.swathWidth,
+  );
+  GuidancePattern copyWithCompanion(GuidancePatternsCompanion data) {
+    return GuidancePattern(
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      lastUpdatedAt: data.lastUpdatedAt.present
+          ? data.lastUpdatedAt.value
+          : this.lastUpdatedAt,
+      id: data.id.present ? data.id.value : this.id,
+      borderPolygon: data.borderPolygon.present
+          ? data.borderPolygon.value
+          : this.borderPolygon,
+      type: data.type.present ? data.type.value : this.type,
+      name: data.name.present ? data.name.value : this.name,
+      heading: data.heading.present ? data.heading.value : this.heading,
+      radius: data.radius.present ? data.radius.value : this.radius,
+      options: data.options.present ? data.options.value : this.options,
+      propagationDirection: data.propagationDirection.present
+          ? data.propagationDirection.value
+          : this.propagationDirection,
+      extension: data.extension.present ? data.extension.value : this.extension,
+      numberOfSwathsLeft: data.numberOfSwathsLeft.present
+          ? data.numberOfSwathsLeft.value
+          : this.numberOfSwathsLeft,
+      numberOfSwathsRight: data.numberOfSwathsRight.present
+          ? data.numberOfSwathsRight.value
+          : this.numberOfSwathsRight,
+      swathWidth: data.swathWidth.present
+          ? data.swathWidth.value
+          : this.swathWidth,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GuidancePattern(')
+          ..write('createdAt: $createdAt, ')
+          ..write('lastUpdatedAt: $lastUpdatedAt, ')
+          ..write('id: $id, ')
+          ..write('borderPolygon: $borderPolygon, ')
+          ..write('type: $type, ')
+          ..write('name: $name, ')
+          ..write('heading: $heading, ')
+          ..write('radius: $radius, ')
+          ..write('options: $options, ')
+          ..write('propagationDirection: $propagationDirection, ')
+          ..write('extension: $extension, ')
+          ..write('numberOfSwathsLeft: $numberOfSwathsLeft, ')
+          ..write('numberOfSwathsRight: $numberOfSwathsRight, ')
+          ..write('swathWidth: $swathWidth')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    createdAt,
+    lastUpdatedAt,
+    id,
+    borderPolygon,
+    type,
+    name,
+    heading,
+    radius,
+    options,
+    propagationDirection,
+    extension,
+    numberOfSwathsLeft,
+    numberOfSwathsRight,
+    swathWidth,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GuidancePattern &&
+          other.createdAt == this.createdAt &&
+          other.lastUpdatedAt == this.lastUpdatedAt &&
+          other.id == this.id &&
+          other.borderPolygon == this.borderPolygon &&
+          other.type == this.type &&
+          other.name == this.name &&
+          other.heading == this.heading &&
+          other.radius == this.radius &&
+          other.options == this.options &&
+          other.propagationDirection == this.propagationDirection &&
+          other.extension == this.extension &&
+          other.numberOfSwathsLeft == this.numberOfSwathsLeft &&
+          other.numberOfSwathsRight == this.numberOfSwathsRight &&
+          other.swathWidth == this.swathWidth);
+}
+
+class GuidancePatternsCompanion extends UpdateCompanion<GuidancePattern> {
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> lastUpdatedAt;
+  final Value<int> id;
+  final Value<int?> borderPolygon;
+  final Value<GuidancePatternType> type;
+  final Value<String?> name;
+  final Value<double?> heading;
+  final Value<int?> radius;
+  final Value<GuidancePatternOptions?> options;
+  final Value<GuidancePatternPropagationDirection?> propagationDirection;
+  final Value<GuidancePatternExtension?> extension;
+  final Value<int?> numberOfSwathsLeft;
+  final Value<int?> numberOfSwathsRight;
+  final Value<int?> swathWidth;
+  const GuidancePatternsCompanion({
+    this.createdAt = const Value.absent(),
+    this.lastUpdatedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.borderPolygon = const Value.absent(),
+    this.type = const Value.absent(),
+    this.name = const Value.absent(),
+    this.heading = const Value.absent(),
+    this.radius = const Value.absent(),
+    this.options = const Value.absent(),
+    this.propagationDirection = const Value.absent(),
+    this.extension = const Value.absent(),
+    this.numberOfSwathsLeft = const Value.absent(),
+    this.numberOfSwathsRight = const Value.absent(),
+    this.swathWidth = const Value.absent(),
+  });
+  GuidancePatternsCompanion.insert({
+    this.createdAt = const Value.absent(),
+    this.lastUpdatedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.borderPolygon = const Value.absent(),
+    required GuidancePatternType type,
+    this.name = const Value.absent(),
+    this.heading = const Value.absent(),
+    this.radius = const Value.absent(),
+    this.options = const Value.absent(),
+    this.propagationDirection = const Value.absent(),
+    this.extension = const Value.absent(),
+    this.numberOfSwathsLeft = const Value.absent(),
+    this.numberOfSwathsRight = const Value.absent(),
+    this.swathWidth = const Value.absent(),
+  }) : type = Value(type);
+  static Insertable<GuidancePattern> custom({
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? lastUpdatedAt,
+    Expression<int>? id,
+    Expression<int>? borderPolygon,
+    Expression<int>? type,
+    Expression<String>? name,
+    Expression<double>? heading,
+    Expression<int>? radius,
+    Expression<int>? options,
+    Expression<int>? propagationDirection,
+    Expression<int>? extension,
+    Expression<int>? numberOfSwathsLeft,
+    Expression<int>? numberOfSwathsRight,
+    Expression<int>? swathWidth,
+  }) {
+    return RawValuesInsertable({
+      if (createdAt != null) 'created_at': createdAt,
+      if (lastUpdatedAt != null) 'last_updated_at': lastUpdatedAt,
+      if (id != null) 'id': id,
+      if (borderPolygon != null) 'border_polygon': borderPolygon,
+      if (type != null) 'type': type,
+      if (name != null) 'name': name,
+      if (heading != null) 'heading': heading,
+      if (radius != null) 'radius': radius,
+      if (options != null) 'options': options,
+      if (propagationDirection != null)
+        'propagation_direction': propagationDirection,
+      if (extension != null) 'extension': extension,
+      if (numberOfSwathsLeft != null)
+        'number_of_swaths_left': numberOfSwathsLeft,
+      if (numberOfSwathsRight != null)
+        'number_of_swaths_right': numberOfSwathsRight,
+      if (swathWidth != null) 'swath_width': swathWidth,
+    });
+  }
+
+  GuidancePatternsCompanion copyWith({
+    Value<DateTime>? createdAt,
+    Value<DateTime?>? lastUpdatedAt,
+    Value<int>? id,
+    Value<int?>? borderPolygon,
+    Value<GuidancePatternType>? type,
+    Value<String?>? name,
+    Value<double?>? heading,
+    Value<int?>? radius,
+    Value<GuidancePatternOptions?>? options,
+    Value<GuidancePatternPropagationDirection?>? propagationDirection,
+    Value<GuidancePatternExtension?>? extension,
+    Value<int?>? numberOfSwathsLeft,
+    Value<int?>? numberOfSwathsRight,
+    Value<int?>? swathWidth,
+  }) {
+    return GuidancePatternsCompanion(
+      createdAt: createdAt ?? this.createdAt,
+      lastUpdatedAt: lastUpdatedAt ?? this.lastUpdatedAt,
+      id: id ?? this.id,
+      borderPolygon: borderPolygon ?? this.borderPolygon,
+      type: type ?? this.type,
+      name: name ?? this.name,
+      heading: heading ?? this.heading,
+      radius: radius ?? this.radius,
+      options: options ?? this.options,
+      propagationDirection: propagationDirection ?? this.propagationDirection,
+      extension: extension ?? this.extension,
+      numberOfSwathsLeft: numberOfSwathsLeft ?? this.numberOfSwathsLeft,
+      numberOfSwathsRight: numberOfSwathsRight ?? this.numberOfSwathsRight,
+      swathWidth: swathWidth ?? this.swathWidth,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (lastUpdatedAt.present) {
+      map['last_updated_at'] = Variable<DateTime>(lastUpdatedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (borderPolygon.present) {
+      map['border_polygon'] = Variable<int>(borderPolygon.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<int>(
+        $GuidancePatternsTable.$convertertype.toSql(type.value),
+      );
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (heading.present) {
+      map['heading'] = Variable<double>(heading.value);
+    }
+    if (radius.present) {
+      map['radius'] = Variable<int>(radius.value);
+    }
+    if (options.present) {
+      map['options'] = Variable<int>(
+        $GuidancePatternsTable.$converteroptionsn.toSql(options.value),
+      );
+    }
+    if (propagationDirection.present) {
+      map['propagation_direction'] = Variable<int>(
+        $GuidancePatternsTable.$converterpropagationDirectionn.toSql(
+          propagationDirection.value,
+        ),
+      );
+    }
+    if (extension.present) {
+      map['extension'] = Variable<int>(
+        $GuidancePatternsTable.$converterextensionn.toSql(extension.value),
+      );
+    }
+    if (numberOfSwathsLeft.present) {
+      map['number_of_swaths_left'] = Variable<int>(numberOfSwathsLeft.value);
+    }
+    if (numberOfSwathsRight.present) {
+      map['number_of_swaths_right'] = Variable<int>(numberOfSwathsRight.value);
+    }
+    if (swathWidth.present) {
+      map['swath_width'] = Variable<int>(swathWidth.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GuidancePatternsCompanion(')
+          ..write('createdAt: $createdAt, ')
+          ..write('lastUpdatedAt: $lastUpdatedAt, ')
+          ..write('id: $id, ')
+          ..write('borderPolygon: $borderPolygon, ')
+          ..write('type: $type, ')
+          ..write('name: $name, ')
+          ..write('heading: $heading, ')
+          ..write('radius: $radius, ')
+          ..write('options: $options, ')
+          ..write('propagationDirection: $propagationDirection, ')
+          ..write('extension: $extension, ')
+          ..write('numberOfSwathsLeft: $numberOfSwathsLeft, ')
+          ..write('numberOfSwathsRight: $numberOfSwathsRight, ')
+          ..write('swathWidth: $swathWidth')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GuidanceGroupPatternsTable extends GuidanceGroupPatterns
+    with TableInfo<$GuidanceGroupPatternsTable, GuidanceGroupPattern> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GuidanceGroupPatternsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _guidanceGroupMeta = const VerificationMeta(
+    'guidanceGroup',
+  );
+  @override
+  late final GeneratedColumn<int> guidanceGroup = GeneratedColumn<int>(
+    'guidance_group',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES guidance_groups (id)',
+    ),
+  );
+  static const VerificationMeta _guidancePatternMeta = const VerificationMeta(
+    'guidancePattern',
+  );
+  @override
+  late final GeneratedColumn<int> guidancePattern = GeneratedColumn<int>(
+    'guidance_pattern',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES guidance_patterns (id)',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [guidanceGroup, guidancePattern];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'guidance_group_patterns';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GuidanceGroupPattern> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('guidance_group')) {
+      context.handle(
+        _guidanceGroupMeta,
+        guidanceGroup.isAcceptableOrUnknown(
+          data['guidance_group']!,
+          _guidanceGroupMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_guidanceGroupMeta);
+    }
+    if (data.containsKey('guidance_pattern')) {
+      context.handle(
+        _guidancePatternMeta,
+        guidancePattern.isAcceptableOrUnknown(
+          data['guidance_pattern']!,
+          _guidancePatternMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_guidancePatternMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {guidanceGroup, guidancePattern};
+  @override
+  GuidanceGroupPattern map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GuidanceGroupPattern(
+      guidanceGroup: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}guidance_group'],
+      )!,
+      guidancePattern: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}guidance_pattern'],
+      )!,
+    );
+  }
+
+  @override
+  $GuidanceGroupPatternsTable createAlias(String alias) {
+    return $GuidanceGroupPatternsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+}
+
+class GuidanceGroupPattern extends DataClass
+    implements Insertable<GuidanceGroupPattern> {
+  /// Reference to a [GuidanceGroup].
+  final int guidanceGroup;
+
+  /// Reference to a [GuidancePattern].
+  final int guidancePattern;
+  const GuidanceGroupPattern({
+    required this.guidanceGroup,
+    required this.guidancePattern,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['guidance_group'] = Variable<int>(guidanceGroup);
+    map['guidance_pattern'] = Variable<int>(guidancePattern);
+    return map;
+  }
+
+  GuidanceGroupPatternsCompanion toCompanion(bool nullToAbsent) {
+    return GuidanceGroupPatternsCompanion(
+      guidanceGroup: Value(guidanceGroup),
+      guidancePattern: Value(guidancePattern),
+    );
+  }
+
+  factory GuidanceGroupPattern.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GuidanceGroupPattern(
+      guidanceGroup: serializer.fromJson<int>(json['guidanceGroup']),
+      guidancePattern: serializer.fromJson<int>(json['guidancePattern']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'guidanceGroup': serializer.toJson<int>(guidanceGroup),
+      'guidancePattern': serializer.toJson<int>(guidancePattern),
+    };
+  }
+
+  GuidanceGroupPattern copyWith({int? guidanceGroup, int? guidancePattern}) =>
+      GuidanceGroupPattern(
+        guidanceGroup: guidanceGroup ?? this.guidanceGroup,
+        guidancePattern: guidancePattern ?? this.guidancePattern,
+      );
+  GuidanceGroupPattern copyWithCompanion(GuidanceGroupPatternsCompanion data) {
+    return GuidanceGroupPattern(
+      guidanceGroup: data.guidanceGroup.present
+          ? data.guidanceGroup.value
+          : this.guidanceGroup,
+      guidancePattern: data.guidancePattern.present
+          ? data.guidancePattern.value
+          : this.guidancePattern,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GuidanceGroupPattern(')
+          ..write('guidanceGroup: $guidanceGroup, ')
+          ..write('guidancePattern: $guidancePattern')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(guidanceGroup, guidancePattern);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GuidanceGroupPattern &&
+          other.guidanceGroup == this.guidanceGroup &&
+          other.guidancePattern == this.guidancePattern);
+}
+
+class GuidanceGroupPatternsCompanion
+    extends UpdateCompanion<GuidanceGroupPattern> {
+  final Value<int> guidanceGroup;
+  final Value<int> guidancePattern;
+  const GuidanceGroupPatternsCompanion({
+    this.guidanceGroup = const Value.absent(),
+    this.guidancePattern = const Value.absent(),
+  });
+  GuidanceGroupPatternsCompanion.insert({
+    required int guidanceGroup,
+    required int guidancePattern,
+  }) : guidanceGroup = Value(guidanceGroup),
+       guidancePattern = Value(guidancePattern);
+  static Insertable<GuidanceGroupPattern> custom({
+    Expression<int>? guidanceGroup,
+    Expression<int>? guidancePattern,
+  }) {
+    return RawValuesInsertable({
+      if (guidanceGroup != null) 'guidance_group': guidanceGroup,
+      if (guidancePattern != null) 'guidance_pattern': guidancePattern,
+    });
+  }
+
+  GuidanceGroupPatternsCompanion copyWith({
+    Value<int>? guidanceGroup,
+    Value<int>? guidancePattern,
+  }) {
+    return GuidanceGroupPatternsCompanion(
+      guidanceGroup: guidanceGroup ?? this.guidanceGroup,
+      guidancePattern: guidancePattern ?? this.guidancePattern,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (guidanceGroup.present) {
+      map['guidance_group'] = Variable<int>(guidanceGroup.value);
+    }
+    if (guidancePattern.present) {
+      map['guidance_pattern'] = Variable<int>(guidancePattern.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GuidanceGroupPatternsCompanion(')
+          ..write('guidanceGroup: $guidanceGroup, ')
+          ..write('guidancePattern: $guidancePattern')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $LineStringsTable extends LineStrings
     with TableInfo<$LineStringsTable, LineString> {
   @override
@@ -3759,7 +4893,7 @@ class LineString extends DataClass implements Insertable<LineString> {
   final String? name;
 
   /// Width of this in millimeters, typically used as the spacing for separating
-  /// adjacent path in [GuidancePattern]s.
+  /// adjacent paths within a [GuidancePattern].
   final int? width;
 
   /// Length of this in millimeters.
@@ -4016,47 +5150,25 @@ class LineStringsCompanion extends UpdateCompanion<LineString> {
   }
 }
 
-class $GuidancePatternsTable extends GuidancePatterns
-    with TableInfo<$GuidancePatternsTable, GuidancePattern> {
+class $GuidancePatternLineStringsTable extends GuidancePatternLineStrings
+    with
+        TableInfo<$GuidancePatternLineStringsTable, GuidancePatternLineString> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $GuidancePatternsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
+  $GuidancePatternLineStringsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _guidancePatternMeta = const VerificationMeta(
+    'guidancePattern',
   );
   @override
-  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
-    'created_at',
+  late final GeneratedColumn<int> guidancePattern = GeneratedColumn<int>(
+    'guidance_pattern',
     aliasedName,
     false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
-    clientDefault: DateTime.now,
-  );
-  static const VerificationMeta _lastUpdatedAtMeta = const VerificationMeta(
-    'lastUpdatedAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> lastUpdatedAt =
-      GeneratedColumn<DateTime>(
-        'last_updated_at',
-        aliasedName,
-        true,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: false,
-      );
-  static const VerificationMeta _idMeta = const VerificationMeta('id');
-  @override
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
-    'id',
-    aliasedName,
-    false,
-    hasAutoIncrement: true,
     type: DriftSqlType.int,
-    requiredDuringInsert: false,
+    requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
+      'REFERENCES guidance_patterns (id)',
     ),
   );
   static const VerificationMeta _lineStringMeta = const VerificationMeta(
@@ -4073,910 +5185,29 @@ class $GuidancePatternsTable extends GuidancePatterns
       'REFERENCES line_strings (id)',
     ),
   );
-  static const VerificationMeta _borderPolygonMeta = const VerificationMeta(
-    'borderPolygon',
-  );
+  static const VerificationMeta _swathMeta = const VerificationMeta('swath');
   @override
-  late final GeneratedColumn<int> borderPolygon = GeneratedColumn<int>(
-    'border_polygon',
-    aliasedName,
-    true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES polygons (id)',
-    ),
-  );
-  @override
-  late final GeneratedColumnWithTypeConverter<GuidancePatternType, int> type =
-      GeneratedColumn<int>(
-        'type',
-        aliasedName,
-        false,
-        type: DriftSqlType.int,
-        requiredDuringInsert: true,
-      ).withConverter<GuidancePatternType>(
-        $GuidancePatternsTable.$convertertype,
-      );
-  static const VerificationMeta _nameMeta = const VerificationMeta('name');
-  @override
-  late final GeneratedColumn<String> name = GeneratedColumn<String>(
-    'name',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _headingMeta = const VerificationMeta(
-    'heading',
-  );
-  @override
-  late final GeneratedColumn<double> heading = GeneratedColumn<double>(
-    'heading',
-    aliasedName,
-    true,
-    type: DriftSqlType.double,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _radiusMeta = const VerificationMeta('radius');
-  @override
-  late final GeneratedColumn<int> radius = GeneratedColumn<int>(
-    'radius',
-    aliasedName,
-    true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-  );
-  @override
-  late final GeneratedColumnWithTypeConverter<GuidancePatternOptions?, int>
-  options =
-      GeneratedColumn<int>(
-        'options',
-        aliasedName,
-        true,
-        type: DriftSqlType.int,
-        requiredDuringInsert: false,
-      ).withConverter<GuidancePatternOptions?>(
-        $GuidancePatternsTable.$converteroptionsn,
-      );
-  @override
-  late final GeneratedColumnWithTypeConverter<
-    GuidancePatternPropagationDirection?,
-    int
-  >
-  propagationDirection =
-      GeneratedColumn<int>(
-        'propagation_direction',
-        aliasedName,
-        true,
-        type: DriftSqlType.int,
-        requiredDuringInsert: false,
-      ).withConverter<GuidancePatternPropagationDirection?>(
-        $GuidancePatternsTable.$converterpropagationDirectionn,
-      );
-  @override
-  late final GeneratedColumnWithTypeConverter<GuidancePatternExtension?, int>
-  extension =
-      GeneratedColumn<int>(
-        'extension',
-        aliasedName,
-        true,
-        type: DriftSqlType.int,
-        requiredDuringInsert: false,
-      ).withConverter<GuidancePatternExtension?>(
-        $GuidancePatternsTable.$converterextensionn,
-      );
-  static const VerificationMeta _numberOfSwathsLeftMeta =
-      const VerificationMeta('numberOfSwathsLeft');
-  @override
-  late final GeneratedColumn<int> numberOfSwathsLeft = GeneratedColumn<int>(
-    'number_of_swaths_left',
-    aliasedName,
-    true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _numberOfSwathsRightMeta =
-      const VerificationMeta('numberOfSwathsRight');
-  @override
-  late final GeneratedColumn<int> numberOfSwathsRight = GeneratedColumn<int>(
-    'number_of_swaths_right',
-    aliasedName,
-    true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-  );
-  @override
-  List<GeneratedColumn> get $columns => [
-    createdAt,
-    lastUpdatedAt,
-    id,
-    lineString,
-    borderPolygon,
-    type,
-    name,
-    heading,
-    radius,
-    options,
-    propagationDirection,
-    extension,
-    numberOfSwathsLeft,
-    numberOfSwathsRight,
-  ];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'guidance_patterns';
-  @override
-  VerificationContext validateIntegrity(
-    Insertable<GuidancePattern> instance, {
-    bool isInserting = false,
-  }) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
-    }
-    if (data.containsKey('last_updated_at')) {
-      context.handle(
-        _lastUpdatedAtMeta,
-        lastUpdatedAt.isAcceptableOrUnknown(
-          data['last_updated_at']!,
-          _lastUpdatedAtMeta,
-        ),
-      );
-    }
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    }
-    if (data.containsKey('line_string')) {
-      context.handle(
-        _lineStringMeta,
-        lineString.isAcceptableOrUnknown(data['line_string']!, _lineStringMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_lineStringMeta);
-    }
-    if (data.containsKey('border_polygon')) {
-      context.handle(
-        _borderPolygonMeta,
-        borderPolygon.isAcceptableOrUnknown(
-          data['border_polygon']!,
-          _borderPolygonMeta,
-        ),
-      );
-    }
-    if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
-    }
-    if (data.containsKey('heading')) {
-      context.handle(
-        _headingMeta,
-        heading.isAcceptableOrUnknown(data['heading']!, _headingMeta),
-      );
-    }
-    if (data.containsKey('radius')) {
-      context.handle(
-        _radiusMeta,
-        radius.isAcceptableOrUnknown(data['radius']!, _radiusMeta),
-      );
-    }
-    if (data.containsKey('number_of_swaths_left')) {
-      context.handle(
-        _numberOfSwathsLeftMeta,
-        numberOfSwathsLeft.isAcceptableOrUnknown(
-          data['number_of_swaths_left']!,
-          _numberOfSwathsLeftMeta,
-        ),
-      );
-    }
-    if (data.containsKey('number_of_swaths_right')) {
-      context.handle(
-        _numberOfSwathsRightMeta,
-        numberOfSwathsRight.isAcceptableOrUnknown(
-          data['number_of_swaths_right']!,
-          _numberOfSwathsRightMeta,
-        ),
-      );
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {id};
-  @override
-  GuidancePattern map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return GuidancePattern(
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      lastUpdatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}last_updated_at'],
-      ),
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      lineString: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}line_string'],
-      )!,
-      borderPolygon: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}border_polygon'],
-      ),
-      type: $GuidancePatternsTable.$convertertype.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.int,
-          data['${effectivePrefix}type'],
-        )!,
-      ),
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      ),
-      heading: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
-        data['${effectivePrefix}heading'],
-      ),
-      radius: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}radius'],
-      ),
-      options: $GuidancePatternsTable.$converteroptionsn.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.int,
-          data['${effectivePrefix}options'],
-        ),
-      ),
-      propagationDirection: $GuidancePatternsTable
-          .$converterpropagationDirectionn
-          .fromSql(
-            attachedDatabase.typeMapping.read(
-              DriftSqlType.int,
-              data['${effectivePrefix}propagation_direction'],
-            ),
-          ),
-      extension: $GuidancePatternsTable.$converterextensionn.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.int,
-          data['${effectivePrefix}extension'],
-        ),
-      ),
-      numberOfSwathsLeft: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}number_of_swaths_left'],
-      ),
-      numberOfSwathsRight: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}number_of_swaths_right'],
-      ),
-    );
-  }
-
-  @override
-  $GuidancePatternsTable createAlias(String alias) {
-    return $GuidancePatternsTable(attachedDatabase, alias);
-  }
-
-  static TypeConverter<GuidancePatternType, int> $convertertype =
-      const GuidancePatternTypeConverter();
-  static TypeConverter<GuidancePatternOptions, int> $converteroptions =
-      const GuidancePatternOptionsConverter();
-  static TypeConverter<GuidancePatternOptions?, int?> $converteroptionsn =
-      NullAwareTypeConverter.wrap($converteroptions);
-  static TypeConverter<GuidancePatternPropagationDirection, int>
-  $converterpropagationDirection =
-      const GuidancePatternPropagationDirectionConverter();
-  static TypeConverter<GuidancePatternPropagationDirection?, int?>
-  $converterpropagationDirectionn = NullAwareTypeConverter.wrap(
-    $converterpropagationDirection,
-  );
-  static TypeConverter<GuidancePatternExtension, int> $converterextension =
-      const GuidancePatternExtensionConverter();
-  static TypeConverter<GuidancePatternExtension?, int?> $converterextensionn =
-      NullAwareTypeConverter.wrap($converterextension);
-}
-
-class GuidancePattern extends DataClass implements Insertable<GuidancePattern> {
-  /// When this was created.
-  final DateTime createdAt;
-
-  /// When this was last updated.
-  final DateTime? lastUpdatedAt;
-
-  /// The local database ID of this.
-  final int id;
-
-  /// A reference to a [LineString].
-  final int lineString;
-
-  /// A reference to a border [Polygon].
-  final int? borderPolygon;
-
-  /// Which type of guidance pattern this is.
-  final GuidancePatternType type;
-
-  /// The name of this.
-  final String? name;
-
-  /// Heading/bearing of the pattern.
-  final double? heading;
-
-  /// Radius in millimeters for pivot guidance pattern.
-  final int? radius;
-
-  /// Options if [type] is [GuidancePatternType.pivot].
-  final GuidancePatternOptions? options;
-
-  /// Which directions this pattern can propagate in.
-  final GuidancePatternPropagationDirection? propagationDirection;
-
-  /// In which directions the pattern should extend past the A and B points.
-  final GuidancePatternExtension? extension;
-
-  /// The number of swaths to the left of the linestring, as seen from the
-  /// point A in the direction to the first next point or the [heading].
-  final int? numberOfSwathsLeft;
-
-  /// The number of swaths to the right of the linestring, as seen from the
-  /// point A in the direction to the first next point or the [heading].
-  final int? numberOfSwathsRight;
-  const GuidancePattern({
-    required this.createdAt,
-    this.lastUpdatedAt,
-    required this.id,
-    required this.lineString,
-    this.borderPolygon,
-    required this.type,
-    this.name,
-    this.heading,
-    this.radius,
-    this.options,
-    this.propagationDirection,
-    this.extension,
-    this.numberOfSwathsLeft,
-    this.numberOfSwathsRight,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['created_at'] = Variable<DateTime>(createdAt);
-    if (!nullToAbsent || lastUpdatedAt != null) {
-      map['last_updated_at'] = Variable<DateTime>(lastUpdatedAt);
-    }
-    map['id'] = Variable<int>(id);
-    map['line_string'] = Variable<int>(lineString);
-    if (!nullToAbsent || borderPolygon != null) {
-      map['border_polygon'] = Variable<int>(borderPolygon);
-    }
-    {
-      map['type'] = Variable<int>(
-        $GuidancePatternsTable.$convertertype.toSql(type),
-      );
-    }
-    if (!nullToAbsent || name != null) {
-      map['name'] = Variable<String>(name);
-    }
-    if (!nullToAbsent || heading != null) {
-      map['heading'] = Variable<double>(heading);
-    }
-    if (!nullToAbsent || radius != null) {
-      map['radius'] = Variable<int>(radius);
-    }
-    if (!nullToAbsent || options != null) {
-      map['options'] = Variable<int>(
-        $GuidancePatternsTable.$converteroptionsn.toSql(options),
-      );
-    }
-    if (!nullToAbsent || propagationDirection != null) {
-      map['propagation_direction'] = Variable<int>(
-        $GuidancePatternsTable.$converterpropagationDirectionn.toSql(
-          propagationDirection,
-        ),
-      );
-    }
-    if (!nullToAbsent || extension != null) {
-      map['extension'] = Variable<int>(
-        $GuidancePatternsTable.$converterextensionn.toSql(extension),
-      );
-    }
-    if (!nullToAbsent || numberOfSwathsLeft != null) {
-      map['number_of_swaths_left'] = Variable<int>(numberOfSwathsLeft);
-    }
-    if (!nullToAbsent || numberOfSwathsRight != null) {
-      map['number_of_swaths_right'] = Variable<int>(numberOfSwathsRight);
-    }
-    return map;
-  }
-
-  GuidancePatternsCompanion toCompanion(bool nullToAbsent) {
-    return GuidancePatternsCompanion(
-      createdAt: Value(createdAt),
-      lastUpdatedAt: lastUpdatedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(lastUpdatedAt),
-      id: Value(id),
-      lineString: Value(lineString),
-      borderPolygon: borderPolygon == null && nullToAbsent
-          ? const Value.absent()
-          : Value(borderPolygon),
-      type: Value(type),
-      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
-      heading: heading == null && nullToAbsent
-          ? const Value.absent()
-          : Value(heading),
-      radius: radius == null && nullToAbsent
-          ? const Value.absent()
-          : Value(radius),
-      options: options == null && nullToAbsent
-          ? const Value.absent()
-          : Value(options),
-      propagationDirection: propagationDirection == null && nullToAbsent
-          ? const Value.absent()
-          : Value(propagationDirection),
-      extension: extension == null && nullToAbsent
-          ? const Value.absent()
-          : Value(extension),
-      numberOfSwathsLeft: numberOfSwathsLeft == null && nullToAbsent
-          ? const Value.absent()
-          : Value(numberOfSwathsLeft),
-      numberOfSwathsRight: numberOfSwathsRight == null && nullToAbsent
-          ? const Value.absent()
-          : Value(numberOfSwathsRight),
-    );
-  }
-
-  factory GuidancePattern.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return GuidancePattern(
-      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      lastUpdatedAt: serializer.fromJson<DateTime?>(json['lastUpdatedAt']),
-      id: serializer.fromJson<int>(json['id']),
-      lineString: serializer.fromJson<int>(json['lineString']),
-      borderPolygon: serializer.fromJson<int?>(json['borderPolygon']),
-      type: serializer.fromJson<GuidancePatternType>(json['type']),
-      name: serializer.fromJson<String?>(json['name']),
-      heading: serializer.fromJson<double?>(json['heading']),
-      radius: serializer.fromJson<int?>(json['radius']),
-      options: serializer.fromJson<GuidancePatternOptions?>(json['options']),
-      propagationDirection: serializer
-          .fromJson<GuidancePatternPropagationDirection?>(
-            json['propagationDirection'],
-          ),
-      extension: serializer.fromJson<GuidancePatternExtension?>(
-        json['extension'],
-      ),
-      numberOfSwathsLeft: serializer.fromJson<int?>(json['numberOfSwathsLeft']),
-      numberOfSwathsRight: serializer.fromJson<int?>(
-        json['numberOfSwathsRight'],
-      ),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'createdAt': serializer.toJson<DateTime>(createdAt),
-      'lastUpdatedAt': serializer.toJson<DateTime?>(lastUpdatedAt),
-      'id': serializer.toJson<int>(id),
-      'lineString': serializer.toJson<int>(lineString),
-      'borderPolygon': serializer.toJson<int?>(borderPolygon),
-      'type': serializer.toJson<GuidancePatternType>(type),
-      'name': serializer.toJson<String?>(name),
-      'heading': serializer.toJson<double?>(heading),
-      'radius': serializer.toJson<int?>(radius),
-      'options': serializer.toJson<GuidancePatternOptions?>(options),
-      'propagationDirection': serializer
-          .toJson<GuidancePatternPropagationDirection?>(propagationDirection),
-      'extension': serializer.toJson<GuidancePatternExtension?>(extension),
-      'numberOfSwathsLeft': serializer.toJson<int?>(numberOfSwathsLeft),
-      'numberOfSwathsRight': serializer.toJson<int?>(numberOfSwathsRight),
-    };
-  }
-
-  GuidancePattern copyWith({
-    DateTime? createdAt,
-    Value<DateTime?> lastUpdatedAt = const Value.absent(),
-    int? id,
-    int? lineString,
-    Value<int?> borderPolygon = const Value.absent(),
-    GuidancePatternType? type,
-    Value<String?> name = const Value.absent(),
-    Value<double?> heading = const Value.absent(),
-    Value<int?> radius = const Value.absent(),
-    Value<GuidancePatternOptions?> options = const Value.absent(),
-    Value<GuidancePatternPropagationDirection?> propagationDirection =
-        const Value.absent(),
-    Value<GuidancePatternExtension?> extension = const Value.absent(),
-    Value<int?> numberOfSwathsLeft = const Value.absent(),
-    Value<int?> numberOfSwathsRight = const Value.absent(),
-  }) => GuidancePattern(
-    createdAt: createdAt ?? this.createdAt,
-    lastUpdatedAt: lastUpdatedAt.present
-        ? lastUpdatedAt.value
-        : this.lastUpdatedAt,
-    id: id ?? this.id,
-    lineString: lineString ?? this.lineString,
-    borderPolygon: borderPolygon.present
-        ? borderPolygon.value
-        : this.borderPolygon,
-    type: type ?? this.type,
-    name: name.present ? name.value : this.name,
-    heading: heading.present ? heading.value : this.heading,
-    radius: radius.present ? radius.value : this.radius,
-    options: options.present ? options.value : this.options,
-    propagationDirection: propagationDirection.present
-        ? propagationDirection.value
-        : this.propagationDirection,
-    extension: extension.present ? extension.value : this.extension,
-    numberOfSwathsLeft: numberOfSwathsLeft.present
-        ? numberOfSwathsLeft.value
-        : this.numberOfSwathsLeft,
-    numberOfSwathsRight: numberOfSwathsRight.present
-        ? numberOfSwathsRight.value
-        : this.numberOfSwathsRight,
-  );
-  GuidancePattern copyWithCompanion(GuidancePatternsCompanion data) {
-    return GuidancePattern(
-      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-      lastUpdatedAt: data.lastUpdatedAt.present
-          ? data.lastUpdatedAt.value
-          : this.lastUpdatedAt,
-      id: data.id.present ? data.id.value : this.id,
-      lineString: data.lineString.present
-          ? data.lineString.value
-          : this.lineString,
-      borderPolygon: data.borderPolygon.present
-          ? data.borderPolygon.value
-          : this.borderPolygon,
-      type: data.type.present ? data.type.value : this.type,
-      name: data.name.present ? data.name.value : this.name,
-      heading: data.heading.present ? data.heading.value : this.heading,
-      radius: data.radius.present ? data.radius.value : this.radius,
-      options: data.options.present ? data.options.value : this.options,
-      propagationDirection: data.propagationDirection.present
-          ? data.propagationDirection.value
-          : this.propagationDirection,
-      extension: data.extension.present ? data.extension.value : this.extension,
-      numberOfSwathsLeft: data.numberOfSwathsLeft.present
-          ? data.numberOfSwathsLeft.value
-          : this.numberOfSwathsLeft,
-      numberOfSwathsRight: data.numberOfSwathsRight.present
-          ? data.numberOfSwathsRight.value
-          : this.numberOfSwathsRight,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('GuidancePattern(')
-          ..write('createdAt: $createdAt, ')
-          ..write('lastUpdatedAt: $lastUpdatedAt, ')
-          ..write('id: $id, ')
-          ..write('lineString: $lineString, ')
-          ..write('borderPolygon: $borderPolygon, ')
-          ..write('type: $type, ')
-          ..write('name: $name, ')
-          ..write('heading: $heading, ')
-          ..write('radius: $radius, ')
-          ..write('options: $options, ')
-          ..write('propagationDirection: $propagationDirection, ')
-          ..write('extension: $extension, ')
-          ..write('numberOfSwathsLeft: $numberOfSwathsLeft, ')
-          ..write('numberOfSwathsRight: $numberOfSwathsRight')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    createdAt,
-    lastUpdatedAt,
-    id,
-    lineString,
-    borderPolygon,
-    type,
-    name,
-    heading,
-    radius,
-    options,
-    propagationDirection,
-    extension,
-    numberOfSwathsLeft,
-    numberOfSwathsRight,
-  );
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is GuidancePattern &&
-          other.createdAt == this.createdAt &&
-          other.lastUpdatedAt == this.lastUpdatedAt &&
-          other.id == this.id &&
-          other.lineString == this.lineString &&
-          other.borderPolygon == this.borderPolygon &&
-          other.type == this.type &&
-          other.name == this.name &&
-          other.heading == this.heading &&
-          other.radius == this.radius &&
-          other.options == this.options &&
-          other.propagationDirection == this.propagationDirection &&
-          other.extension == this.extension &&
-          other.numberOfSwathsLeft == this.numberOfSwathsLeft &&
-          other.numberOfSwathsRight == this.numberOfSwathsRight);
-}
-
-class GuidancePatternsCompanion extends UpdateCompanion<GuidancePattern> {
-  final Value<DateTime> createdAt;
-  final Value<DateTime?> lastUpdatedAt;
-  final Value<int> id;
-  final Value<int> lineString;
-  final Value<int?> borderPolygon;
-  final Value<GuidancePatternType> type;
-  final Value<String?> name;
-  final Value<double?> heading;
-  final Value<int?> radius;
-  final Value<GuidancePatternOptions?> options;
-  final Value<GuidancePatternPropagationDirection?> propagationDirection;
-  final Value<GuidancePatternExtension?> extension;
-  final Value<int?> numberOfSwathsLeft;
-  final Value<int?> numberOfSwathsRight;
-  const GuidancePatternsCompanion({
-    this.createdAt = const Value.absent(),
-    this.lastUpdatedAt = const Value.absent(),
-    this.id = const Value.absent(),
-    this.lineString = const Value.absent(),
-    this.borderPolygon = const Value.absent(),
-    this.type = const Value.absent(),
-    this.name = const Value.absent(),
-    this.heading = const Value.absent(),
-    this.radius = const Value.absent(),
-    this.options = const Value.absent(),
-    this.propagationDirection = const Value.absent(),
-    this.extension = const Value.absent(),
-    this.numberOfSwathsLeft = const Value.absent(),
-    this.numberOfSwathsRight = const Value.absent(),
-  });
-  GuidancePatternsCompanion.insert({
-    this.createdAt = const Value.absent(),
-    this.lastUpdatedAt = const Value.absent(),
-    this.id = const Value.absent(),
-    required int lineString,
-    this.borderPolygon = const Value.absent(),
-    required GuidancePatternType type,
-    this.name = const Value.absent(),
-    this.heading = const Value.absent(),
-    this.radius = const Value.absent(),
-    this.options = const Value.absent(),
-    this.propagationDirection = const Value.absent(),
-    this.extension = const Value.absent(),
-    this.numberOfSwathsLeft = const Value.absent(),
-    this.numberOfSwathsRight = const Value.absent(),
-  }) : lineString = Value(lineString),
-       type = Value(type);
-  static Insertable<GuidancePattern> custom({
-    Expression<DateTime>? createdAt,
-    Expression<DateTime>? lastUpdatedAt,
-    Expression<int>? id,
-    Expression<int>? lineString,
-    Expression<int>? borderPolygon,
-    Expression<int>? type,
-    Expression<String>? name,
-    Expression<double>? heading,
-    Expression<int>? radius,
-    Expression<int>? options,
-    Expression<int>? propagationDirection,
-    Expression<int>? extension,
-    Expression<int>? numberOfSwathsLeft,
-    Expression<int>? numberOfSwathsRight,
-  }) {
-    return RawValuesInsertable({
-      if (createdAt != null) 'created_at': createdAt,
-      if (lastUpdatedAt != null) 'last_updated_at': lastUpdatedAt,
-      if (id != null) 'id': id,
-      if (lineString != null) 'line_string': lineString,
-      if (borderPolygon != null) 'border_polygon': borderPolygon,
-      if (type != null) 'type': type,
-      if (name != null) 'name': name,
-      if (heading != null) 'heading': heading,
-      if (radius != null) 'radius': radius,
-      if (options != null) 'options': options,
-      if (propagationDirection != null)
-        'propagation_direction': propagationDirection,
-      if (extension != null) 'extension': extension,
-      if (numberOfSwathsLeft != null)
-        'number_of_swaths_left': numberOfSwathsLeft,
-      if (numberOfSwathsRight != null)
-        'number_of_swaths_right': numberOfSwathsRight,
-    });
-  }
-
-  GuidancePatternsCompanion copyWith({
-    Value<DateTime>? createdAt,
-    Value<DateTime?>? lastUpdatedAt,
-    Value<int>? id,
-    Value<int>? lineString,
-    Value<int?>? borderPolygon,
-    Value<GuidancePatternType>? type,
-    Value<String?>? name,
-    Value<double?>? heading,
-    Value<int?>? radius,
-    Value<GuidancePatternOptions?>? options,
-    Value<GuidancePatternPropagationDirection?>? propagationDirection,
-    Value<GuidancePatternExtension?>? extension,
-    Value<int?>? numberOfSwathsLeft,
-    Value<int?>? numberOfSwathsRight,
-  }) {
-    return GuidancePatternsCompanion(
-      createdAt: createdAt ?? this.createdAt,
-      lastUpdatedAt: lastUpdatedAt ?? this.lastUpdatedAt,
-      id: id ?? this.id,
-      lineString: lineString ?? this.lineString,
-      borderPolygon: borderPolygon ?? this.borderPolygon,
-      type: type ?? this.type,
-      name: name ?? this.name,
-      heading: heading ?? this.heading,
-      radius: radius ?? this.radius,
-      options: options ?? this.options,
-      propagationDirection: propagationDirection ?? this.propagationDirection,
-      extension: extension ?? this.extension,
-      numberOfSwathsLeft: numberOfSwathsLeft ?? this.numberOfSwathsLeft,
-      numberOfSwathsRight: numberOfSwathsRight ?? this.numberOfSwathsRight,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (createdAt.present) {
-      map['created_at'] = Variable<DateTime>(createdAt.value);
-    }
-    if (lastUpdatedAt.present) {
-      map['last_updated_at'] = Variable<DateTime>(lastUpdatedAt.value);
-    }
-    if (id.present) {
-      map['id'] = Variable<int>(id.value);
-    }
-    if (lineString.present) {
-      map['line_string'] = Variable<int>(lineString.value);
-    }
-    if (borderPolygon.present) {
-      map['border_polygon'] = Variable<int>(borderPolygon.value);
-    }
-    if (type.present) {
-      map['type'] = Variable<int>(
-        $GuidancePatternsTable.$convertertype.toSql(type.value),
-      );
-    }
-    if (name.present) {
-      map['name'] = Variable<String>(name.value);
-    }
-    if (heading.present) {
-      map['heading'] = Variable<double>(heading.value);
-    }
-    if (radius.present) {
-      map['radius'] = Variable<int>(radius.value);
-    }
-    if (options.present) {
-      map['options'] = Variable<int>(
-        $GuidancePatternsTable.$converteroptionsn.toSql(options.value),
-      );
-    }
-    if (propagationDirection.present) {
-      map['propagation_direction'] = Variable<int>(
-        $GuidancePatternsTable.$converterpropagationDirectionn.toSql(
-          propagationDirection.value,
-        ),
-      );
-    }
-    if (extension.present) {
-      map['extension'] = Variable<int>(
-        $GuidancePatternsTable.$converterextensionn.toSql(extension.value),
-      );
-    }
-    if (numberOfSwathsLeft.present) {
-      map['number_of_swaths_left'] = Variable<int>(numberOfSwathsLeft.value);
-    }
-    if (numberOfSwathsRight.present) {
-      map['number_of_swaths_right'] = Variable<int>(numberOfSwathsRight.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('GuidancePatternsCompanion(')
-          ..write('createdAt: $createdAt, ')
-          ..write('lastUpdatedAt: $lastUpdatedAt, ')
-          ..write('id: $id, ')
-          ..write('lineString: $lineString, ')
-          ..write('borderPolygon: $borderPolygon, ')
-          ..write('type: $type, ')
-          ..write('name: $name, ')
-          ..write('heading: $heading, ')
-          ..write('radius: $radius, ')
-          ..write('options: $options, ')
-          ..write('propagationDirection: $propagationDirection, ')
-          ..write('extension: $extension, ')
-          ..write('numberOfSwathsLeft: $numberOfSwathsLeft, ')
-          ..write('numberOfSwathsRight: $numberOfSwathsRight')
-          ..write(')'))
-        .toString();
-  }
-}
-
-class $GuidanceGroupPatternsTable extends GuidanceGroupPatterns
-    with TableInfo<$GuidanceGroupPatternsTable, GuidanceGroupPattern> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $GuidanceGroupPatternsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _guidanceGroupMeta = const VerificationMeta(
-    'guidanceGroup',
-  );
-  @override
-  late final GeneratedColumn<int> guidanceGroup = GeneratedColumn<int>(
-    'guidance_group',
+  late final GeneratedColumn<int> swath = GeneratedColumn<int>(
+    'swath',
     aliasedName,
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES guidance_groups (id)',
-    ),
-  );
-  static const VerificationMeta _guidancePatternMeta = const VerificationMeta(
-    'guidancePattern',
   );
   @override
-  late final GeneratedColumn<int> guidancePattern = GeneratedColumn<int>(
-    'guidance_pattern',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES guidance_patterns (id)',
-    ),
-  );
-  @override
-  List<GeneratedColumn> get $columns => [guidanceGroup, guidancePattern];
+  List<GeneratedColumn> get $columns => [guidancePattern, lineString, swath];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'guidance_group_patterns';
+  static const String $name = 'guidance_pattern_line_strings';
   @override
   VerificationContext validateIntegrity(
-    Insertable<GuidanceGroupPattern> instance, {
+    Insertable<GuidancePatternLineString> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('guidance_group')) {
-      context.handle(
-        _guidanceGroupMeta,
-        guidanceGroup.isAcceptableOrUnknown(
-          data['guidance_group']!,
-          _guidanceGroupMeta,
-        ),
-      );
-    } else if (isInserting) {
-      context.missing(_guidanceGroupMeta);
-    }
     if (data.containsKey('guidance_pattern')) {
       context.handle(
         _guidancePatternMeta,
@@ -4988,165 +5219,699 @@ class $GuidanceGroupPatternsTable extends GuidanceGroupPatterns
     } else if (isInserting) {
       context.missing(_guidancePatternMeta);
     }
+    if (data.containsKey('line_string')) {
+      context.handle(
+        _lineStringMeta,
+        lineString.isAcceptableOrUnknown(data['line_string']!, _lineStringMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lineStringMeta);
+    }
+    if (data.containsKey('swath')) {
+      context.handle(
+        _swathMeta,
+        swath.isAcceptableOrUnknown(data['swath']!, _swathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_swathMeta);
+    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {guidanceGroup, guidancePattern};
+  Set<GeneratedColumn> get $primaryKey => {guidancePattern, lineString};
   @override
-  GuidanceGroupPattern map(Map<String, dynamic> data, {String? tablePrefix}) {
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {guidancePattern, lineString, swath},
+  ];
+  @override
+  GuidancePatternLineString map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return GuidanceGroupPattern(
-      guidanceGroup: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}guidance_group'],
-      )!,
+    return GuidancePatternLineString(
       guidancePattern: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}guidance_pattern'],
+      )!,
+      lineString: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}line_string'],
+      )!,
+      swath: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}swath'],
       )!,
     );
   }
 
   @override
-  $GuidanceGroupPatternsTable createAlias(String alias) {
-    return $GuidanceGroupPatternsTable(attachedDatabase, alias);
+  $GuidancePatternLineStringsTable createAlias(String alias) {
+    return $GuidancePatternLineStringsTable(attachedDatabase, alias);
   }
 
   @override
   bool get withoutRowId => true;
 }
 
-class GuidanceGroupPattern extends DataClass
-    implements Insertable<GuidanceGroupPattern> {
-  /// Reference to a [GuidanceGroup].
-  final int guidanceGroup;
-
+class GuidancePatternLineString extends DataClass
+    implements Insertable<GuidancePatternLineString> {
   /// Reference to a [GuidancePattern].
   final int guidancePattern;
-  const GuidanceGroupPattern({
-    required this.guidanceGroup,
+
+  /// Reference to a [LineString].
+  final int lineString;
+
+  /// Which swath number the line string is.
+  final int swath;
+  const GuidancePatternLineString({
     required this.guidancePattern,
+    required this.lineString,
+    required this.swath,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['guidance_group'] = Variable<int>(guidanceGroup);
     map['guidance_pattern'] = Variable<int>(guidancePattern);
+    map['line_string'] = Variable<int>(lineString);
+    map['swath'] = Variable<int>(swath);
     return map;
   }
 
-  GuidanceGroupPatternsCompanion toCompanion(bool nullToAbsent) {
-    return GuidanceGroupPatternsCompanion(
-      guidanceGroup: Value(guidanceGroup),
+  GuidancePatternLineStringsCompanion toCompanion(bool nullToAbsent) {
+    return GuidancePatternLineStringsCompanion(
       guidancePattern: Value(guidancePattern),
+      lineString: Value(lineString),
+      swath: Value(swath),
     );
   }
 
-  factory GuidanceGroupPattern.fromJson(
+  factory GuidancePatternLineString.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return GuidanceGroupPattern(
-      guidanceGroup: serializer.fromJson<int>(json['guidanceGroup']),
+    return GuidancePatternLineString(
       guidancePattern: serializer.fromJson<int>(json['guidancePattern']),
+      lineString: serializer.fromJson<int>(json['lineString']),
+      swath: serializer.fromJson<int>(json['swath']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'guidanceGroup': serializer.toJson<int>(guidanceGroup),
       'guidancePattern': serializer.toJson<int>(guidancePattern),
+      'lineString': serializer.toJson<int>(lineString),
+      'swath': serializer.toJson<int>(swath),
     };
   }
 
-  GuidanceGroupPattern copyWith({int? guidanceGroup, int? guidancePattern}) =>
-      GuidanceGroupPattern(
-        guidanceGroup: guidanceGroup ?? this.guidanceGroup,
-        guidancePattern: guidancePattern ?? this.guidancePattern,
-      );
-  GuidanceGroupPattern copyWithCompanion(GuidanceGroupPatternsCompanion data) {
-    return GuidanceGroupPattern(
-      guidanceGroup: data.guidanceGroup.present
-          ? data.guidanceGroup.value
-          : this.guidanceGroup,
+  GuidancePatternLineString copyWith({
+    int? guidancePattern,
+    int? lineString,
+    int? swath,
+  }) => GuidancePatternLineString(
+    guidancePattern: guidancePattern ?? this.guidancePattern,
+    lineString: lineString ?? this.lineString,
+    swath: swath ?? this.swath,
+  );
+  GuidancePatternLineString copyWithCompanion(
+    GuidancePatternLineStringsCompanion data,
+  ) {
+    return GuidancePatternLineString(
       guidancePattern: data.guidancePattern.present
           ? data.guidancePattern.value
           : this.guidancePattern,
+      lineString: data.lineString.present
+          ? data.lineString.value
+          : this.lineString,
+      swath: data.swath.present ? data.swath.value : this.swath,
     );
   }
 
   @override
   String toString() {
-    return (StringBuffer('GuidanceGroupPattern(')
-          ..write('guidanceGroup: $guidanceGroup, ')
-          ..write('guidancePattern: $guidancePattern')
+    return (StringBuffer('GuidancePatternLineString(')
+          ..write('guidancePattern: $guidancePattern, ')
+          ..write('lineString: $lineString, ')
+          ..write('swath: $swath')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(guidanceGroup, guidancePattern);
+  int get hashCode => Object.hash(guidancePattern, lineString, swath);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is GuidanceGroupPattern &&
-          other.guidanceGroup == this.guidanceGroup &&
-          other.guidancePattern == this.guidancePattern);
+      (other is GuidancePatternLineString &&
+          other.guidancePattern == this.guidancePattern &&
+          other.lineString == this.lineString &&
+          other.swath == this.swath);
 }
 
-class GuidanceGroupPatternsCompanion
-    extends UpdateCompanion<GuidanceGroupPattern> {
-  final Value<int> guidanceGroup;
+class GuidancePatternLineStringsCompanion
+    extends UpdateCompanion<GuidancePatternLineString> {
   final Value<int> guidancePattern;
-  const GuidanceGroupPatternsCompanion({
-    this.guidanceGroup = const Value.absent(),
+  final Value<int> lineString;
+  final Value<int> swath;
+  const GuidancePatternLineStringsCompanion({
     this.guidancePattern = const Value.absent(),
+    this.lineString = const Value.absent(),
+    this.swath = const Value.absent(),
   });
-  GuidanceGroupPatternsCompanion.insert({
-    required int guidanceGroup,
+  GuidancePatternLineStringsCompanion.insert({
     required int guidancePattern,
-  }) : guidanceGroup = Value(guidanceGroup),
-       guidancePattern = Value(guidancePattern);
-  static Insertable<GuidanceGroupPattern> custom({
-    Expression<int>? guidanceGroup,
+    required int lineString,
+    required int swath,
+  }) : guidancePattern = Value(guidancePattern),
+       lineString = Value(lineString),
+       swath = Value(swath);
+  static Insertable<GuidancePatternLineString> custom({
     Expression<int>? guidancePattern,
+    Expression<int>? lineString,
+    Expression<int>? swath,
   }) {
     return RawValuesInsertable({
-      if (guidanceGroup != null) 'guidance_group': guidanceGroup,
       if (guidancePattern != null) 'guidance_pattern': guidancePattern,
+      if (lineString != null) 'line_string': lineString,
+      if (swath != null) 'swath': swath,
     });
   }
 
-  GuidanceGroupPatternsCompanion copyWith({
-    Value<int>? guidanceGroup,
+  GuidancePatternLineStringsCompanion copyWith({
     Value<int>? guidancePattern,
+    Value<int>? lineString,
+    Value<int>? swath,
   }) {
-    return GuidanceGroupPatternsCompanion(
-      guidanceGroup: guidanceGroup ?? this.guidanceGroup,
+    return GuidancePatternLineStringsCompanion(
       guidancePattern: guidancePattern ?? this.guidancePattern,
+      lineString: lineString ?? this.lineString,
+      swath: swath ?? this.swath,
     );
   }
 
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    if (guidanceGroup.present) {
-      map['guidance_group'] = Variable<int>(guidanceGroup.value);
-    }
     if (guidancePattern.present) {
       map['guidance_pattern'] = Variable<int>(guidancePattern.value);
+    }
+    if (lineString.present) {
+      map['line_string'] = Variable<int>(lineString.value);
+    }
+    if (swath.present) {
+      map['swath'] = Variable<int>(swath.value);
     }
     return map;
   }
 
   @override
   String toString() {
-    return (StringBuffer('GuidanceGroupPatternsCompanion(')
+    return (StringBuffer('GuidancePatternLineStringsCompanion(')
+          ..write('guidancePattern: $guidancePattern, ')
+          ..write('lineString: $lineString, ')
+          ..write('swath: $swath')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GuidanceShiftsTable extends GuidanceShifts
+    with TableInfo<$GuidanceShiftsTable, GuidanceShift> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GuidanceShiftsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _guidanceAllocationMeta =
+      const VerificationMeta('guidanceAllocation');
+  @override
+  late final GeneratedColumn<int> guidanceAllocation = GeneratedColumn<int>(
+    'guidance_allocation',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES guidance_allocations (id)',
+    ),
+  );
+  static const VerificationMeta _guidanceGroupMeta = const VerificationMeta(
+    'guidanceGroup',
+  );
+  @override
+  late final GeneratedColumn<int> guidanceGroup = GeneratedColumn<int>(
+    'guidance_group',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES guidance_groups (id)',
+    ),
+  );
+  static const VerificationMeta _guidancePatternMeta = const VerificationMeta(
+    'guidancePattern',
+  );
+  @override
+  late final GeneratedColumn<int> guidancePattern = GeneratedColumn<int>(
+    'guidance_pattern',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES guidance_patterns (id)',
+    ),
+  );
+  static const VerificationMeta _eastShiftMeta = const VerificationMeta(
+    'eastShift',
+  );
+  @override
+  late final GeneratedColumn<int> eastShift = GeneratedColumn<int>(
+    'east_shift',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _northShiftMeta = const VerificationMeta(
+    'northShift',
+  );
+  @override
+  late final GeneratedColumn<int> northShift = GeneratedColumn<int>(
+    'north_shift',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _propagationOffsetMeta = const VerificationMeta(
+    'propagationOffset',
+  );
+  @override
+  late final GeneratedColumn<int> propagationOffset = GeneratedColumn<int>(
+    'propagation_offset',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    guidanceAllocation,
+    guidanceGroup,
+    guidancePattern,
+    eastShift,
+    northShift,
+    propagationOffset,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'guidance_shifts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GuidanceShift> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('guidance_allocation')) {
+      context.handle(
+        _guidanceAllocationMeta,
+        guidanceAllocation.isAcceptableOrUnknown(
+          data['guidance_allocation']!,
+          _guidanceAllocationMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_guidanceAllocationMeta);
+    }
+    if (data.containsKey('guidance_group')) {
+      context.handle(
+        _guidanceGroupMeta,
+        guidanceGroup.isAcceptableOrUnknown(
+          data['guidance_group']!,
+          _guidanceGroupMeta,
+        ),
+      );
+    }
+    if (data.containsKey('guidance_pattern')) {
+      context.handle(
+        _guidancePatternMeta,
+        guidancePattern.isAcceptableOrUnknown(
+          data['guidance_pattern']!,
+          _guidancePatternMeta,
+        ),
+      );
+    }
+    if (data.containsKey('east_shift')) {
+      context.handle(
+        _eastShiftMeta,
+        eastShift.isAcceptableOrUnknown(data['east_shift']!, _eastShiftMeta),
+      );
+    }
+    if (data.containsKey('north_shift')) {
+      context.handle(
+        _northShiftMeta,
+        northShift.isAcceptableOrUnknown(data['north_shift']!, _northShiftMeta),
+      );
+    }
+    if (data.containsKey('propagation_offset')) {
+      context.handle(
+        _propagationOffsetMeta,
+        propagationOffset.isAcceptableOrUnknown(
+          data['propagation_offset']!,
+          _propagationOffsetMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => const {};
+  @override
+  GuidanceShift map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GuidanceShift(
+      guidanceAllocation: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}guidance_allocation'],
+      )!,
+      guidanceGroup: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}guidance_group'],
+      ),
+      guidancePattern: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}guidance_pattern'],
+      ),
+      eastShift: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}east_shift'],
+      ),
+      northShift: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}north_shift'],
+      ),
+      propagationOffset: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}propagation_offset'],
+      ),
+    );
+  }
+
+  @override
+  $GuidanceShiftsTable createAlias(String alias) {
+    return $GuidanceShiftsTable(attachedDatabase, alias);
+  }
+}
+
+class GuidanceShift extends DataClass implements Insertable<GuidanceShift> {
+  /// Reference to the parent [GuidanceAllocation].
+  final int guidanceAllocation;
+
+  /// Reference to a [GuidanceGroup].
+  final int? guidanceGroup;
+
+  /// Reference to a [GuidancePattern].
+  final int? guidancePattern;
+
+  /// Offset distance in millimeters in the east direction from point A of the
+  /// pattern.
+  final int? eastShift;
+
+  /// Offset distance in millimeters in the north direction from point A of the
+  /// pattern.
+  final int? northShift;
+
+  /// Perpendicular offset millimeters from the direction of the pattern.
+  ///
+  /// Negative values shifts the pattern to the left and positive values
+  /// shifts the pattern to the right.
+  final int? propagationOffset;
+  const GuidanceShift({
+    required this.guidanceAllocation,
+    this.guidanceGroup,
+    this.guidancePattern,
+    this.eastShift,
+    this.northShift,
+    this.propagationOffset,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['guidance_allocation'] = Variable<int>(guidanceAllocation);
+    if (!nullToAbsent || guidanceGroup != null) {
+      map['guidance_group'] = Variable<int>(guidanceGroup);
+    }
+    if (!nullToAbsent || guidancePattern != null) {
+      map['guidance_pattern'] = Variable<int>(guidancePattern);
+    }
+    if (!nullToAbsent || eastShift != null) {
+      map['east_shift'] = Variable<int>(eastShift);
+    }
+    if (!nullToAbsent || northShift != null) {
+      map['north_shift'] = Variable<int>(northShift);
+    }
+    if (!nullToAbsent || propagationOffset != null) {
+      map['propagation_offset'] = Variable<int>(propagationOffset);
+    }
+    return map;
+  }
+
+  GuidanceShiftsCompanion toCompanion(bool nullToAbsent) {
+    return GuidanceShiftsCompanion(
+      guidanceAllocation: Value(guidanceAllocation),
+      guidanceGroup: guidanceGroup == null && nullToAbsent
+          ? const Value.absent()
+          : Value(guidanceGroup),
+      guidancePattern: guidancePattern == null && nullToAbsent
+          ? const Value.absent()
+          : Value(guidancePattern),
+      eastShift: eastShift == null && nullToAbsent
+          ? const Value.absent()
+          : Value(eastShift),
+      northShift: northShift == null && nullToAbsent
+          ? const Value.absent()
+          : Value(northShift),
+      propagationOffset: propagationOffset == null && nullToAbsent
+          ? const Value.absent()
+          : Value(propagationOffset),
+    );
+  }
+
+  factory GuidanceShift.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GuidanceShift(
+      guidanceAllocation: serializer.fromJson<int>(json['guidanceAllocation']),
+      guidanceGroup: serializer.fromJson<int?>(json['guidanceGroup']),
+      guidancePattern: serializer.fromJson<int?>(json['guidancePattern']),
+      eastShift: serializer.fromJson<int?>(json['eastShift']),
+      northShift: serializer.fromJson<int?>(json['northShift']),
+      propagationOffset: serializer.fromJson<int?>(json['propagationOffset']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'guidanceAllocation': serializer.toJson<int>(guidanceAllocation),
+      'guidanceGroup': serializer.toJson<int?>(guidanceGroup),
+      'guidancePattern': serializer.toJson<int?>(guidancePattern),
+      'eastShift': serializer.toJson<int?>(eastShift),
+      'northShift': serializer.toJson<int?>(northShift),
+      'propagationOffset': serializer.toJson<int?>(propagationOffset),
+    };
+  }
+
+  GuidanceShift copyWith({
+    int? guidanceAllocation,
+    Value<int?> guidanceGroup = const Value.absent(),
+    Value<int?> guidancePattern = const Value.absent(),
+    Value<int?> eastShift = const Value.absent(),
+    Value<int?> northShift = const Value.absent(),
+    Value<int?> propagationOffset = const Value.absent(),
+  }) => GuidanceShift(
+    guidanceAllocation: guidanceAllocation ?? this.guidanceAllocation,
+    guidanceGroup: guidanceGroup.present
+        ? guidanceGroup.value
+        : this.guidanceGroup,
+    guidancePattern: guidancePattern.present
+        ? guidancePattern.value
+        : this.guidancePattern,
+    eastShift: eastShift.present ? eastShift.value : this.eastShift,
+    northShift: northShift.present ? northShift.value : this.northShift,
+    propagationOffset: propagationOffset.present
+        ? propagationOffset.value
+        : this.propagationOffset,
+  );
+  GuidanceShift copyWithCompanion(GuidanceShiftsCompanion data) {
+    return GuidanceShift(
+      guidanceAllocation: data.guidanceAllocation.present
+          ? data.guidanceAllocation.value
+          : this.guidanceAllocation,
+      guidanceGroup: data.guidanceGroup.present
+          ? data.guidanceGroup.value
+          : this.guidanceGroup,
+      guidancePattern: data.guidancePattern.present
+          ? data.guidancePattern.value
+          : this.guidancePattern,
+      eastShift: data.eastShift.present ? data.eastShift.value : this.eastShift,
+      northShift: data.northShift.present
+          ? data.northShift.value
+          : this.northShift,
+      propagationOffset: data.propagationOffset.present
+          ? data.propagationOffset.value
+          : this.propagationOffset,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GuidanceShift(')
+          ..write('guidanceAllocation: $guidanceAllocation, ')
           ..write('guidanceGroup: $guidanceGroup, ')
-          ..write('guidancePattern: $guidancePattern')
+          ..write('guidancePattern: $guidancePattern, ')
+          ..write('eastShift: $eastShift, ')
+          ..write('northShift: $northShift, ')
+          ..write('propagationOffset: $propagationOffset')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    guidanceAllocation,
+    guidanceGroup,
+    guidancePattern,
+    eastShift,
+    northShift,
+    propagationOffset,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GuidanceShift &&
+          other.guidanceAllocation == this.guidanceAllocation &&
+          other.guidanceGroup == this.guidanceGroup &&
+          other.guidancePattern == this.guidancePattern &&
+          other.eastShift == this.eastShift &&
+          other.northShift == this.northShift &&
+          other.propagationOffset == this.propagationOffset);
+}
+
+class GuidanceShiftsCompanion extends UpdateCompanion<GuidanceShift> {
+  final Value<int> guidanceAllocation;
+  final Value<int?> guidanceGroup;
+  final Value<int?> guidancePattern;
+  final Value<int?> eastShift;
+  final Value<int?> northShift;
+  final Value<int?> propagationOffset;
+  final Value<int> rowid;
+  const GuidanceShiftsCompanion({
+    this.guidanceAllocation = const Value.absent(),
+    this.guidanceGroup = const Value.absent(),
+    this.guidancePattern = const Value.absent(),
+    this.eastShift = const Value.absent(),
+    this.northShift = const Value.absent(),
+    this.propagationOffset = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GuidanceShiftsCompanion.insert({
+    required int guidanceAllocation,
+    this.guidanceGroup = const Value.absent(),
+    this.guidancePattern = const Value.absent(),
+    this.eastShift = const Value.absent(),
+    this.northShift = const Value.absent(),
+    this.propagationOffset = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : guidanceAllocation = Value(guidanceAllocation);
+  static Insertable<GuidanceShift> custom({
+    Expression<int>? guidanceAllocation,
+    Expression<int>? guidanceGroup,
+    Expression<int>? guidancePattern,
+    Expression<int>? eastShift,
+    Expression<int>? northShift,
+    Expression<int>? propagationOffset,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (guidanceAllocation != null) 'guidance_allocation': guidanceAllocation,
+      if (guidanceGroup != null) 'guidance_group': guidanceGroup,
+      if (guidancePattern != null) 'guidance_pattern': guidancePattern,
+      if (eastShift != null) 'east_shift': eastShift,
+      if (northShift != null) 'north_shift': northShift,
+      if (propagationOffset != null) 'propagation_offset': propagationOffset,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GuidanceShiftsCompanion copyWith({
+    Value<int>? guidanceAllocation,
+    Value<int?>? guidanceGroup,
+    Value<int?>? guidancePattern,
+    Value<int?>? eastShift,
+    Value<int?>? northShift,
+    Value<int?>? propagationOffset,
+    Value<int>? rowid,
+  }) {
+    return GuidanceShiftsCompanion(
+      guidanceAllocation: guidanceAllocation ?? this.guidanceAllocation,
+      guidanceGroup: guidanceGroup ?? this.guidanceGroup,
+      guidancePattern: guidancePattern ?? this.guidancePattern,
+      eastShift: eastShift ?? this.eastShift,
+      northShift: northShift ?? this.northShift,
+      propagationOffset: propagationOffset ?? this.propagationOffset,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (guidanceAllocation.present) {
+      map['guidance_allocation'] = Variable<int>(guidanceAllocation.value);
+    }
+    if (guidanceGroup.present) {
+      map['guidance_group'] = Variable<int>(guidanceGroup.value);
+    }
+    if (guidancePattern.present) {
+      map['guidance_pattern'] = Variable<int>(guidancePattern.value);
+    }
+    if (eastShift.present) {
+      map['east_shift'] = Variable<int>(eastShift.value);
+    }
+    if (northShift.present) {
+      map['north_shift'] = Variable<int>(northShift.value);
+    }
+    if (propagationOffset.present) {
+      map['propagation_offset'] = Variable<int>(propagationOffset.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GuidanceShiftsCompanion(')
+          ..write('guidanceAllocation: $guidanceAllocation, ')
+          ..write('guidanceGroup: $guidanceGroup, ')
+          ..write('guidancePattern: $guidancePattern, ')
+          ..write('eastShift: $eastShift, ')
+          ..write('northShift: $northShift, ')
+          ..write('propagationOffset: $propagationOffset, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -5704,8 +6469,17 @@ class $LineStringPointsTable extends LineStringPoints
       'REFERENCES points (id)',
     ),
   );
+  static const VerificationMeta _indexMeta = const VerificationMeta('index');
   @override
-  List<GeneratedColumn> get $columns => [lineString, point];
+  late final GeneratedColumn<int> index = GeneratedColumn<int>(
+    'index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [lineString, point, index];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -5734,11 +6508,23 @@ class $LineStringPointsTable extends LineStringPoints
     } else if (isInserting) {
       context.missing(_pointMeta);
     }
+    if (data.containsKey('index')) {
+      context.handle(
+        _indexMeta,
+        index.isAcceptableOrUnknown(data['index']!, _indexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_indexMeta);
+    }
     return context;
   }
 
   @override
   Set<GeneratedColumn> get $primaryKey => {lineString, point};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {lineString, point, index},
+  ];
   @override
   LineStringPoint map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -5750,6 +6536,10 @@ class $LineStringPointsTable extends LineStringPoints
       point: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}point'],
+      )!,
+      index: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}index'],
       )!,
     );
   }
@@ -5769,12 +6559,20 @@ class LineStringPoint extends DataClass implements Insertable<LineStringPoint> {
 
   /// A reference to a [Point]
   final int point;
-  const LineStringPoint({required this.lineString, required this.point});
+
+  /// Which index of the [LineString] the [Point] is.
+  final int index;
+  const LineStringPoint({
+    required this.lineString,
+    required this.point,
+    required this.index,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['line_string'] = Variable<int>(lineString);
     map['point'] = Variable<int>(point);
+    map['index'] = Variable<int>(index);
     return map;
   }
 
@@ -5782,6 +6580,7 @@ class LineStringPoint extends DataClass implements Insertable<LineStringPoint> {
     return LineStringPointsCompanion(
       lineString: Value(lineString),
       point: Value(point),
+      index: Value(index),
     );
   }
 
@@ -5793,6 +6592,7 @@ class LineStringPoint extends DataClass implements Insertable<LineStringPoint> {
     return LineStringPoint(
       lineString: serializer.fromJson<int>(json['lineString']),
       point: serializer.fromJson<int>(json['point']),
+      index: serializer.fromJson<int>(json['index']),
     );
   }
   @override
@@ -5801,19 +6601,23 @@ class LineStringPoint extends DataClass implements Insertable<LineStringPoint> {
     return <String, dynamic>{
       'lineString': serializer.toJson<int>(lineString),
       'point': serializer.toJson<int>(point),
+      'index': serializer.toJson<int>(index),
     };
   }
 
-  LineStringPoint copyWith({int? lineString, int? point}) => LineStringPoint(
-    lineString: lineString ?? this.lineString,
-    point: point ?? this.point,
-  );
+  LineStringPoint copyWith({int? lineString, int? point, int? index}) =>
+      LineStringPoint(
+        lineString: lineString ?? this.lineString,
+        point: point ?? this.point,
+        index: index ?? this.index,
+      );
   LineStringPoint copyWithCompanion(LineStringPointsCompanion data) {
     return LineStringPoint(
       lineString: data.lineString.present
           ? data.lineString.value
           : this.lineString,
       point: data.point.present ? data.point.value : this.point,
+      index: data.index.present ? data.index.value : this.index,
     );
   }
 
@@ -5821,50 +6625,60 @@ class LineStringPoint extends DataClass implements Insertable<LineStringPoint> {
   String toString() {
     return (StringBuffer('LineStringPoint(')
           ..write('lineString: $lineString, ')
-          ..write('point: $point')
+          ..write('point: $point, ')
+          ..write('index: $index')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(lineString, point);
+  int get hashCode => Object.hash(lineString, point, index);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is LineStringPoint &&
           other.lineString == this.lineString &&
-          other.point == this.point);
+          other.point == this.point &&
+          other.index == this.index);
 }
 
 class LineStringPointsCompanion extends UpdateCompanion<LineStringPoint> {
   final Value<int> lineString;
   final Value<int> point;
+  final Value<int> index;
   const LineStringPointsCompanion({
     this.lineString = const Value.absent(),
     this.point = const Value.absent(),
+    this.index = const Value.absent(),
   });
   LineStringPointsCompanion.insert({
     required int lineString,
     required int point,
+    required int index,
   }) : lineString = Value(lineString),
-       point = Value(point);
+       point = Value(point),
+       index = Value(index);
   static Insertable<LineStringPoint> custom({
     Expression<int>? lineString,
     Expression<int>? point,
+    Expression<int>? index,
   }) {
     return RawValuesInsertable({
       if (lineString != null) 'line_string': lineString,
       if (point != null) 'point': point,
+      if (index != null) 'index': index,
     });
   }
 
   LineStringPointsCompanion copyWith({
     Value<int>? lineString,
     Value<int>? point,
+    Value<int>? index,
   }) {
     return LineStringPointsCompanion(
       lineString: lineString ?? this.lineString,
       point: point ?? this.point,
+      index: index ?? this.index,
     );
   }
 
@@ -5877,6 +6691,9 @@ class LineStringPointsCompanion extends UpdateCompanion<LineStringPoint> {
     if (point.present) {
       map['point'] = Variable<int>(point.value);
     }
+    if (index.present) {
+      map['index'] = Variable<int>(index.value);
+    }
     return map;
   }
 
@@ -5884,7 +6701,8 @@ class LineStringPointsCompanion extends UpdateCompanion<LineStringPoint> {
   String toString() {
     return (StringBuffer('LineStringPointsCompanion(')
           ..write('lineString: $lineString, ')
-          ..write('point: $point')
+          ..write('point: $point, ')
+          ..write('index: $index')
           ..write(')'))
         .toString();
   }
@@ -7790,12 +8608,15 @@ abstract class _$Database extends GeneratedDatabase {
   late final $GuidanceGroupsTable guidanceGroups = $GuidanceGroupsTable(this);
   late final $GuidanceAllocationsTable guidanceAllocations =
       $GuidanceAllocationsTable(this);
-  late final $LineStringsTable lineStrings = $LineStringsTable(this);
   late final $GuidancePatternsTable guidancePatterns = $GuidancePatternsTable(
     this,
   );
   late final $GuidanceGroupPatternsTable guidanceGroupPatterns =
       $GuidanceGroupPatternsTable(this);
+  late final $LineStringsTable lineStrings = $LineStringsTable(this);
+  late final $GuidancePatternLineStringsTable guidancePatternLineStrings =
+      $GuidancePatternLineStringsTable(this);
+  late final $GuidanceShiftsTable guidanceShifts = $GuidanceShiftsTable(this);
   late final $PointsTable points = $PointsTable(this);
   late final $LineStringPointsTable lineStringPoints = $LineStringPointsTable(
     this,
@@ -7843,9 +8664,11 @@ abstract class _$Database extends GeneratedDatabase {
     polygons,
     guidanceGroups,
     guidanceAllocations,
-    lineStrings,
     guidancePatterns,
     guidanceGroupPatterns,
+    lineStrings,
+    guidancePatternLineStrings,
+    guidanceShifts,
     points,
     lineStringPoints,
     links,
@@ -12006,6 +12829,27 @@ final class $$GuidanceGroupsTableReferences
     );
   }
 
+  static MultiTypedResultKey<$GuidanceShiftsTable, List<GuidanceShift>>
+  _guidanceShiftGuidanceGroupTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(
+        db.guidanceShifts,
+        aliasName: 'guidance_groups__id__guidance_shifts__guidance_group',
+      );
+
+  $$GuidanceShiftsTableProcessedTableManager get guidanceShiftGuidanceGroup {
+    final manager = $$GuidanceShiftsTableTableManager(
+      $_db,
+      $_db.guidanceShifts,
+    ).filter((f) => f.guidanceGroup.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _guidanceShiftGuidanceGroupTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<
     $PartfieldGuidanceGroupsTable,
     List<PartfieldGuidanceGroup>
@@ -12133,6 +12977,31 @@ class $$GuidanceGroupsTableFilterComposer
                     $removeJoinBuilderFromRootComposer,
               ),
         );
+    return f(composer);
+  }
+
+  Expression<bool> guidanceShiftGuidanceGroup(
+    Expression<bool> Function($$GuidanceShiftsTableFilterComposer f) f,
+  ) {
+    final $$GuidanceShiftsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.guidanceShifts,
+      getReferencedColumn: (t) => t.guidanceGroup,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceShiftsTableFilterComposer(
+            $db: $db,
+            $table: $db.guidanceShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
     return f(composer);
   }
 
@@ -12314,6 +13183,31 @@ class $$GuidanceGroupsTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> guidanceShiftGuidanceGroup<T extends Object>(
+    Expression<T> Function($$GuidanceShiftsTableAnnotationComposer a) f,
+  ) {
+    final $$GuidanceShiftsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.guidanceShifts,
+      getReferencedColumn: (t) => t.guidanceGroup,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceShiftsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.guidanceShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> partfieldGuidanceGroupGuidanceGroup<T extends Object>(
     Expression<T> Function($$PartfieldGuidanceGroupsTableAnnotationComposer a)
     f,
@@ -12359,6 +13253,7 @@ class $$GuidanceGroupsTableTableManager
             bool borderPolygon,
             bool guidanceAllocationGuidanceGroup,
             bool guidanceGroupGroup,
+            bool guidanceShiftGuidanceGroup,
             bool partfieldGuidanceGroupGuidanceGroup,
           })
         > {
@@ -12414,6 +13309,7 @@ class $$GuidanceGroupsTableTableManager
                 borderPolygon = false,
                 guidanceAllocationGuidanceGroup = false,
                 guidanceGroupGroup = false,
+                guidanceShiftGuidanceGroup = false,
                 partfieldGuidanceGroupGuidanceGroup = false,
               }) {
                 return PrefetchHooks(
@@ -12421,6 +13317,7 @@ class $$GuidanceGroupsTableTableManager
                   explicitlyWatchedTables: [
                     if (guidanceAllocationGuidanceGroup) db.guidanceAllocations,
                     if (guidanceGroupGroup) db.guidanceGroupPatterns,
+                    if (guidanceShiftGuidanceGroup) db.guidanceShifts,
                     if (partfieldGuidanceGroupGuidanceGroup)
                       db.partfieldGuidanceGroups,
                   ],
@@ -12502,6 +13399,27 @@ class $$GuidanceGroupsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (guidanceShiftGuidanceGroup)
+                        await $_getPrefetchedData<
+                          GuidanceGroup,
+                          $GuidanceGroupsTable,
+                          GuidanceShift
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GuidanceGroupsTableReferences
+                              ._guidanceShiftGuidanceGroupTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GuidanceGroupsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).guidanceShiftGuidanceGroup,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.guidanceGroup == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                       if (partfieldGuidanceGroupGuidanceGroup)
                         await $_getPrefetchedData<
                           GuidanceGroup,
@@ -12547,6 +13465,7 @@ typedef $$GuidanceGroupsTableProcessedTableManager =
         bool borderPolygon,
         bool guidanceAllocationGuidanceGroup,
         bool guidanceGroupGroup,
+        bool guidanceShiftGuidanceGroup,
         bool partfieldGuidanceGroupGuidanceGroup,
       })
     >;
@@ -12612,6 +13531,29 @@ final class $$GuidanceAllocationsTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$GuidanceShiftsTable, List<GuidanceShift>>
+  _guidanceShiftGuidanceAllocationTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(
+        db.guidanceShifts,
+        aliasName:
+            'guidance_allocations__id__guidance_shifts__guidance_allocation',
+      );
+
+  $$GuidanceShiftsTableProcessedTableManager
+  get guidanceShiftGuidanceAllocation {
+    final manager = $$GuidanceShiftsTableTableManager($_db, $_db.guidanceShifts)
+        .filter(
+          (f) => f.guidanceAllocation.id.sqlEquals($_itemColumn<int>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _guidanceShiftGuidanceAllocationTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -12684,6 +13626,31 @@ class $$GuidanceAllocationsTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> guidanceShiftGuidanceAllocation(
+    Expression<bool> Function($$GuidanceShiftsTableFilterComposer f) f,
+  ) {
+    final $$GuidanceShiftsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.guidanceShifts,
+      getReferencedColumn: (t) => t.guidanceAllocation,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceShiftsTableFilterComposer(
+            $db: $db,
+            $table: $db.guidanceShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -12823,6 +13790,31 @@ class $$GuidanceAllocationsTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> guidanceShiftGuidanceAllocation<T extends Object>(
+    Expression<T> Function($$GuidanceShiftsTableAnnotationComposer a) f,
+  ) {
+    final $$GuidanceShiftsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.guidanceShifts,
+      getReferencedColumn: (t) => t.guidanceAllocation,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceShiftsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.guidanceShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$GuidanceAllocationsTableTableManager
@@ -12838,7 +13830,11 @@ class $$GuidanceAllocationsTableTableManager
           $$GuidanceAllocationsTableUpdateCompanionBuilder,
           (GuidanceAllocation, $$GuidanceAllocationsTableReferences),
           GuidanceAllocation,
-          PrefetchHooks Function({bool task, bool guidanceGroup})
+          PrefetchHooks Function({
+            bool task,
+            bool guidanceGroup,
+            bool guidanceShiftGuidanceAllocation,
+          })
         > {
   $$GuidanceAllocationsTableTableManager(
     _$Database db,
@@ -12895,64 +13891,93 @@ class $$GuidanceAllocationsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({task = false, guidanceGroup = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (task) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.task,
-                                referencedTable:
-                                    $$GuidanceAllocationsTableReferences
-                                        ._taskTable(db),
-                                referencedColumn:
-                                    $$GuidanceAllocationsTableReferences
-                                        ._taskTable(db)
-                                        .id,
-                              )
-                              as T;
-                    }
-                    if (guidanceGroup) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.guidanceGroup,
-                                referencedTable:
-                                    $$GuidanceAllocationsTableReferences
-                                        ._guidanceGroupTable(db),
-                                referencedColumn:
-                                    $$GuidanceAllocationsTableReferences
-                                        ._guidanceGroupTable(db)
-                                        .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({
+                task = false,
+                guidanceGroup = false,
+                guidanceShiftGuidanceAllocation = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (guidanceShiftGuidanceAllocation) db.guidanceShifts,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (task) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.task,
+                                    referencedTable:
+                                        $$GuidanceAllocationsTableReferences
+                                            ._taskTable(db),
+                                    referencedColumn:
+                                        $$GuidanceAllocationsTableReferences
+                                            ._taskTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (guidanceGroup) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.guidanceGroup,
+                                    referencedTable:
+                                        $$GuidanceAllocationsTableReferences
+                                            ._guidanceGroupTable(db),
+                                    referencedColumn:
+                                        $$GuidanceAllocationsTableReferences
+                                            ._guidanceGroupTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (guidanceShiftGuidanceAllocation)
+                        await $_getPrefetchedData<
+                          GuidanceAllocation,
+                          $GuidanceAllocationsTable,
+                          GuidanceShift
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GuidanceAllocationsTableReferences
+                              ._guidanceShiftGuidanceAllocationTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GuidanceAllocationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).guidanceShiftGuidanceAllocation,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.guidanceAllocation == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -12969,651 +13994,10 @@ typedef $$GuidanceAllocationsTableProcessedTableManager =
       $$GuidanceAllocationsTableUpdateCompanionBuilder,
       (GuidanceAllocation, $$GuidanceAllocationsTableReferences),
       GuidanceAllocation,
-      PrefetchHooks Function({bool task, bool guidanceGroup})
-    >;
-typedef $$LineStringsTableCreateCompanionBuilder =
-    LineStringsCompanion Function({
-      Value<DateTime> createdAt,
-      Value<DateTime?> lastUpdatedAt,
-      Value<int> id,
-      required LineStringType type,
-      Value<String?> name,
-      Value<int?> width,
-      Value<int?> length,
-    });
-typedef $$LineStringsTableUpdateCompanionBuilder =
-    LineStringsCompanion Function({
-      Value<DateTime> createdAt,
-      Value<DateTime?> lastUpdatedAt,
-      Value<int> id,
-      Value<LineStringType> type,
-      Value<String?> name,
-      Value<int?> width,
-      Value<int?> length,
-    });
-
-final class $$LineStringsTableReferences
-    extends BaseReferences<_$Database, $LineStringsTable, LineString> {
-  $$LineStringsTableReferences(super.$_db, super.$_table, super.$_typedResult);
-
-  static MultiTypedResultKey<$GuidancePatternsTable, List<GuidancePattern>>
-  _guidancePatternLineStringTable(_$Database db) =>
-      MultiTypedResultKey.fromTable(
-        db.guidancePatterns,
-        aliasName: 'line_strings__id__guidance_patterns__line_string',
-      );
-
-  $$GuidancePatternsTableProcessedTableManager get guidancePatternLineString {
-    final manager = $$GuidancePatternsTableTableManager(
-      $_db,
-      $_db.guidancePatterns,
-    ).filter((f) => f.lineString.id.sqlEquals($_itemColumn<int>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(
-      _guidancePatternLineStringTable($_db),
-    );
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-
-  static MultiTypedResultKey<$LineStringPointsTable, List<LineStringPoint>>
-  _lineStringPointLineStringTable(_$Database db) =>
-      MultiTypedResultKey.fromTable(
-        db.lineStringPoints,
-        aliasName: 'line_strings__id__line_string_points__line_string',
-      );
-
-  $$LineStringPointsTableProcessedTableManager get lineStringPointLineString {
-    final manager = $$LineStringPointsTableTableManager(
-      $_db,
-      $_db.lineStringPoints,
-    ).filter((f) => f.lineString.id.sqlEquals($_itemColumn<int>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(
-      _lineStringPointLineStringTable($_db),
-    );
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-
-  static MultiTypedResultKey<
-    $PartfieldLineStringsTable,
-    List<PartfieldLineString>
-  >
-  _partfieldLineStringLineStringTable(_$Database db) =>
-      MultiTypedResultKey.fromTable(
-        db.partfieldLineStrings,
-        aliasName: 'line_strings__id__partfield_line_strings__line_string',
-      );
-
-  $$PartfieldLineStringsTableProcessedTableManager
-  get partfieldLineStringLineString {
-    final manager = $$PartfieldLineStringsTableTableManager(
-      $_db,
-      $_db.partfieldLineStrings,
-    ).filter((f) => f.lineString.id.sqlEquals($_itemColumn<int>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(
-      _partfieldLineStringLineStringTable($_db),
-    );
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-
-  static MultiTypedResultKey<$PolygonLineStringsTable, List<PolygonLineString>>
-  _polygonLineStringLineStringTable(_$Database db) =>
-      MultiTypedResultKey.fromTable(
-        db.polygonLineStrings,
-        aliasName: 'line_strings__id__polygon_line_strings__line_string',
-      );
-
-  $$PolygonLineStringsTableProcessedTableManager
-  get polygonLineStringLineString {
-    final manager = $$PolygonLineStringsTableTableManager(
-      $_db,
-      $_db.polygonLineStrings,
-    ).filter((f) => f.lineString.id.sqlEquals($_itemColumn<int>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(
-      _polygonLineStringLineStringTable($_db),
-    );
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-}
-
-class $$LineStringsTableFilterComposer
-    extends Composer<_$Database, $LineStringsTable> {
-  $$LineStringsTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get lastUpdatedAt => $composableBuilder(
-    column: $table.lastUpdatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnWithTypeConverterFilters<LineStringType, LineStringType, int>
-  get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
-
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get width => $composableBuilder(
-    column: $table.width,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get length => $composableBuilder(
-    column: $table.length,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  Expression<bool> guidancePatternLineString(
-    Expression<bool> Function($$GuidancePatternsTableFilterComposer f) f,
-  ) {
-    final $$GuidancePatternsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.guidancePatterns,
-      getReferencedColumn: (t) => t.lineString,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$GuidancePatternsTableFilterComposer(
-            $db: $db,
-            $table: $db.guidancePatterns,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<bool> lineStringPointLineString(
-    Expression<bool> Function($$LineStringPointsTableFilterComposer f) f,
-  ) {
-    final $$LineStringPointsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.lineStringPoints,
-      getReferencedColumn: (t) => t.lineString,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$LineStringPointsTableFilterComposer(
-            $db: $db,
-            $table: $db.lineStringPoints,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<bool> partfieldLineStringLineString(
-    Expression<bool> Function($$PartfieldLineStringsTableFilterComposer f) f,
-  ) {
-    final $$PartfieldLineStringsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.partfieldLineStrings,
-      getReferencedColumn: (t) => t.lineString,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PartfieldLineStringsTableFilterComposer(
-            $db: $db,
-            $table: $db.partfieldLineStrings,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<bool> polygonLineStringLineString(
-    Expression<bool> Function($$PolygonLineStringsTableFilterComposer f) f,
-  ) {
-    final $$PolygonLineStringsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.polygonLineStrings,
-      getReferencedColumn: (t) => t.lineString,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PolygonLineStringsTableFilterComposer(
-            $db: $db,
-            $table: $db.polygonLineStrings,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-}
-
-class $$LineStringsTableOrderingComposer
-    extends Composer<_$Database, $LineStringsTable> {
-  $$LineStringsTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get lastUpdatedAt => $composableBuilder(
-    column: $table.lastUpdatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get width => $composableBuilder(
-    column: $table.width,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get length => $composableBuilder(
-    column: $table.length,
-    builder: (column) => ColumnOrderings(column),
-  );
-}
-
-class $$LineStringsTableAnnotationComposer
-    extends Composer<_$Database, $LineStringsTable> {
-  $$LineStringsTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get lastUpdatedAt => $composableBuilder(
-    column: $table.lastUpdatedAt,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
-
-  GeneratedColumnWithTypeConverter<LineStringType, int> get type =>
-      $composableBuilder(column: $table.type, builder: (column) => column);
-
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
-
-  GeneratedColumn<int> get width =>
-      $composableBuilder(column: $table.width, builder: (column) => column);
-
-  GeneratedColumn<int> get length =>
-      $composableBuilder(column: $table.length, builder: (column) => column);
-
-  Expression<T> guidancePatternLineString<T extends Object>(
-    Expression<T> Function($$GuidancePatternsTableAnnotationComposer a) f,
-  ) {
-    final $$GuidancePatternsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.guidancePatterns,
-      getReferencedColumn: (t) => t.lineString,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$GuidancePatternsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.guidancePatterns,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<T> lineStringPointLineString<T extends Object>(
-    Expression<T> Function($$LineStringPointsTableAnnotationComposer a) f,
-  ) {
-    final $$LineStringPointsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.lineStringPoints,
-      getReferencedColumn: (t) => t.lineString,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$LineStringPointsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.lineStringPoints,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<T> partfieldLineStringLineString<T extends Object>(
-    Expression<T> Function($$PartfieldLineStringsTableAnnotationComposer a) f,
-  ) {
-    final $$PartfieldLineStringsTableAnnotationComposer composer =
-        $composerBuilder(
-          composer: this,
-          getCurrentColumn: (t) => t.id,
-          referencedTable: $db.partfieldLineStrings,
-          getReferencedColumn: (t) => t.lineString,
-          builder:
-              (
-                joinBuilder, {
-                $addJoinBuilderToRootComposer,
-                $removeJoinBuilderFromRootComposer,
-              }) => $$PartfieldLineStringsTableAnnotationComposer(
-                $db: $db,
-                $table: $db.partfieldLineStrings,
-                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-                joinBuilder: joinBuilder,
-                $removeJoinBuilderFromRootComposer:
-                    $removeJoinBuilderFromRootComposer,
-              ),
-        );
-    return f(composer);
-  }
-
-  Expression<T> polygonLineStringLineString<T extends Object>(
-    Expression<T> Function($$PolygonLineStringsTableAnnotationComposer a) f,
-  ) {
-    final $$PolygonLineStringsTableAnnotationComposer composer =
-        $composerBuilder(
-          composer: this,
-          getCurrentColumn: (t) => t.id,
-          referencedTable: $db.polygonLineStrings,
-          getReferencedColumn: (t) => t.lineString,
-          builder:
-              (
-                joinBuilder, {
-                $addJoinBuilderToRootComposer,
-                $removeJoinBuilderFromRootComposer,
-              }) => $$PolygonLineStringsTableAnnotationComposer(
-                $db: $db,
-                $table: $db.polygonLineStrings,
-                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-                joinBuilder: joinBuilder,
-                $removeJoinBuilderFromRootComposer:
-                    $removeJoinBuilderFromRootComposer,
-              ),
-        );
-    return f(composer);
-  }
-}
-
-class $$LineStringsTableTableManager
-    extends
-        RootTableManager<
-          _$Database,
-          $LineStringsTable,
-          LineString,
-          $$LineStringsTableFilterComposer,
-          $$LineStringsTableOrderingComposer,
-          $$LineStringsTableAnnotationComposer,
-          $$LineStringsTableCreateCompanionBuilder,
-          $$LineStringsTableUpdateCompanionBuilder,
-          (LineString, $$LineStringsTableReferences),
-          LineString,
-          PrefetchHooks Function({
-            bool guidancePatternLineString,
-            bool lineStringPointLineString,
-            bool partfieldLineStringLineString,
-            bool polygonLineStringLineString,
-          })
-        > {
-  $$LineStringsTableTableManager(_$Database db, $LineStringsTable table)
-    : super(
-        TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$LineStringsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$LineStringsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$LineStringsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<DateTime> createdAt = const Value.absent(),
-                Value<DateTime?> lastUpdatedAt = const Value.absent(),
-                Value<int> id = const Value.absent(),
-                Value<LineStringType> type = const Value.absent(),
-                Value<String?> name = const Value.absent(),
-                Value<int?> width = const Value.absent(),
-                Value<int?> length = const Value.absent(),
-              }) => LineStringsCompanion(
-                createdAt: createdAt,
-                lastUpdatedAt: lastUpdatedAt,
-                id: id,
-                type: type,
-                name: name,
-                width: width,
-                length: length,
-              ),
-          createCompanionCallback:
-              ({
-                Value<DateTime> createdAt = const Value.absent(),
-                Value<DateTime?> lastUpdatedAt = const Value.absent(),
-                Value<int> id = const Value.absent(),
-                required LineStringType type,
-                Value<String?> name = const Value.absent(),
-                Value<int?> width = const Value.absent(),
-                Value<int?> length = const Value.absent(),
-              }) => LineStringsCompanion.insert(
-                createdAt: createdAt,
-                lastUpdatedAt: lastUpdatedAt,
-                id: id,
-                type: type,
-                name: name,
-                width: width,
-                length: length,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable(table),
-                  $$LineStringsTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
-          prefetchHooksCallback:
-              ({
-                guidancePatternLineString = false,
-                lineStringPointLineString = false,
-                partfieldLineStringLineString = false,
-                polygonLineStringLineString = false,
-              }) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (guidancePatternLineString) db.guidancePatterns,
-                    if (lineStringPointLineString) db.lineStringPoints,
-                    if (partfieldLineStringLineString) db.partfieldLineStrings,
-                    if (polygonLineStringLineString) db.polygonLineStrings,
-                  ],
-                  addJoins: null,
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (guidancePatternLineString)
-                        await $_getPrefetchedData<
-                          LineString,
-                          $LineStringsTable,
-                          GuidancePattern
-                        >(
-                          currentTable: table,
-                          referencedTable: $$LineStringsTableReferences
-                              ._guidancePatternLineStringTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$LineStringsTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).guidancePatternLineString,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.lineString == item.id,
-                              ),
-                          typedResults: items,
-                        ),
-                      if (lineStringPointLineString)
-                        await $_getPrefetchedData<
-                          LineString,
-                          $LineStringsTable,
-                          LineStringPoint
-                        >(
-                          currentTable: table,
-                          referencedTable: $$LineStringsTableReferences
-                              ._lineStringPointLineStringTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$LineStringsTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).lineStringPointLineString,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.lineString == item.id,
-                              ),
-                          typedResults: items,
-                        ),
-                      if (partfieldLineStringLineString)
-                        await $_getPrefetchedData<
-                          LineString,
-                          $LineStringsTable,
-                          PartfieldLineString
-                        >(
-                          currentTable: table,
-                          referencedTable: $$LineStringsTableReferences
-                              ._partfieldLineStringLineStringTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$LineStringsTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).partfieldLineStringLineString,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.lineString == item.id,
-                              ),
-                          typedResults: items,
-                        ),
-                      if (polygonLineStringLineString)
-                        await $_getPrefetchedData<
-                          LineString,
-                          $LineStringsTable,
-                          PolygonLineString
-                        >(
-                          currentTable: table,
-                          referencedTable: $$LineStringsTableReferences
-                              ._polygonLineStringLineStringTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$LineStringsTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).polygonLineStringLineString,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.lineString == item.id,
-                              ),
-                          typedResults: items,
-                        ),
-                    ];
-                  },
-                );
-              },
-        ),
-      );
-}
-
-typedef $$LineStringsTableProcessedTableManager =
-    ProcessedTableManager<
-      _$Database,
-      $LineStringsTable,
-      LineString,
-      $$LineStringsTableFilterComposer,
-      $$LineStringsTableOrderingComposer,
-      $$LineStringsTableAnnotationComposer,
-      $$LineStringsTableCreateCompanionBuilder,
-      $$LineStringsTableUpdateCompanionBuilder,
-      (LineString, $$LineStringsTableReferences),
-      LineString,
       PrefetchHooks Function({
-        bool guidancePatternLineString,
-        bool lineStringPointLineString,
-        bool partfieldLineStringLineString,
-        bool polygonLineStringLineString,
+        bool task,
+        bool guidanceGroup,
+        bool guidanceShiftGuidanceAllocation,
       })
     >;
 typedef $$GuidancePatternsTableCreateCompanionBuilder =
@@ -13621,7 +14005,6 @@ typedef $$GuidancePatternsTableCreateCompanionBuilder =
       Value<DateTime> createdAt,
       Value<DateTime?> lastUpdatedAt,
       Value<int> id,
-      required int lineString,
       Value<int?> borderPolygon,
       required GuidancePatternType type,
       Value<String?> name,
@@ -13632,13 +14015,13 @@ typedef $$GuidancePatternsTableCreateCompanionBuilder =
       Value<GuidancePatternExtension?> extension,
       Value<int?> numberOfSwathsLeft,
       Value<int?> numberOfSwathsRight,
+      Value<int?> swathWidth,
     });
 typedef $$GuidancePatternsTableUpdateCompanionBuilder =
     GuidancePatternsCompanion Function({
       Value<DateTime> createdAt,
       Value<DateTime?> lastUpdatedAt,
       Value<int> id,
-      Value<int> lineString,
       Value<int?> borderPolygon,
       Value<GuidancePatternType> type,
       Value<String?> name,
@@ -13649,6 +14032,7 @@ typedef $$GuidancePatternsTableUpdateCompanionBuilder =
       Value<GuidancePatternExtension?> extension,
       Value<int?> numberOfSwathsLeft,
       Value<int?> numberOfSwathsRight,
+      Value<int?> swathWidth,
     });
 
 final class $$GuidancePatternsTableReferences
@@ -13659,23 +14043,6 @@ final class $$GuidancePatternsTableReferences
     super.$_table,
     super.$_typedResult,
   );
-
-  static $LineStringsTable _lineStringTable(_$Database db) => db.lineStrings
-      .createAlias('guidance_patterns__line_string__line_strings__id');
-
-  $$LineStringsTableProcessedTableManager get lineString {
-    final $_column = $_itemColumn<int>('line_string')!;
-
-    final manager = $$LineStringsTableTableManager(
-      $_db,
-      $_db.lineStrings,
-    ).filter((f) => f.id.sqlEquals($_column));
-    final item = $_typedResult.readTableOrNull(_lineStringTable($_db));
-    if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
-  }
 
   static $PolygonsTable _borderPolygonTable(_$Database db) => db.polygons
       .createAlias('guidance_patterns__border_polygon__polygons__id');
@@ -13712,6 +14079,54 @@ final class $$GuidancePatternsTableReferences
 
     final cache = $_typedResult.readTableOrNull(
       _guidanceGroupPatternTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $GuidancePatternLineStringsTable,
+    List<GuidancePatternLineString>
+  >
+  _guidancePatternLineStringsPatternTable(
+    _$Database db,
+  ) => MultiTypedResultKey.fromTable(
+    db.guidancePatternLineStrings,
+    aliasName:
+        'guidance_patterns__id__guidance_pattern_line_strings__guidance_pattern',
+  );
+
+  $$GuidancePatternLineStringsTableProcessedTableManager
+  get guidancePatternLineStringsPattern {
+    final manager = $$GuidancePatternLineStringsTableTableManager(
+      $_db,
+      $_db.guidancePatternLineStrings,
+    ).filter((f) => f.guidancePattern.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _guidancePatternLineStringsPatternTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$GuidanceShiftsTable, List<GuidanceShift>>
+  _guidanceShiftGuidancePatternTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(
+        db.guidanceShifts,
+        aliasName: 'guidance_patterns__id__guidance_shifts__guidance_pattern',
+      );
+
+  $$GuidanceShiftsTableProcessedTableManager get guidanceShiftGuidancePattern {
+    final manager = $$GuidanceShiftsTableTableManager(
+      $_db,
+      $_db.guidanceShifts,
+    ).filter((f) => f.guidancePattern.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _guidanceShiftGuidancePatternTable($_db),
     );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
@@ -13804,28 +14219,10 @@ class $$GuidancePatternsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$LineStringsTableFilterComposer get lineString {
-    final $$LineStringsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.lineString,
-      referencedTable: $db.lineStrings,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$LineStringsTableFilterComposer(
-            $db: $db,
-            $table: $db.lineStrings,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
+  ColumnFilters<int> get swathWidth => $composableBuilder(
+    column: $table.swathWidth,
+    builder: (column) => ColumnFilters(column),
+  );
 
   $$PolygonsTableFilterComposer get borderPolygon {
     final $$PolygonsTableFilterComposer composer = $composerBuilder(
@@ -13873,6 +14270,58 @@ class $$GuidancePatternsTableFilterComposer
                     $removeJoinBuilderFromRootComposer,
               ),
         );
+    return f(composer);
+  }
+
+  Expression<bool> guidancePatternLineStringsPattern(
+    Expression<bool> Function($$GuidancePatternLineStringsTableFilterComposer f)
+    f,
+  ) {
+    final $$GuidancePatternLineStringsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.guidancePatternLineStrings,
+          getReferencedColumn: (t) => t.guidancePattern,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$GuidancePatternLineStringsTableFilterComposer(
+                $db: $db,
+                $table: $db.guidancePatternLineStrings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> guidanceShiftGuidancePattern(
+    Expression<bool> Function($$GuidanceShiftsTableFilterComposer f) f,
+  ) {
+    final $$GuidanceShiftsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.guidanceShifts,
+      getReferencedColumn: (t) => t.guidancePattern,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceShiftsTableFilterComposer(
+            $db: $db,
+            $table: $db.guidanceShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
     return f(composer);
   }
 }
@@ -13946,28 +14395,10 @@ class $$GuidancePatternsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$LineStringsTableOrderingComposer get lineString {
-    final $$LineStringsTableOrderingComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.lineString,
-      referencedTable: $db.lineStrings,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$LineStringsTableOrderingComposer(
-            $db: $db,
-            $table: $db.lineStrings,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
+  ColumnOrderings<int> get swathWidth => $composableBuilder(
+    column: $table.swathWidth,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   $$PolygonsTableOrderingComposer get borderPolygon {
     final $$PolygonsTableOrderingComposer composer = $composerBuilder(
@@ -14048,28 +14479,10 @@ class $$GuidancePatternsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$LineStringsTableAnnotationComposer get lineString {
-    final $$LineStringsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.lineString,
-      referencedTable: $db.lineStrings,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$LineStringsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.lineStrings,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
+  GeneratedColumn<int> get swathWidth => $composableBuilder(
+    column: $table.swathWidth,
+    builder: (column) => column,
+  );
 
   $$PolygonsTableAnnotationComposer get borderPolygon {
     final $$PolygonsTableAnnotationComposer composer = $composerBuilder(
@@ -14119,6 +14532,60 @@ class $$GuidancePatternsTableAnnotationComposer
         );
     return f(composer);
   }
+
+  Expression<T> guidancePatternLineStringsPattern<T extends Object>(
+    Expression<T> Function(
+      $$GuidancePatternLineStringsTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$GuidancePatternLineStringsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.guidancePatternLineStrings,
+          getReferencedColumn: (t) => t.guidancePattern,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$GuidancePatternLineStringsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.guidancePatternLineStrings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> guidanceShiftGuidancePattern<T extends Object>(
+    Expression<T> Function($$GuidanceShiftsTableAnnotationComposer a) f,
+  ) {
+    final $$GuidanceShiftsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.guidanceShifts,
+      getReferencedColumn: (t) => t.guidancePattern,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceShiftsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.guidanceShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$GuidancePatternsTableTableManager
@@ -14135,9 +14602,10 @@ class $$GuidancePatternsTableTableManager
           (GuidancePattern, $$GuidancePatternsTableReferences),
           GuidancePattern,
           PrefetchHooks Function({
-            bool lineString,
             bool borderPolygon,
             bool guidanceGroupPattern,
+            bool guidancePatternLineStringsPattern,
+            bool guidanceShiftGuidancePattern,
           })
         > {
   $$GuidancePatternsTableTableManager(
@@ -14158,7 +14626,6 @@ class $$GuidancePatternsTableTableManager
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime?> lastUpdatedAt = const Value.absent(),
                 Value<int> id = const Value.absent(),
-                Value<int> lineString = const Value.absent(),
                 Value<int?> borderPolygon = const Value.absent(),
                 Value<GuidancePatternType> type = const Value.absent(),
                 Value<String?> name = const Value.absent(),
@@ -14172,11 +14639,11 @@ class $$GuidancePatternsTableTableManager
                     const Value.absent(),
                 Value<int?> numberOfSwathsLeft = const Value.absent(),
                 Value<int?> numberOfSwathsRight = const Value.absent(),
+                Value<int?> swathWidth = const Value.absent(),
               }) => GuidancePatternsCompanion(
                 createdAt: createdAt,
                 lastUpdatedAt: lastUpdatedAt,
                 id: id,
-                lineString: lineString,
                 borderPolygon: borderPolygon,
                 type: type,
                 name: name,
@@ -14187,13 +14654,13 @@ class $$GuidancePatternsTableTableManager
                 extension: extension,
                 numberOfSwathsLeft: numberOfSwathsLeft,
                 numberOfSwathsRight: numberOfSwathsRight,
+                swathWidth: swathWidth,
               ),
           createCompanionCallback:
               ({
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime?> lastUpdatedAt = const Value.absent(),
                 Value<int> id = const Value.absent(),
-                required int lineString,
                 Value<int?> borderPolygon = const Value.absent(),
                 required GuidancePatternType type,
                 Value<String?> name = const Value.absent(),
@@ -14207,11 +14674,11 @@ class $$GuidancePatternsTableTableManager
                     const Value.absent(),
                 Value<int?> numberOfSwathsLeft = const Value.absent(),
                 Value<int?> numberOfSwathsRight = const Value.absent(),
+                Value<int?> swathWidth = const Value.absent(),
               }) => GuidancePatternsCompanion.insert(
                 createdAt: createdAt,
                 lastUpdatedAt: lastUpdatedAt,
                 id: id,
-                lineString: lineString,
                 borderPolygon: borderPolygon,
                 type: type,
                 name: name,
@@ -14222,6 +14689,7 @@ class $$GuidancePatternsTableTableManager
                 extension: extension,
                 numberOfSwathsLeft: numberOfSwathsLeft,
                 numberOfSwathsRight: numberOfSwathsRight,
+                swathWidth: swathWidth,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -14233,14 +14701,18 @@ class $$GuidancePatternsTableTableManager
               .toList(),
           prefetchHooksCallback:
               ({
-                lineString = false,
                 borderPolygon = false,
                 guidanceGroupPattern = false,
+                guidancePatternLineStringsPattern = false,
+                guidanceShiftGuidancePattern = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (guidanceGroupPattern) db.guidanceGroupPatterns,
+                    if (guidancePatternLineStringsPattern)
+                      db.guidancePatternLineStrings,
+                    if (guidanceShiftGuidancePattern) db.guidanceShifts,
                   ],
                   addJoins:
                       <
@@ -14258,21 +14730,6 @@ class $$GuidancePatternsTableTableManager
                           dynamic
                         >
                       >(state) {
-                        if (lineString) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.lineString,
-                                    referencedTable:
-                                        $$GuidancePatternsTableReferences
-                                            ._lineStringTable(db),
-                                    referencedColumn:
-                                        $$GuidancePatternsTableReferences
-                                            ._lineStringTable(db)
-                                            .id,
-                                  )
-                                  as T;
-                        }
                         if (borderPolygon) {
                           state =
                               state.withJoin(
@@ -14314,6 +14771,48 @@ class $$GuidancePatternsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (guidancePatternLineStringsPattern)
+                        await $_getPrefetchedData<
+                          GuidancePattern,
+                          $GuidancePatternsTable,
+                          GuidancePatternLineString
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GuidancePatternsTableReferences
+                              ._guidancePatternLineStringsPatternTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GuidancePatternsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).guidancePatternLineStringsPattern,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.guidancePattern == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (guidanceShiftGuidancePattern)
+                        await $_getPrefetchedData<
+                          GuidancePattern,
+                          $GuidancePatternsTable,
+                          GuidanceShift
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GuidancePatternsTableReferences
+                              ._guidanceShiftGuidancePatternTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GuidancePatternsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).guidanceShiftGuidancePattern,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.guidancePattern == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -14335,9 +14834,10 @@ typedef $$GuidancePatternsTableProcessedTableManager =
       (GuidancePattern, $$GuidancePatternsTableReferences),
       GuidancePattern,
       PrefetchHooks Function({
-        bool lineString,
         bool borderPolygon,
         bool guidanceGroupPattern,
+        bool guidancePatternLineStringsPattern,
+        bool guidanceShiftGuidancePattern,
       })
     >;
 typedef $$GuidanceGroupPatternsTableCreateCompanionBuilder =
@@ -14706,6 +15206,1595 @@ typedef $$GuidanceGroupPatternsTableProcessedTableManager =
       (GuidanceGroupPattern, $$GuidanceGroupPatternsTableReferences),
       GuidanceGroupPattern,
       PrefetchHooks Function({bool guidanceGroup, bool guidancePattern})
+    >;
+typedef $$LineStringsTableCreateCompanionBuilder =
+    LineStringsCompanion Function({
+      Value<DateTime> createdAt,
+      Value<DateTime?> lastUpdatedAt,
+      Value<int> id,
+      required LineStringType type,
+      Value<String?> name,
+      Value<int?> width,
+      Value<int?> length,
+    });
+typedef $$LineStringsTableUpdateCompanionBuilder =
+    LineStringsCompanion Function({
+      Value<DateTime> createdAt,
+      Value<DateTime?> lastUpdatedAt,
+      Value<int> id,
+      Value<LineStringType> type,
+      Value<String?> name,
+      Value<int?> width,
+      Value<int?> length,
+    });
+
+final class $$LineStringsTableReferences
+    extends BaseReferences<_$Database, $LineStringsTable, LineString> {
+  $$LineStringsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<
+    $GuidancePatternLineStringsTable,
+    List<GuidancePatternLineString>
+  >
+  _guidancePatternLineStringTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(
+        db.guidancePatternLineStrings,
+        aliasName:
+            'line_strings__id__guidance_pattern_line_strings__line_string',
+      );
+
+  $$GuidancePatternLineStringsTableProcessedTableManager
+  get guidancePatternLineString {
+    final manager = $$GuidancePatternLineStringsTableTableManager(
+      $_db,
+      $_db.guidancePatternLineStrings,
+    ).filter((f) => f.lineString.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _guidancePatternLineStringTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$LineStringPointsTable, List<LineStringPoint>>
+  _lineStringPointLineStringTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(
+        db.lineStringPoints,
+        aliasName: 'line_strings__id__line_string_points__line_string',
+      );
+
+  $$LineStringPointsTableProcessedTableManager get lineStringPointLineString {
+    final manager = $$LineStringPointsTableTableManager(
+      $_db,
+      $_db.lineStringPoints,
+    ).filter((f) => f.lineString.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _lineStringPointLineStringTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $PartfieldLineStringsTable,
+    List<PartfieldLineString>
+  >
+  _partfieldLineStringLineStringTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(
+        db.partfieldLineStrings,
+        aliasName: 'line_strings__id__partfield_line_strings__line_string',
+      );
+
+  $$PartfieldLineStringsTableProcessedTableManager
+  get partfieldLineStringLineString {
+    final manager = $$PartfieldLineStringsTableTableManager(
+      $_db,
+      $_db.partfieldLineStrings,
+    ).filter((f) => f.lineString.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _partfieldLineStringLineStringTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PolygonLineStringsTable, List<PolygonLineString>>
+  _polygonLineStringLineStringTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(
+        db.polygonLineStrings,
+        aliasName: 'line_strings__id__polygon_line_strings__line_string',
+      );
+
+  $$PolygonLineStringsTableProcessedTableManager
+  get polygonLineStringLineString {
+    final manager = $$PolygonLineStringsTableTableManager(
+      $_db,
+      $_db.polygonLineStrings,
+    ).filter((f) => f.lineString.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _polygonLineStringLineStringTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$LineStringsTableFilterComposer
+    extends Composer<_$Database, $LineStringsTable> {
+  $$LineStringsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastUpdatedAt => $composableBuilder(
+    column: $table.lastUpdatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LineStringType, LineStringType, int>
+  get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get length => $composableBuilder(
+    column: $table.length,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> guidancePatternLineString(
+    Expression<bool> Function($$GuidancePatternLineStringsTableFilterComposer f)
+    f,
+  ) {
+    final $$GuidancePatternLineStringsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.guidancePatternLineStrings,
+          getReferencedColumn: (t) => t.lineString,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$GuidancePatternLineStringsTableFilterComposer(
+                $db: $db,
+                $table: $db.guidancePatternLineStrings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> lineStringPointLineString(
+    Expression<bool> Function($$LineStringPointsTableFilterComposer f) f,
+  ) {
+    final $$LineStringPointsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.lineStringPoints,
+      getReferencedColumn: (t) => t.lineString,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LineStringPointsTableFilterComposer(
+            $db: $db,
+            $table: $db.lineStringPoints,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> partfieldLineStringLineString(
+    Expression<bool> Function($$PartfieldLineStringsTableFilterComposer f) f,
+  ) {
+    final $$PartfieldLineStringsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.partfieldLineStrings,
+      getReferencedColumn: (t) => t.lineString,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PartfieldLineStringsTableFilterComposer(
+            $db: $db,
+            $table: $db.partfieldLineStrings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> polygonLineStringLineString(
+    Expression<bool> Function($$PolygonLineStringsTableFilterComposer f) f,
+  ) {
+    final $$PolygonLineStringsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.polygonLineStrings,
+      getReferencedColumn: (t) => t.lineString,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PolygonLineStringsTableFilterComposer(
+            $db: $db,
+            $table: $db.polygonLineStrings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$LineStringsTableOrderingComposer
+    extends Composer<_$Database, $LineStringsTable> {
+  $$LineStringsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastUpdatedAt => $composableBuilder(
+    column: $table.lastUpdatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get length => $composableBuilder(
+    column: $table.length,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LineStringsTableAnnotationComposer
+    extends Composer<_$Database, $LineStringsTable> {
+  $$LineStringsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastUpdatedAt => $composableBuilder(
+    column: $table.lastUpdatedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LineStringType, int> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<int> get length =>
+      $composableBuilder(column: $table.length, builder: (column) => column);
+
+  Expression<T> guidancePatternLineString<T extends Object>(
+    Expression<T> Function(
+      $$GuidancePatternLineStringsTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$GuidancePatternLineStringsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.guidancePatternLineStrings,
+          getReferencedColumn: (t) => t.lineString,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$GuidancePatternLineStringsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.guidancePatternLineStrings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> lineStringPointLineString<T extends Object>(
+    Expression<T> Function($$LineStringPointsTableAnnotationComposer a) f,
+  ) {
+    final $$LineStringPointsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.lineStringPoints,
+      getReferencedColumn: (t) => t.lineString,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LineStringPointsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.lineStringPoints,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> partfieldLineStringLineString<T extends Object>(
+    Expression<T> Function($$PartfieldLineStringsTableAnnotationComposer a) f,
+  ) {
+    final $$PartfieldLineStringsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.partfieldLineStrings,
+          getReferencedColumn: (t) => t.lineString,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PartfieldLineStringsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.partfieldLineStrings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> polygonLineStringLineString<T extends Object>(
+    Expression<T> Function($$PolygonLineStringsTableAnnotationComposer a) f,
+  ) {
+    final $$PolygonLineStringsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.polygonLineStrings,
+          getReferencedColumn: (t) => t.lineString,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PolygonLineStringsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.polygonLineStrings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$LineStringsTableTableManager
+    extends
+        RootTableManager<
+          _$Database,
+          $LineStringsTable,
+          LineString,
+          $$LineStringsTableFilterComposer,
+          $$LineStringsTableOrderingComposer,
+          $$LineStringsTableAnnotationComposer,
+          $$LineStringsTableCreateCompanionBuilder,
+          $$LineStringsTableUpdateCompanionBuilder,
+          (LineString, $$LineStringsTableReferences),
+          LineString,
+          PrefetchHooks Function({
+            bool guidancePatternLineString,
+            bool lineStringPointLineString,
+            bool partfieldLineStringLineString,
+            bool polygonLineStringLineString,
+          })
+        > {
+  $$LineStringsTableTableManager(_$Database db, $LineStringsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LineStringsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LineStringsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LineStringsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> lastUpdatedAt = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                Value<LineStringType> type = const Value.absent(),
+                Value<String?> name = const Value.absent(),
+                Value<int?> width = const Value.absent(),
+                Value<int?> length = const Value.absent(),
+              }) => LineStringsCompanion(
+                createdAt: createdAt,
+                lastUpdatedAt: lastUpdatedAt,
+                id: id,
+                type: type,
+                name: name,
+                width: width,
+                length: length,
+              ),
+          createCompanionCallback:
+              ({
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> lastUpdatedAt = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                required LineStringType type,
+                Value<String?> name = const Value.absent(),
+                Value<int?> width = const Value.absent(),
+                Value<int?> length = const Value.absent(),
+              }) => LineStringsCompanion.insert(
+                createdAt: createdAt,
+                lastUpdatedAt: lastUpdatedAt,
+                id: id,
+                type: type,
+                name: name,
+                width: width,
+                length: length,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$LineStringsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                guidancePatternLineString = false,
+                lineStringPointLineString = false,
+                partfieldLineStringLineString = false,
+                polygonLineStringLineString = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (guidancePatternLineString)
+                      db.guidancePatternLineStrings,
+                    if (lineStringPointLineString) db.lineStringPoints,
+                    if (partfieldLineStringLineString) db.partfieldLineStrings,
+                    if (polygonLineStringLineString) db.polygonLineStrings,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (guidancePatternLineString)
+                        await $_getPrefetchedData<
+                          LineString,
+                          $LineStringsTable,
+                          GuidancePatternLineString
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LineStringsTableReferences
+                              ._guidancePatternLineStringTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LineStringsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).guidancePatternLineString,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.lineString == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (lineStringPointLineString)
+                        await $_getPrefetchedData<
+                          LineString,
+                          $LineStringsTable,
+                          LineStringPoint
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LineStringsTableReferences
+                              ._lineStringPointLineStringTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LineStringsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).lineStringPointLineString,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.lineString == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (partfieldLineStringLineString)
+                        await $_getPrefetchedData<
+                          LineString,
+                          $LineStringsTable,
+                          PartfieldLineString
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LineStringsTableReferences
+                              ._partfieldLineStringLineStringTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LineStringsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).partfieldLineStringLineString,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.lineString == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (polygonLineStringLineString)
+                        await $_getPrefetchedData<
+                          LineString,
+                          $LineStringsTable,
+                          PolygonLineString
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LineStringsTableReferences
+                              ._polygonLineStringLineStringTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LineStringsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).polygonLineStringLineString,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.lineString == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$LineStringsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$Database,
+      $LineStringsTable,
+      LineString,
+      $$LineStringsTableFilterComposer,
+      $$LineStringsTableOrderingComposer,
+      $$LineStringsTableAnnotationComposer,
+      $$LineStringsTableCreateCompanionBuilder,
+      $$LineStringsTableUpdateCompanionBuilder,
+      (LineString, $$LineStringsTableReferences),
+      LineString,
+      PrefetchHooks Function({
+        bool guidancePatternLineString,
+        bool lineStringPointLineString,
+        bool partfieldLineStringLineString,
+        bool polygonLineStringLineString,
+      })
+    >;
+typedef $$GuidancePatternLineStringsTableCreateCompanionBuilder =
+    GuidancePatternLineStringsCompanion Function({
+      required int guidancePattern,
+      required int lineString,
+      required int swath,
+    });
+typedef $$GuidancePatternLineStringsTableUpdateCompanionBuilder =
+    GuidancePatternLineStringsCompanion Function({
+      Value<int> guidancePattern,
+      Value<int> lineString,
+      Value<int> swath,
+    });
+
+final class $$GuidancePatternLineStringsTableReferences
+    extends
+        BaseReferences<
+          _$Database,
+          $GuidancePatternLineStringsTable,
+          GuidancePatternLineString
+        > {
+  $$GuidancePatternLineStringsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $GuidancePatternsTable _guidancePatternTable(
+    _$Database db,
+  ) => db.guidancePatterns.createAlias(
+    'guidance_pattern_line_strings__guidance_pattern__guidance_patterns__id',
+  );
+
+  $$GuidancePatternsTableProcessedTableManager get guidancePattern {
+    final $_column = $_itemColumn<int>('guidance_pattern')!;
+
+    final manager = $$GuidancePatternsTableTableManager(
+      $_db,
+      $_db.guidancePatterns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_guidancePatternTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $LineStringsTable _lineStringTable(_$Database db) =>
+      db.lineStrings.createAlias(
+        'guidance_pattern_line_strings__line_string__line_strings__id',
+      );
+
+  $$LineStringsTableProcessedTableManager get lineString {
+    final $_column = $_itemColumn<int>('line_string')!;
+
+    final manager = $$LineStringsTableTableManager(
+      $_db,
+      $_db.lineStrings,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_lineStringTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$GuidancePatternLineStringsTableFilterComposer
+    extends Composer<_$Database, $GuidancePatternLineStringsTable> {
+  $$GuidancePatternLineStringsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get swath => $composableBuilder(
+    column: $table.swath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$GuidancePatternsTableFilterComposer get guidancePattern {
+    final $$GuidancePatternsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidancePattern,
+      referencedTable: $db.guidancePatterns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidancePatternsTableFilterComposer(
+            $db: $db,
+            $table: $db.guidancePatterns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LineStringsTableFilterComposer get lineString {
+    final $$LineStringsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.lineString,
+      referencedTable: $db.lineStrings,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LineStringsTableFilterComposer(
+            $db: $db,
+            $table: $db.lineStrings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GuidancePatternLineStringsTableOrderingComposer
+    extends Composer<_$Database, $GuidancePatternLineStringsTable> {
+  $$GuidancePatternLineStringsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get swath => $composableBuilder(
+    column: $table.swath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$GuidancePatternsTableOrderingComposer get guidancePattern {
+    final $$GuidancePatternsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidancePattern,
+      referencedTable: $db.guidancePatterns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidancePatternsTableOrderingComposer(
+            $db: $db,
+            $table: $db.guidancePatterns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LineStringsTableOrderingComposer get lineString {
+    final $$LineStringsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.lineString,
+      referencedTable: $db.lineStrings,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LineStringsTableOrderingComposer(
+            $db: $db,
+            $table: $db.lineStrings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GuidancePatternLineStringsTableAnnotationComposer
+    extends Composer<_$Database, $GuidancePatternLineStringsTable> {
+  $$GuidancePatternLineStringsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get swath =>
+      $composableBuilder(column: $table.swath, builder: (column) => column);
+
+  $$GuidancePatternsTableAnnotationComposer get guidancePattern {
+    final $$GuidancePatternsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidancePattern,
+      referencedTable: $db.guidancePatterns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidancePatternsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.guidancePatterns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LineStringsTableAnnotationComposer get lineString {
+    final $$LineStringsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.lineString,
+      referencedTable: $db.lineStrings,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LineStringsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.lineStrings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GuidancePatternLineStringsTableTableManager
+    extends
+        RootTableManager<
+          _$Database,
+          $GuidancePatternLineStringsTable,
+          GuidancePatternLineString,
+          $$GuidancePatternLineStringsTableFilterComposer,
+          $$GuidancePatternLineStringsTableOrderingComposer,
+          $$GuidancePatternLineStringsTableAnnotationComposer,
+          $$GuidancePatternLineStringsTableCreateCompanionBuilder,
+          $$GuidancePatternLineStringsTableUpdateCompanionBuilder,
+          (
+            GuidancePatternLineString,
+            $$GuidancePatternLineStringsTableReferences,
+          ),
+          GuidancePatternLineString,
+          PrefetchHooks Function({bool guidancePattern, bool lineString})
+        > {
+  $$GuidancePatternLineStringsTableTableManager(
+    _$Database db,
+    $GuidancePatternLineStringsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GuidancePatternLineStringsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$GuidancePatternLineStringsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$GuidancePatternLineStringsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> guidancePattern = const Value.absent(),
+                Value<int> lineString = const Value.absent(),
+                Value<int> swath = const Value.absent(),
+              }) => GuidancePatternLineStringsCompanion(
+                guidancePattern: guidancePattern,
+                lineString: lineString,
+                swath: swath,
+              ),
+          createCompanionCallback:
+              ({
+                required int guidancePattern,
+                required int lineString,
+                required int swath,
+              }) => GuidancePatternLineStringsCompanion.insert(
+                guidancePattern: guidancePattern,
+                lineString: lineString,
+                swath: swath,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$GuidancePatternLineStringsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({guidancePattern = false, lineString = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (guidancePattern) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.guidancePattern,
+                                referencedTable:
+                                    $$GuidancePatternLineStringsTableReferences
+                                        ._guidancePatternTable(db),
+                                referencedColumn:
+                                    $$GuidancePatternLineStringsTableReferences
+                                        ._guidancePatternTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+                    if (lineString) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.lineString,
+                                referencedTable:
+                                    $$GuidancePatternLineStringsTableReferences
+                                        ._lineStringTable(db),
+                                referencedColumn:
+                                    $$GuidancePatternLineStringsTableReferences
+                                        ._lineStringTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$GuidancePatternLineStringsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$Database,
+      $GuidancePatternLineStringsTable,
+      GuidancePatternLineString,
+      $$GuidancePatternLineStringsTableFilterComposer,
+      $$GuidancePatternLineStringsTableOrderingComposer,
+      $$GuidancePatternLineStringsTableAnnotationComposer,
+      $$GuidancePatternLineStringsTableCreateCompanionBuilder,
+      $$GuidancePatternLineStringsTableUpdateCompanionBuilder,
+      (GuidancePatternLineString, $$GuidancePatternLineStringsTableReferences),
+      GuidancePatternLineString,
+      PrefetchHooks Function({bool guidancePattern, bool lineString})
+    >;
+typedef $$GuidanceShiftsTableCreateCompanionBuilder =
+    GuidanceShiftsCompanion Function({
+      required int guidanceAllocation,
+      Value<int?> guidanceGroup,
+      Value<int?> guidancePattern,
+      Value<int?> eastShift,
+      Value<int?> northShift,
+      Value<int?> propagationOffset,
+      Value<int> rowid,
+    });
+typedef $$GuidanceShiftsTableUpdateCompanionBuilder =
+    GuidanceShiftsCompanion Function({
+      Value<int> guidanceAllocation,
+      Value<int?> guidanceGroup,
+      Value<int?> guidancePattern,
+      Value<int?> eastShift,
+      Value<int?> northShift,
+      Value<int?> propagationOffset,
+      Value<int> rowid,
+    });
+
+final class $$GuidanceShiftsTableReferences
+    extends BaseReferences<_$Database, $GuidanceShiftsTable, GuidanceShift> {
+  $$GuidanceShiftsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $GuidanceAllocationsTable _guidanceAllocationTable(_$Database db) =>
+      db.guidanceAllocations.createAlias(
+        'guidance_shifts__guidance_allocation__guidance_allocations__id',
+      );
+
+  $$GuidanceAllocationsTableProcessedTableManager get guidanceAllocation {
+    final $_column = $_itemColumn<int>('guidance_allocation')!;
+
+    final manager = $$GuidanceAllocationsTableTableManager(
+      $_db,
+      $_db.guidanceAllocations,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_guidanceAllocationTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $GuidanceGroupsTable _guidanceGroupTable(_$Database db) => db
+      .guidanceGroups
+      .createAlias('guidance_shifts__guidance_group__guidance_groups__id');
+
+  $$GuidanceGroupsTableProcessedTableManager? get guidanceGroup {
+    final $_column = $_itemColumn<int>('guidance_group');
+    if ($_column == null) return null;
+    final manager = $$GuidanceGroupsTableTableManager(
+      $_db,
+      $_db.guidanceGroups,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_guidanceGroupTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $GuidancePatternsTable _guidancePatternTable(_$Database db) => db
+      .guidancePatterns
+      .createAlias('guidance_shifts__guidance_pattern__guidance_patterns__id');
+
+  $$GuidancePatternsTableProcessedTableManager? get guidancePattern {
+    final $_column = $_itemColumn<int>('guidance_pattern');
+    if ($_column == null) return null;
+    final manager = $$GuidancePatternsTableTableManager(
+      $_db,
+      $_db.guidancePatterns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_guidancePatternTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$GuidanceShiftsTableFilterComposer
+    extends Composer<_$Database, $GuidanceShiftsTable> {
+  $$GuidanceShiftsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get eastShift => $composableBuilder(
+    column: $table.eastShift,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get northShift => $composableBuilder(
+    column: $table.northShift,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get propagationOffset => $composableBuilder(
+    column: $table.propagationOffset,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$GuidanceAllocationsTableFilterComposer get guidanceAllocation {
+    final $$GuidanceAllocationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidanceAllocation,
+      referencedTable: $db.guidanceAllocations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceAllocationsTableFilterComposer(
+            $db: $db,
+            $table: $db.guidanceAllocations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$GuidanceGroupsTableFilterComposer get guidanceGroup {
+    final $$GuidanceGroupsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidanceGroup,
+      referencedTable: $db.guidanceGroups,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceGroupsTableFilterComposer(
+            $db: $db,
+            $table: $db.guidanceGroups,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$GuidancePatternsTableFilterComposer get guidancePattern {
+    final $$GuidancePatternsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidancePattern,
+      referencedTable: $db.guidancePatterns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidancePatternsTableFilterComposer(
+            $db: $db,
+            $table: $db.guidancePatterns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GuidanceShiftsTableOrderingComposer
+    extends Composer<_$Database, $GuidanceShiftsTable> {
+  $$GuidanceShiftsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get eastShift => $composableBuilder(
+    column: $table.eastShift,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get northShift => $composableBuilder(
+    column: $table.northShift,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get propagationOffset => $composableBuilder(
+    column: $table.propagationOffset,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$GuidanceAllocationsTableOrderingComposer get guidanceAllocation {
+    final $$GuidanceAllocationsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.guidanceAllocation,
+          referencedTable: $db.guidanceAllocations,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$GuidanceAllocationsTableOrderingComposer(
+                $db: $db,
+                $table: $db.guidanceAllocations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$GuidanceGroupsTableOrderingComposer get guidanceGroup {
+    final $$GuidanceGroupsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidanceGroup,
+      referencedTable: $db.guidanceGroups,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceGroupsTableOrderingComposer(
+            $db: $db,
+            $table: $db.guidanceGroups,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$GuidancePatternsTableOrderingComposer get guidancePattern {
+    final $$GuidancePatternsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidancePattern,
+      referencedTable: $db.guidancePatterns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidancePatternsTableOrderingComposer(
+            $db: $db,
+            $table: $db.guidancePatterns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GuidanceShiftsTableAnnotationComposer
+    extends Composer<_$Database, $GuidanceShiftsTable> {
+  $$GuidanceShiftsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get eastShift =>
+      $composableBuilder(column: $table.eastShift, builder: (column) => column);
+
+  GeneratedColumn<int> get northShift => $composableBuilder(
+    column: $table.northShift,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get propagationOffset => $composableBuilder(
+    column: $table.propagationOffset,
+    builder: (column) => column,
+  );
+
+  $$GuidanceAllocationsTableAnnotationComposer get guidanceAllocation {
+    final $$GuidanceAllocationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.guidanceAllocation,
+          referencedTable: $db.guidanceAllocations,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$GuidanceAllocationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.guidanceAllocations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$GuidanceGroupsTableAnnotationComposer get guidanceGroup {
+    final $$GuidanceGroupsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidanceGroup,
+      referencedTable: $db.guidanceGroups,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidanceGroupsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.guidanceGroups,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$GuidancePatternsTableAnnotationComposer get guidancePattern {
+    final $$GuidancePatternsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidancePattern,
+      referencedTable: $db.guidancePatterns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GuidancePatternsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.guidancePatterns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GuidanceShiftsTableTableManager
+    extends
+        RootTableManager<
+          _$Database,
+          $GuidanceShiftsTable,
+          GuidanceShift,
+          $$GuidanceShiftsTableFilterComposer,
+          $$GuidanceShiftsTableOrderingComposer,
+          $$GuidanceShiftsTableAnnotationComposer,
+          $$GuidanceShiftsTableCreateCompanionBuilder,
+          $$GuidanceShiftsTableUpdateCompanionBuilder,
+          (GuidanceShift, $$GuidanceShiftsTableReferences),
+          GuidanceShift,
+          PrefetchHooks Function({
+            bool guidanceAllocation,
+            bool guidanceGroup,
+            bool guidancePattern,
+          })
+        > {
+  $$GuidanceShiftsTableTableManager(_$Database db, $GuidanceShiftsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GuidanceShiftsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GuidanceShiftsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GuidanceShiftsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> guidanceAllocation = const Value.absent(),
+                Value<int?> guidanceGroup = const Value.absent(),
+                Value<int?> guidancePattern = const Value.absent(),
+                Value<int?> eastShift = const Value.absent(),
+                Value<int?> northShift = const Value.absent(),
+                Value<int?> propagationOffset = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GuidanceShiftsCompanion(
+                guidanceAllocation: guidanceAllocation,
+                guidanceGroup: guidanceGroup,
+                guidancePattern: guidancePattern,
+                eastShift: eastShift,
+                northShift: northShift,
+                propagationOffset: propagationOffset,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int guidanceAllocation,
+                Value<int?> guidanceGroup = const Value.absent(),
+                Value<int?> guidancePattern = const Value.absent(),
+                Value<int?> eastShift = const Value.absent(),
+                Value<int?> northShift = const Value.absent(),
+                Value<int?> propagationOffset = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GuidanceShiftsCompanion.insert(
+                guidanceAllocation: guidanceAllocation,
+                guidanceGroup: guidanceGroup,
+                guidancePattern: guidancePattern,
+                eastShift: eastShift,
+                northShift: northShift,
+                propagationOffset: propagationOffset,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$GuidanceShiftsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                guidanceAllocation = false,
+                guidanceGroup = false,
+                guidancePattern = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (guidanceAllocation) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.guidanceAllocation,
+                                    referencedTable:
+                                        $$GuidanceShiftsTableReferences
+                                            ._guidanceAllocationTable(db),
+                                    referencedColumn:
+                                        $$GuidanceShiftsTableReferences
+                                            ._guidanceAllocationTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (guidanceGroup) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.guidanceGroup,
+                                    referencedTable:
+                                        $$GuidanceShiftsTableReferences
+                                            ._guidanceGroupTable(db),
+                                    referencedColumn:
+                                        $$GuidanceShiftsTableReferences
+                                            ._guidanceGroupTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (guidancePattern) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.guidancePattern,
+                                    referencedTable:
+                                        $$GuidanceShiftsTableReferences
+                                            ._guidancePatternTable(db),
+                                    referencedColumn:
+                                        $$GuidanceShiftsTableReferences
+                                            ._guidancePatternTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$GuidanceShiftsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$Database,
+      $GuidanceShiftsTable,
+      GuidanceShift,
+      $$GuidanceShiftsTableFilterComposer,
+      $$GuidanceShiftsTableOrderingComposer,
+      $$GuidanceShiftsTableAnnotationComposer,
+      $$GuidanceShiftsTableCreateCompanionBuilder,
+      $$GuidanceShiftsTableUpdateCompanionBuilder,
+      (GuidanceShift, $$GuidanceShiftsTableReferences),
+      GuidanceShift,
+      PrefetchHooks Function({
+        bool guidanceAllocation,
+        bool guidanceGroup,
+        bool guidancePattern,
+      })
     >;
 typedef $$PointsTableCreateCompanionBuilder =
     PointsCompanion Function({
@@ -15167,11 +17256,13 @@ typedef $$LineStringPointsTableCreateCompanionBuilder =
     LineStringPointsCompanion Function({
       required int lineString,
       required int point,
+      required int index,
     });
 typedef $$LineStringPointsTableUpdateCompanionBuilder =
     LineStringPointsCompanion Function({
       Value<int> lineString,
       Value<int> point,
+      Value<int> index,
     });
 
 final class $$LineStringPointsTableReferences
@@ -15227,6 +17318,11 @@ class $$LineStringPointsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<int> get index => $composableBuilder(
+    column: $table.index,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$LineStringsTableFilterComposer get lineString {
     final $$LineStringsTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -15283,6 +17379,11 @@ class $$LineStringPointsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<int> get index => $composableBuilder(
+    column: $table.index,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$LineStringsTableOrderingComposer get lineString {
     final $$LineStringsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -15339,6 +17440,9 @@ class $$LineStringPointsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<int> get index =>
+      $composableBuilder(column: $table.index, builder: (column) => column);
+
   $$LineStringsTableAnnotationComposer get lineString {
     final $$LineStringsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -15418,16 +17522,22 @@ class $$LineStringPointsTableTableManager
               ({
                 Value<int> lineString = const Value.absent(),
                 Value<int> point = const Value.absent(),
+                Value<int> index = const Value.absent(),
               }) => LineStringPointsCompanion(
                 lineString: lineString,
                 point: point,
+                index: index,
               ),
           createCompanionCallback:
-              ({required int lineString, required int point}) =>
-                  LineStringPointsCompanion.insert(
-                    lineString: lineString,
-                    point: point,
-                  ),
+              ({
+                required int lineString,
+                required int point,
+                required int index,
+              }) => LineStringPointsCompanion.insert(
+                lineString: lineString,
+                point: point,
+                index: index,
+              ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
@@ -17919,12 +20029,20 @@ class $DatabaseManager {
       $$GuidanceGroupsTableTableManager(_db, _db.guidanceGroups);
   $$GuidanceAllocationsTableTableManager get guidanceAllocations =>
       $$GuidanceAllocationsTableTableManager(_db, _db.guidanceAllocations);
-  $$LineStringsTableTableManager get lineStrings =>
-      $$LineStringsTableTableManager(_db, _db.lineStrings);
   $$GuidancePatternsTableTableManager get guidancePatterns =>
       $$GuidancePatternsTableTableManager(_db, _db.guidancePatterns);
   $$GuidanceGroupPatternsTableTableManager get guidanceGroupPatterns =>
       $$GuidanceGroupPatternsTableTableManager(_db, _db.guidanceGroupPatterns);
+  $$LineStringsTableTableManager get lineStrings =>
+      $$LineStringsTableTableManager(_db, _db.lineStrings);
+  $$GuidancePatternLineStringsTableTableManager
+  get guidancePatternLineStrings =>
+      $$GuidancePatternLineStringsTableTableManager(
+        _db,
+        _db.guidancePatternLineStrings,
+      );
+  $$GuidanceShiftsTableTableManager get guidanceShifts =>
+      $$GuidanceShiftsTableTableManager(_db, _db.guidanceShifts);
   $$PointsTableTableManager get points =>
       $$PointsTableTableManager(_db, _db.points);
   $$LineStringPointsTableTableManager get lineStringPoints =>

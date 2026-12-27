@@ -35,7 +35,7 @@ class LineStrings extends Table with TableTimestamps {
   late final Column<String> name = text().nullable()();
 
   /// Width of this in millimeters, typically used as the spacing for separating
-  /// adjacent path in [GuidancePattern]s.
+  /// adjacent paths within a [GuidancePattern].
   late final Column<int> width = integer().nullable()();
 
   /// Length of this in millimeters.
