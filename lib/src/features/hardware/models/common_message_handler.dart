@@ -256,7 +256,7 @@ class CommonMessageHandler {
   void _buttonHandler(int i) {
     final actions = _ref.read(remoteControlButtonActionsProvider);
     switch (actions[i]) {
-      case RemoteControlButtonAction.toggleEquipmentSections:
+      case .toggleImplementSections:
         final equipments = _ref.read(
           allEquipmentsProvider.select(
             (value) =>
@@ -273,20 +273,20 @@ class CommonMessageHandler {
         }
         Logger.instance.i('''Remote control active sections toggled.''');
 
-      case RemoteControlButtonAction.toggleABSnap:
+      case .toggleABSnap:
         _ref.read(aBSnapToClosestLineProvider.notifier).toggle();
         Logger.instance.i(
           '''Remote control AB snap to closest line toggled.''',
         );
 
-      case RemoteControlButtonAction.toggleAutosteering:
+      case .toggleAutosteering:
         final state = _ref.read(activeAutosteeringStateProvider);
         _ref.read(simInputProvider.notifier).send((
           enableAutoSteer: state == AutosteeringState.disabled,
         ));
         Logger.instance.i('''Remote control autosteering toggled.''');
 
-      case RemoteControlButtonAction.resetNudgeDistance:
+      case .resetNudgeDistance:
         _ref.read(simInputProvider.notifier).send((nudgeDistance: 0));
         Logger.instance.i('''Remote control reset nudge distance.''');
 

@@ -63,9 +63,9 @@ class RemoteControlButtonActions extends _$RemoteControlButtonActions {
               ),
             ) ??
         {
-          0: RemoteControlButtonAction.toggleEquipmentSections,
-          1: RemoteControlButtonAction.toggleABSnap,
-          2: RemoteControlButtonAction.toggleAutosteering,
+          0: .toggleImplementSections,
+          1: .toggleABSnap,
+          2: .toggleAutosteering,
         };
   }
 
@@ -99,24 +99,24 @@ void sendRemoteControlLedState(Ref ref) {
     for (final action in actions.values) {
       if (action != null) {
         final state = switch (action) {
-          RemoteControlButtonAction.toggleABSnap =>
+          .toggleABSnap =>
             ref.watch(
                   displayABTrackingProvider.select((value) => value != null),
                 ) &&
                 ref.watch(aBSnapToClosestLineProvider),
-          RemoteControlButtonAction.toggleAutosteering => ref.watch(
+          .toggleAutosteering => ref.watch(
             activeAutosteeringStateProvider.select(
               (value) => value != AutosteeringState.disabled,
             ),
           ),
-          RemoteControlButtonAction.toggleEquipmentSections => ref.watch(
+          .toggleImplementSections => ref.watch(
             allEquipmentsProvider.select(
               (value) => value.values.any(
                 (element) => element.sections.any((element) => element.active),
               ),
             ),
           ),
-          RemoteControlButtonAction.resetNudgeDistance => ref.watch(
+          .resetNudgeDistance => ref.watch(
             mainVehicleProvider.select((value) => value.nudgeDistance != 0),
           ),
         };

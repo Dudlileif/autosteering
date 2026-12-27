@@ -21,7 +21,7 @@ import 'package:material_symbols_icons/symbols.dart';
 /// An enumerator for remote control button actions.
 enum RemoteControlButtonAction {
   /// Toggle the equipment sections.
-  toggleEquipmentSections(Symbols.handyman),
+  toggleImplementSections(Symbols.handyman),
 
   /// Toggle autosteering.
   toggleAutosteering(Symbols.search_hands_free),
